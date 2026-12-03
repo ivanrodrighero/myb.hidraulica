@@ -32,6 +32,8 @@ Fotos e vídeos reais da produção, estoque, expedição e obra, para usar nos 
 
 | Arquivo | O que é |
 |---|---|
+| reels/reel_fabrica_myb_remotion.mp4 | **Versão recomendada.** Reel 31 s refeito no Remotion, com trilha, efeitos sonoros e varredura de laser |
+| reels/remotion-reel-fabrica/ | Projeto Remotion editável |
 | reels/reel_fabrica_myb.mp4 | Reel vertical 30 s "Por dentro da fábrica MYB" (fábrica → montagem → expedição → obra), feito no HyperFrames, sem áudio |
 | reels/hyperframes-reel-fabrica/ | Projeto HyperFrames editável do Reel |
 
