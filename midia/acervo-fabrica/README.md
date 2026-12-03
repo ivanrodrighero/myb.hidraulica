@@ -28,4 +28,13 @@ Fotos e vídeos reais da produção, estoque, expedição e obra, para usar nos 
 | videos/2026-11-27_montagem_kit_ppr_quadro.mp4 | horizontal | 13 s | Montagem de kit PPR no quadro metálico |
 | videos/2026-11-27_kits_ppr_quadro_bancada.mp4 | horizontal | 26 s | Kits PPR em quadro na bancada |
 
+## Reels
+
+| Arquivo | O que é |
+|---|---|
+| reels/reel_fabrica_myb.mp4 | Reel vertical 30 s "Por dentro da fábrica MYB" (fábrica → montagem → expedição → obra), feito no HyperFrames, sem áudio |
+| reels/hyperframes-reel-fabrica/ | Projeto HyperFrames editável do Reel |
+
+As versões `*_placa_borrada.jpg` já estão com a placa do caminhão borrada.
+
 Atenção: as fotos de caminhão mostram placas de veículos; borrar antes de publicar se necessário.

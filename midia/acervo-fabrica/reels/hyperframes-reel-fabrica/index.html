@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #0b2545;
+        --ink: #ffffff;
+        --accent: #e63946;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { width: 100%; height: 100%; position: relative; background: var(--ground); }
+      #bg { position: absolute; inset: 0; background: var(--ground); }
+      .shot { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+      .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      video.full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      video.wide { position: absolute; left: 0; top: 560px; width: 1080px; height: 810px; object-fit: cover; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="30.5" data-width="1080" data-height="1920">
+      <div id="bg" class="clip" data-start="0" data-duration="30.5" data-track-index="0" style="z-index: 1"></div>
+
+      <!-- Fotos e vídeos, em sequência (trilha 1) -->
+      <div id="s-aerea" class="clip shot" data-start="0" data-duration="2.5" data-track-index="1" style="z-index: 2">
+        <img id="i-aerea" src="assets/linha_montagem_vista_aerea.jpg" alt="Linha de montagem MYB" />
+      </div>
+      <video id="v-conexoes" class="clip full" src="assets/conexoes.mp4" data-start="2.5" data-duration="2.5" data-media-start="11" data-track-index="1" muted playsinline style="z-index: 3"></video>
+      <video id="v-pex" class="clip full" src="assets/montagem_pex.mp4" data-start="5" data-duration="4" data-media-start="10" data-track-index="1" muted playsinline style="z-index: 4"></video>
+      <video id="v-pprquadro" class="clip wide" src="assets/ppr_quadro.mp4" data-start="9" data-duration="3" data-media-start="2" data-track-index="1" muted playsinline style="z-index: 5"></video>
+      <video id="v-pprpronto" class="clip wide" src="assets/ppr_pronto.mp4" data-start="12" data-duration="3" data-media-start="3" data-track-index="1" muted playsinline style="z-index: 6"></video>
+      <div id="s-pprverde" class="clip shot" data-start="15" data-duration="2" data-track-index="1" style="z-index: 7">
+        <img id="i-pprverde" src="assets/kits_ppr_verde_02.jpg" alt="Kits PPR em escala" />
+      </div>
+      <div id="s-estoque" class="clip shot" data-start="17" data-duration="2" data-track-index="1" style="z-index: 8">
+        <img id="i-estoque" src="assets/kits_registros_estoque_01.jpg" alt="Estoque de kits" />
+      </div>
+      <div id="s-caminhao" class="clip shot" data-start="19" data-duration="2" data-track-index="1" style="z-index: 9">
+        <img id="i-caminhao" src="assets/carga_caminhao_kits_azuis_placa_borrada.jpg" alt="Caminhão carregado" />
+      </div>
+      <div id="s-quadros" class="clip shot" data-start="21" data-duration="2" data-track-index="1" style="z-index: 10">
+        <img id="i-quadros" src="assets/carga_quadros_galvanizados.jpg" alt="Quadros galvanizados" />
+      </div>
+      <div id="s-obra" class="clip shot" data-start="23" data-duration="3" data-track-index="1" style="z-index: 11">
+        <img id="i-obra" src="assets/kit_instalado_obra_laser.jpg" alt="Kit instalado na obra" />
+      </div>
+
+      <!-- Textos sobre as imagens (trilha 2) -->
+      <div id="overlays" data-composition-id="overlays" data-composition-src="compositions/overlays.html" data-start="0" data-duration="26" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 20"></div>
+
+      <!-- Encerramento (trilha 1) -->
+      <div id="endcard" data-composition-id="endcard" data-composition-src="compositions/endcard.html" data-start="26" data-duration="4.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 21"></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // Ken Burns lento nas fotos (anima a <img>, filha do .clip)
+      const kb = [
+        ["#i-aerea", 0, 2.5, 1.0, 1.08],
+        ["#i-pprverde", 15, 2, 1.08, 1.0],
+        ["#i-estoque", 17, 2, 1.0, 1.08],
+        ["#i-caminhao", 19, 2, 1.08, 1.0],
+        ["#i-quadros", 21, 2, 1.0, 1.08],
+        ["#i-obra", 23, 3, 1.0, 1.1],
+      ];
+      kb.forEach(([sel, at, d, s0, s1]) => {
+        tl.fromTo(sel, { scale: s0 }, { scale: s1, duration: d - 0.04, ease: "none" }, at);
+      });
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
