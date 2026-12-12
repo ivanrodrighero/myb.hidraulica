@@ -49,6 +49,7 @@ li{font:600 34px/1.3 Inter;margin:14px 0;display:flex;gap:16px;align-items:flex-
 li i{flex:none;width:40px;height:40px;border-radius:50%;background:#ffc20e;color:#0d1f3c;font:900 26px Montserrat;display:flex;align-items:center;justify-content:center;font-style:normal;margin-top:2px}
 .box li i{background:transparent;border:4px solid #ffc20e;border-radius:8px}
 .yellow .box li i{border-color:#0d1f3c}
+.yellow ul:not(.box) li i{background:#0d1f3c;color:#ffc20e}
 .yellow li{font-size:40px;margin:22px 0}
 .wa{display:inline-block;background:#0d1f3c;color:#ffc20e;font:900 46px Montserrat;padding:22px 40px;border-radius:60px;margin-top:34px}
 .big{font:900 260px/1 Montserrat;color:#ffc20e}
