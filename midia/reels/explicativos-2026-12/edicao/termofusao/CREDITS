@@ -1,0 +1,12 @@
+Uma peça só: como funciona a termofusão
+
+Desenho do quadro: motor "Whiteboard Explainer" do Lemo-Opuscar, adaptado para vertical (MIT, LICENSE-engine.txt)
+Modelos 3D: feitos em código para este filme, com three.js (MIT)
+Letra do quadro: EMS Tech, de Sheldon B. Michaels, derivada de Architects Daughter (SIL OFL 1.1); conversão SVG de Windell H. Oskay
+Legendas: Architects Daughter, de Kimberly Geswein (SIL OFL 1.1, fonts/OFL-ArchitectsDaughter.txt)
+Narração: voz sintética Kokoro-82M, "pm_alex" (masculina), pt-BR (Apache 2.0)
+Efeitos e música: gerados com earshot; som dos marcadores baseado no demo do Lemo-Opuscar (MIT)
+
+Dados técnicos: 260 °C; tubo PPR de 20 mm, 5 s de aquecimento (4 s para acoplar, 2 min para esfriar)
+  Ficha técnica Wavin/Amanco PPR: https://mediahub.wavin.com/asset/80b9cca8-3aa7-4451-b466-fd348f17deac/FT-PPR.pdf
+  Manual técnico Acqua System, 8ª edição (5 s para 20 mm; 260 °C), consultado por resumo de busca: https://www.grupodema.com.ar/bundles/app/front/images/Acqua_System_completo.pdf

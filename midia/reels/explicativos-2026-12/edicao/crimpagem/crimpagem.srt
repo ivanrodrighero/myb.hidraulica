@@ -1,0 +1,35 @@
+1
+00:00:00,340 --> 00:00:03,650
+Como um anel de aço impede a água de vazar?
+
+2
+00:00:03,690 --> 00:00:06,690
+É a união por crimpagem, no tubo PEX.
+
+3
+00:00:06,790 --> 00:00:09,560
+Corte o tubo reto e passe o anel.
+
+4
+00:00:09,790 --> 00:00:11,480
+Encaixe a conexão até o fim,
+
+5
+00:00:11,520 --> 00:00:13,720
+com o anel perto da ponta.
+
+6
+00:00:13,990 --> 00:00:17,100
+Agora, o alicate esmaga a orelha do anel.
+
+7
+00:00:17,540 --> 00:00:21,220
+O anel fecha e aperta o tubo contra as ranhuras.
+
+8
+00:00:21,390 --> 00:00:23,930
+Sem folga, a água não passa.
+
+9
+00:00:24,540 --> 00:00:27,220
+Pronto: conexão firme e estanque.

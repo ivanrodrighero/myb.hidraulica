@@ -1,0 +1,58 @@
+[
+ {
+  "id": "l1",
+  "text": "Como um anel de aço impede a água de vazar?",
+  "voice": "pm_alex",
+  "lang": "pt-br",
+  "speed": 1.0
+ },
+ {
+  "id": "l2",
+  "text": "É a união por crimpagem, no tubo péks.",
+  "voice": "pm_alex",
+  "lang": "pt-br",
+  "speed": 1.0
+ },
+ {
+  "id": "l3",
+  "text": "Corte o tubo reto e passe o anel.",
+  "voice": "pm_alex",
+  "lang": "pt-br",
+  "speed": 1.0
+ },
+ {
+  "id": "l4",
+  "text": "Encaixe a conexão até o fim, com o anel perto da ponta.",
+  "voice": "pm_alex",
+  "lang": "pt-br",
+  "speed": 1.0
+ },
+ {
+  "id": "l5",
+  "text": "Agora, o alicate esmaga a orelha do anel.",
+  "voice": "pm_alex",
+  "lang": "pt-br",
+  "speed": 1.0
+ },
+ {
+  "id": "l6",
+  "text": "O anel fecha e aperta o tubo contra as ranhuras.",
+  "voice": "pm_alex",
+  "lang": "pt-br",
+  "speed": 1.0
+ },
+ {
+  "id": "l7",
+  "text": "Sem folga, a água não passa.",
+  "voice": "pm_alex",
+  "lang": "pt-br",
+  "speed": 1.0
+ },
+ {
+  "id": "l8",
+  "text": "Pronto: conexão firme e estanque.",
+  "voice": "pm_alex",
+  "lang": "pt-br",
+  "speed": 1.0
+ }
+]

@@ -1,0 +1,12 @@
+Crimpagem: como um anel de aço segura a água
+
+Desenho do quadro: motor "Whiteboard Explainer" do Lemo-Opuscar, adaptado para vertical (MIT, LICENSE-engine.txt)
+Modelos 3D: feitos em código para este filme, a partir das fotos enviadas pelo cliente, com three.js (MIT)
+Letra do quadro: EMS Tech, de Sheldon B. Michaels, derivada de Architects Daughter (SIL OFL 1.1); conversão SVG de Windell H. Oskay
+Legendas: Architects Daughter, de Kimberly Geswein (SIL OFL 1.1, fonts/OFL-ArchitectsDaughter.txt)
+Narração: voz sintética Kokoro-82M, "pm_alex" (masculina), pt-BR (Apache 2.0)
+Efeitos e música: gerados com earshot e síntese própria; som dos marcadores baseado no demo do Lemo-Opuscar (MIT)
+
+Dado técnico: anel a 3-6 mm (1/8" a 1/4") da ponta do tubo e fechamento completo da orelha, instruções Oetiker para abraçadeiras PEX, consultadas por resumo de busca:
+  https://pexuniverse.com/uploads/literature/otkr-inst.pdf
+  Sioux Chief pede 3/16" a 1/4" (cerca de 5 a 6 mm): https://siouxchief.com/docs/default-source/spec-sheets/specs-sheets-supply/649Y-Series---Cinch-Clamp---Instruction-Sheet

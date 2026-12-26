@@ -1,0 +1,58 @@
+[
+ {
+  "id": "l1",
+  "text": "Como dois pedaços de plástico viram uma peça só, sem cola?",
+  "voice": "pm_alex",
+  "lang": "pt-br",
+  "speed": 1.04
+ },
+ {
+  "id": "l2",
+  "text": "Com calor: é a termofusão.",
+  "voice": "pm_alex",
+  "lang": "pt-br",
+  "speed": 1.04
+ },
+ {
+  "id": "l3",
+  "text": "Primeiro, corte o tubo reto e limpe tudo.",
+  "voice": "pm_alex",
+  "lang": "pt-br",
+  "speed": 1.04
+ },
+ {
+  "id": "l4",
+  "text": "Depois, aqueça o tubo e a conexão juntos, a duzentos e sessenta graus.",
+  "voice": "pm_alex",
+  "lang": "pt-br",
+  "speed": 1.04
+ },
+ {
+  "id": "l5",
+  "text": "Para um tubo de vinte milímetros, cinco segundos.",
+  "voice": "pm_alex",
+  "lang": "pt-br",
+  "speed": 1.04
+ },
+ {
+  "id": "l6",
+  "text": "Retire, encaixe reto, e não gire.",
+  "voice": "pm_alex",
+  "lang": "pt-br",
+  "speed": 1.04
+ },
+ {
+  "id": "l7",
+  "text": "Lá dentro, as moléculas do plástico se entrelaçam.",
+  "voice": "pm_alex",
+  "lang": "pt-br",
+  "speed": 1.04
+ },
+ {
+  "id": "l8",
+  "text": "Esfriou? A emenda sumiu. Agora é uma peça só.",
+  "voice": "pm_alex",
+  "lang": "pt-br",
+  "speed": 1.04
+ }
+]
