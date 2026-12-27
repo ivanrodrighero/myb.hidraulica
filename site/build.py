@@ -11,6 +11,8 @@ WA_FMT = "(11) 98820-0543"
 TEL = "(11) 3031-0808"
 EMAIL = "vendas@myb.ind.br"
 IG = "https://www.instagram.com/myb.hidraulica/"
+LI = "https://www.linkedin.com/company/myb-solu%C3%A7%C3%B5es-para-sua-obra"
+HOJE = "2026-12-27"
 
 
 def wa(msg="Olá! Vim pelo site da MYB e quero falar com a engenharia."):
@@ -43,8 +45,8 @@ LOGO = (
 )
 
 SEGMENTS = [
-    ("agua-quente", "Água quente", "--quente", "Do aquecedor ao ponto de consumo, com dilatação, isolamento e fixação resolvidos no projeto.", "PPR PN20 e PN25 · PE-RT tipo II · PPR com alma de alumínio"),
-    ("agua-fria", "Água fria", "--fria", "Prumadas, barriletes, ramais e áreas molhadas com tubo, conexão e pressão de trabalho especificados.", "PPR PN12 e PN20 · PE-Xa · PE-RT tipo II"),
+    ("agua-quente", "Água quente", "--quente", "Do aquecedor ao ponto de consumo, com dilatação, isolamento e fixação resolvidos no projeto.", "PPR PN20 e PN25 · PERT tipo II · PPR com alma de alumínio"),
+    ("agua-fria", "Água fria", "--fria", "Prumadas, barriletes, ramais e áreas molhadas com tubo, conexão e pressão de trabalho especificados.", "PPR PN12 e PN20 · PE-Xa · PERT tipo II"),
     ("gas", "Gás", "--gas", "Redes de gás natural e GLP em termoplástico com alma de aço, do medidor ao fogão.", "Sigas Termofusão · Sigas Flex"),
     ("ar-condicionado", "Ar-condicionado", "--ar", "Infraestrutura frigorígena em multicamada para split, multi split e VRF, sem cobre.", "Sigas Air Tec"),
     ("industrializacao", "Industrialização predial", "--ind", "Kits, paredes hidráulicas e estruturas fabricados em série por tipologia, testados antes de sair.", "TH Kits · TH Steel · Steel Wall"),
@@ -53,11 +55,11 @@ SEGMENTS = [
 SEGMAP = {s[0]: s for s in SEGMENTS}
 
 NAV = [
+    ("kits-hidraulicos.html", "Kits hidráulicos"),
     ("steel-wall.html", "Steel Wall"),
     ("produtos.html", "Produtos"),
     ("central-tecnica.html", "Central técnica"),
     ("casos.html", "Casos"),
-    ("materiais.html", "Materiais"),
     ("sobre.html", "A MYB"),
 ]
 
@@ -78,7 +80,7 @@ def header(active):
     <a class="brand" href="index.html" aria-label="MYB Hidráulica, página inicial">{LOGO}<span class="brand-text">MYB Hidráulica<small>Soluções para sua obra</small></span></a>
     <nav class="nav" id="nav" aria-label="Principal">
       <div class="nav-group">
-        <button type="button" aria-expanded="false" aria-controls="mega"{seg_active}>Segmentos {I["chev"]}</button>
+        <button type="button" aria-expanded="false" aria-controls="mega"{seg_active}>Sistemas {I["chev"]}</button>
         <div class="mega" id="mega">{mega}</div>
       </div>
       {links}
@@ -95,8 +97,8 @@ def footer(cta=True):
     band = f'''<section class="cta-band on-dark" aria-labelledby="cta-h">
   <div class="wrap">
     <div>
-      <h2 id="cta-h">Tem um projeto na mesa?</h2>
-      <p>Mande o projeto hidráulico ou de gás em PDF ou DWG. A engenharia da MYB faz o levantamento, indica o que vale industrializar e devolve a proposta.</p>
+      <h2 id="cta-h">Mande o projeto da sua obra</h2>
+      <p>PDF ou DWG, hidráulico ou de gás. A engenharia faz o levantamento, separa o que compensa virar kit e devolve a proposta.</p>
     </div>
     <div class="actions">
       <a class="btn btn-signal" href="contato.html">{I["upload"]} Enviar projeto</a>
@@ -110,10 +112,12 @@ def footer(cta=True):
       <div>
         <a class="brand" href="index.html" aria-label="MYB Hidráulica">{LOGO}<span class="brand-text">MYB Hidráulica<small>Soluções para sua obra</small></span></a>
         <p style="margin-top:1rem">Engenharia, consultoria técnica e industrialização de instalações prediais com sistemas de tubulação em termoplásticos de alto desempenho.</p>
-        <p><a href="{IG}" target="_blank" rel="noopener" style="display:inline-flex;gap:.5rem;align-items:center"><span style="width:20px;height:20px;display:inline-block">{I["ig"]}</span>@myb.hidraulica</a></p>
+        <p><a href="{IG}" target="_blank" rel="noopener" >Instagram</a> · <a href="{LI}" target="_blank" rel="noopener">LinkedIn</a></p>
       </div>
-      <div><h3>Segmentos</h3><ul>{segs}</ul></div>
+      <div><h3>Sistemas</h3><ul>{segs}</ul></div>
       <div><h3>MYB</h3><ul>
+        <li><a href="kits-hidraulicos.html">Kits hidráulicos</a></li>
+        <li><a href="parede-hidraulica.html">Parede hidráulica</a></li>
         <li><a href="steel-wall.html">Steel Wall</a></li>
         <li><a href="produtos.html">Produtos</a></li>
         <li><a href="central-tecnica.html">Central técnica</a></li>
@@ -125,7 +129,7 @@ def footer(cta=True):
         <li><a href="{wa()}" target="_blank" rel="noopener">WhatsApp {WA_FMT}</a></li>
         <li><a href="tel:+551130310808">Telefone {TEL}</a></li>
         <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
-        <li>Escritório: Av. Vital Brasil, 305, sala 805, Butantã, São Paulo, SP</li>
+        <li>Escritório: Av. Vital Brasil, 305, sala 805, Butantã, São Paulo, SP, 05503-001</li>
         <li>Fábrica: R. Alfredo Del Vigna, 198, Jordanésia, Cajamar, SP</li>
         <li>Seg. a qui. 8h às 18h, sex. 8h às 17h</li>
       </ul></div>
@@ -133,28 +137,50 @@ def footer(cta=True):
     <div class="foot-bottom"><span>© 2026 MYB Soluções Hidráulicas. Todos os direitos reservados.</span><span>TH Kits · TH Flex · TH Steel</span></div>
   </div>
 </footer>
-<a class="wa-float" href="{wa()}" target="_blank" rel="noopener" aria-label="Falar com a engenharia no WhatsApp">{I["wa"]}<span>Fale com a engenharia</span></a>'''
+<a class="wa-float" href="{wa()}" target="_blank" rel="noopener" aria-label="Falar com a engenharia no WhatsApp">{I["wa"]}<span class="vh">WhatsApp</span></a>'''
 
 
-def page(slug, title, desc, body, schema=None):
+TRILHA = {
+    "steel-wall": [("Produtos", "produtos.html")], "kits-hidraulicos": [("Produtos", "produtos.html")], "parede-hidraulica": [("Produtos", "produtos.html")],
+}
+
+
+def breadcrumb(slug, nome):
+    meio = [("Central técnica", "central-tecnica.html")] if slug.startswith("guia-") else TRILHA.get(slug, [])
+    itens = [("Início", "")] + meio + [(nome, slug + ".html")]
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + "/" + h} for i, (n, h) in enumerate(itens)]}
+
+
+def page(slug, title, desc, body, extra=None, foto="kits-ppr-2"):
+    """extra: lista de blocos schema.org da página, além de empresa e trilha."""
     canonical = SITE + "/" + ("" if slug == "index" else slug + ".html")
-    ld = ""
-    if schema:
-        ld = '<script type="application/ld+json">' + json.dumps(schema, ensure_ascii=False) + "</script>"
+    if len(desc) > 160:
+        print("descrição longa:", slug, len(desc))
+    graph = [EMPRESA, FABRICA] if slug in ("index", "contato", "sobre") else [EMPRESA]
+    if slug == "index":
+        graph.append({"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": "MYB Hidráulica", "inLanguage": "pt-BR", "publisher": {"@id": SITE + "/#empresa"}})
+    else:
+        graph.append(breadcrumb(slug, title.split(" | ")[0].split(":")[0]))
+    graph += extra or []
+    ld = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False) + "</script>"
     doc = f'''<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
-<meta name="claude:search" content="Site institucional e técnico da MYB Hidráulica, empresa de engenharia e industrialização de instalações prediais. Páginas de segmentos (água quente, água fria, gás, ar-condicionado), Steel Wall, produtos, central técnica, casos, materiais e contato. Visual claro com azul-marinho e amarelo, fotos reais da fábrica.">
+<meta name="claude:search" content="Prévia do site institucional e técnico da MYB Hidráulica, engenharia e fábrica de kits hidráulicos para construtoras. Tem páginas de kits, parede hidráulica, Steel Wall, sistemas de água, gás e ar-condicionado, guias técnicos, obras e contato. Azul-marinho e amarelo, com fotos reais da fábrica.">
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{canonical}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
-<meta property="og:image" content="{SITE}/assets/img/kits-ppr-1400.webp">
+<meta property="og:image" content="{SITE}/assets/img/{foto}-1400.webp">
+<meta property="og:url" content="{canonical}">
+<meta property="og:site_name" content="MYB Hidráulica">
 <meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#18293b">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -169,7 +195,7 @@ def page(slug, title, desc, body, schema=None):
 </main>
 {footer(slug != "contato")}
 <script src="assets/js/site.js" defer></script>
-{HOT if slug == "contato" else ""}
+{HOT if slug == "contato" else ""}{FIGURA if slug in ("index", "steel-wall") else ""}
 </body>
 </html>
 '''
@@ -233,22 +259,37 @@ def faq(items):
 
 def spec(head, rows):
     th = "".join(f"<th scope=\"col\">{e(h)}</th>" for h in head)
-    tr = "".join("<tr><th scope=\"row\">" + r[0] + "</th>" + "".join(f"<td>{c}</td>" for c in r[1:]) + "</tr>" for r in rows)
-    return f'<div class="table-scroll"><table class="spec"><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
+    tr = "".join("<tr><th scope=\"row\">" + r[0] + "</th>" + "".join(f'<td data-l="{e(head[k + 1])}">{c}</td>' for k, c in enumerate(r[1:])) + "</tr>" for r in rows)
+    return f'<div class="table-scroll"><table class="spec{" empilha" if len(head) > 2 else ""}"><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
 
 
 HOT = '<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener(\'DOMContentLoaded\',r)).then(()=>document.querySelectorAll(\'input,textarea,select\').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test([\'\',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,\'\'].join().replace(/[A-Z]+/g,c=>\' \'+c)))was[e.id]=v(e)}));let n=0;for(const x of[\'keydown\',\'pointerdown\'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener(\'input\',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of[\'input\',\'change\'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>'
 
-ORG = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "MYB Soluções Hidráulicas",
-    "url": SITE,
-    "email": EMAIL,
-    "telephone": "+55-11-3031-0808",
-    "sameAs": [IG],
-    "address": {"@type": "PostalAddress", "streetAddress": "Av. Vital Brasil, 305, sala 805", "addressLocality": "São Paulo", "addressRegion": "SP", "addressCountry": "BR"},
+FIGURA = '<script src="assets/js/hairline-kernel.js" defer></script><script src="assets/js/steel-wall-figura.js" defer></script>'
+
+HORARIO = [
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "08:00", "closes": "18:00"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "08:00", "closes": "17:00"},
+]
+EMPRESA = {
+    "@type": "LocalBusiness", "@id": SITE + "/#empresa",
+    "name": "MYB Soluções Hidráulicas", "alternateName": ["MYB Hidráulica", "MYB Soluções para sua Obra"],
+    "description": "Engenharia e fábrica de kits hidráulicos e estruturas metálicas para instalações prediais de água, gás e ar-condicionado.",
+    "url": SITE + "/", "email": EMAIL, "telephone": "+55-11-3031-0808", "image": SITE + "/assets/img/kits-ppr-2-1400.webp",
+    "address": {"@type": "PostalAddress", "streetAddress": "Av. Vital Brasil, 305, sala 805, Butantã", "addressLocality": "São Paulo", "addressRegion": "SP", "postalCode": "05503-001", "addressCountry": "BR"},
+    "openingHoursSpecification": HORARIO, "sameAs": [IG, LI],
+    "contactPoint": {"@type": "ContactPoint", "telephone": "+55-11-98820-0543", "contactType": "sales", "availableLanguage": "pt-BR"},
+    "knowsAbout": ["Kits hidráulicos industrializados", "Parede hidráulica", "Shaft modular", "PPR", "PERT", "PEX", "Sigas Termofusão", "Instalações prediais de água, gás e ar-condicionado"],
 }
+FABRICA = {
+    "@type": "LocalBusiness", "@id": SITE + "/#fabrica", "name": "MYB Soluções Hidráulicas, fábrica de Cajamar",
+    "parentOrganization": {"@id": SITE + "/#empresa"}, "url": SITE + "/sobre.html", "telephone": "+55-11-3031-0808", "image": SITE + "/assets/img/fabrica-linha-1400.webp",
+    "address": {"@type": "PostalAddress", "streetAddress": "R. Alfredo Del Vigna, 198, Jordanésia", "addressLocality": "Cajamar", "addressRegion": "SP", "addressCountry": "BR"},
+}
+
+
+def servico(nome, desc, slug):
+    return {"@type": "Service", "name": nome, "description": desc, "url": f"{SITE}/{slug}.html", "provider": {"@id": SITE + "/#empresa"}, "areaServed": {"@type": "State", "name": "São Paulo"}, "audience": {"@type": "BusinessAudience", "audienceType": "Construtoras, projetistas e instaladoras"}}
 
 
 BUILDERS = ["Cyrela", "Vibra", "Sinco", "Rocontec", "Trisul", "Máximo Aldana", "Helbor", "Mundo Apto", "Bild", "Unitá", "Moura Dubeux", "Vitacon"]
@@ -259,170 +300,153 @@ OBRAS = [
     ("Casa Ibirapuera", "Cyrela"), ("Vivaz Connection Klabin", "Cyrela"), ("Mundo Apto Ipiranga", "Mundo Apto"), ("Seven Living", "Máximo Aldana"),
 ]
 
+def comparativo():
+    """Barras empilhadas do estudo de 450 unidades. Larguras relativas ao maior total."""
+    maior = 545291
+    linhas = [
+        ("Alvenaria + drywall", "R$ 545.291", [("Kits", 182364, "k"), ("Alvenaria", 269994, "a"), ("Drywall", 92933, "d")]),
+        ("Steel Wall", "R$ 452.822", [("Kits", 225789, "k"), ("Drywall", 227033, "d")]),
+    ]
+    out = ""
+    for nome, total, partes in linhas:
+        segs = "".join(f'<span class="{c}" style="width:{v / maior * 100:.2f}%"><b>{n}</b> <em>R$ {f"{v:,}".replace(",", ".")}</em></span>' for n, v, c in partes)
+        out += f'<div class="barra"><p><strong>{nome}</strong><span class="num">{total}</span></p><div class="pilha">{segs}</div></div>'
+    return f'<div class="barras" role="group" aria-label="Comparativo de custo do shaft em obra de 450 unidades">{out}</div>'
+
+
+def figura_steel():
+    return '''<figure class="figura" data-steel-wall>
+  <div data-hairline data-hairline-theme="light" role="img" aria-label="Desenho do Steel Wall com os dois módulos encaixados. Os botões abaixo retiram cada módulo."></div>
+  <figcaption><span data-read aria-live="polite">Shaft montado, do piso ao teto</span>
+    <span class="opcoes"><button type="button" data-mod="-1" aria-pressed="true">Montado</button><button type="button" data-mod="0" aria-pressed="false">Tirar o menor</button><button type="button" data-mod="1" aria-pressed="false">Tirar o maior</button></span></figcaption>
+</figure>'''
+
+
 # ================================================================ HOME
 def build_home():
     seg_rows = "".join(
-        f'''<li><a href="{s[0]}.html" style="--c:var({s[2]})"><span class="bar"></span><h3>{e(s[1])}</h3><p>{e(s[3])}</p><span class="sys">{e(s[4])}</span>{I["arrow"].replace('<svg ', '<svg class="go" ')}</a></li>'''
-        for s in SEGMENTS
-    )
+        f'<li style="--c:var({s[2]})"><a href="{s[0]}.html"><h3>{e(s[1])}</h3><p>{e(s[3])}</p><span class="sys">{e(s[4])}</span></a></li>' for s in SEGMENTS)
     reels = [
-        ("reel-1", "Teste de estanqueidade: nenhum kit sai sem ele"),
-        ("reel-2", "Sigas: a obra sem cobre na rede de gás"),
-        ("reel-3", "Steel Wall: o shaft que chega em 2 partes"),
-        ("reel-4", "PPR termofusão: duas peças viram uma"),
-        ("reel-5", "Kit de chuveiro com aquecedor"),
-        ("reel-6", "Conexão PERT por anel deslizante"),
+        ("reel-1", "Teste de estanqueidade: nenhum kit sai sem ele"), ("reel-2", "Sigas: a obra sem cobre na rede de gás"),
+        ("reel-3", "Steel Wall: o shaft que chega em 2 partes"), ("reel-4", "PPR termofusão: duas peças viram uma"),
+        ("reel-5", "Kit de chuveiro com aquecedor"), ("reel-6", "Conexão por anel deslizante"),
     ]
-    reel_html = "".join(f'<a href="{IG}" target="_blank" rel="noopener"><img src="assets/img/{r}.webp" alt="{e(t)}" loading="lazy" width="432" height="768"></a>' for r, t in reels)
+    reel_html = "".join(f'<a href="{IG}" target="_blank" rel="noopener"><img src="assets/img/{r}.webp" alt="Reel: {e(t)}" loading="lazy" width="432" height="768"></a>' for r, t in reels)
+    prods = [
+        ("kits-hidraulicos.html", "kit-chuveiro-ppr", "Kit de chuveiro", "Registro ou misturador já montado no quadro metálico, em PPR ou PERT."),
+        ("parede-hidraulica.html", "parede-hidraulica-travessas", "Parede hidráulica", "Pontos do aquecedor, do tanque e do esgoto numa estrutura só, do piso ao teto."),
+        ("kits-hidraulicos.html#lavatorio", "chassi-lavatorio", "Kit chassi para lavatório", "Registros de água fria e quente fixados abaixo do lavatório, com carenagem por cima."),
+    ]
+    prod_html = "".join(f'<li><a href="{h}">{img(i, n, "(max-width: 700px) 34vw, 180px")}<div><h3>{e(n)}</h3><p>{e(t)}</p></div></a></li>' for h, i, n, t in prods)
     body = f'''
-<section class="hero">
-  <div class="wrap">
-    <div>
-      <h1>Engenharia de instalações prediais em <em>termoplásticos de alto desempenho</em>.</h1>
-      <p class="lead">A MYB especifica, industrializa e fornece sistemas de água quente, água fria, gás e ar-condicionado para construtoras, projetistas e instaladoras. Começamos pelo projeto, não pelo produto.</p>
-      <div class="hero-actions">
-        <a class="btn btn-navy" href="contato.html">{I["upload"]} Enviar projeto para análise</a>
-        <a class="btn btn-line" href="{wa()}" target="_blank" rel="noopener">{I["wa"]} Falar com a engenharia</a>
-      </div>
-      <ul class="hero-proof">
-        <li>{I["check"]} Fábrica própria em Cajamar (SP)</li>
-        <li>{I["check"]} Capacidade de até 20 mil kits por mês</li>
-        <li>{I["check"]} Kits testados antes de sair</li>
-      </ul>
+<section class="abre on-dark">
+  <div class="abre-texto">
+    <h1>Engenharia e kits hidráulicos para obras prediais</h1>
+    <p class="lead">A MYB lê o projeto da construtora, monta em fábrica o que se repete e entrega testado, com o restante do material de água e gás.</p>
+    <div class="hero-actions">
+      <a class="btn btn-signal" href="contato.html">Enviar projeto</a>
+      <a class="btn btn-line" href="{wa()}" target="_blank" rel="noopener">Falar no WhatsApp</a>
     </div>
-    <figure class="hero-figure">
-      {img("fabrica-linha", "Linha de montagem da fábrica da MYB em Cajamar, com kits hidráulicos em produção", "(max-width: 900px) 100vw, 40vw", eager=True)}
-      <figcaption><strong>Fábrica MYB, Cajamar.</strong> Kits montados por tipologia, identificados por pavimento e unidade.</figcaption>
-    </figure>
+  </div>
+  {img("kits-ppr-2", "Pilha de kits hidráulicos de PPR verde com tampões amarelos, prontos na fábrica da MYB", "(max-width: 900px) 100vw, 52vw", cls="abre-foto", eager=True)}
+</section>
+
+<section class="faixa-clientes" aria-labelledby="cl-h">
+  <div class="wrap">
+    <h2 id="cl-h">Mais de 220 obras fechadas com construtoras de São Paulo</h2>
+    <ul class="clients">{"".join(f"<li>{e(b)}</li>" for b in BUILDERS)}</ul>
+    <a href="casos.html">Ver obras e casos</a>
   </div>
 </section>
-{pipeline()}
+
+<section class="section" aria-labelledby="fab-h">
+  <div class="wrap fabrica-grid">
+    <figure>{img("parede-hidraulica", "Parede hidráulica MYB com estrutura galvanizada, tubos vermelhos e azuis e travessas identificadas", "(max-width: 900px) 100vw, 42vw")}<figcaption>Parede hidráulica pronta, com cada travessa identificada.</figcaption></figure>
+    <div>
+      <h2 id="fab-h">O que sai pronto da fábrica</h2>
+      <p class="lead">Cada tipologia do prédio vira um kit na cota do projeto. No andar, o instalador fixa e liga.</p>
+      <ul class="prontos">{prod_html}</ul>
+      <p><a href="kits-hidraulicos.html">Ver todos os kits hidráulicos</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-aco" aria-labelledby="sw-h">
+  <div class="wrap">
+    <div class="steel">
+      <div>
+        <h2 id="sw-h">Steel Wall troca a alvenaria do shaft por estrutura metálica</h2>
+        <p class="lead">São dois módulos de aço galvanizado que sustentam os kits e recebem a placa de drywall direto. Para manutenção, o módulo sai e volta sem quebrar parede.</p>
+        <p><a class="btn btn-navy" href="steel-wall.html">Conhecer o Steel Wall</a></p>
+      </div>
+      {figura_steel()}
+    </div>
+    <div class="conta">
+      <h3>Num estudo com 450 unidades, o custo do shaft caiu R$ 92.469</h3>
+      {comparativo()}
+      <p class="small">O kit com estrutura custa mais. A diferença vem da alvenaria que deixa de existir. O resultado varia conforme o projeto.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="proc-h">
+  <div class="wrap processo">
+    <figure class="prancha"><img src="assets/img/prancha-kit.webp" alt="Prancha de aprovação de um kit de chuveiro, com cotas da estrutura e posição do registro" loading="lazy" width="1174" height="979"><figcaption>Prancha enviada para aprovação antes da produção.</figcaption></figure>
+    <div>
+      <h2 id="proc-h">Do projeto à entrega</h2>
+      <ol class="etapas">
+        <li><h3>Você envia o projeto</h3><p>Hidráulico ou de gás, em PDF ou DWG, com o número de unidades por tipologia.</p></li>
+        <li><h3>A engenharia faz o levantamento</h3><p>Quantitativos, compatibilização dos pontos e a lista do que compensa virar kit.</p></li>
+        <li><h3>Você aprova a prancha</h3><p>Uma por tipologia. Depois da aprovação, os kits entram em produção e passam por teste de estanqueidade.</p></li>
+        <li><h3>A obra recebe identificado</h3><p>Kits separados por pavimento e unidade, junto com o material solto.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="galpao" aria-labelledby="gal-h">
+  {img("galpao", "Galpão da MYB com bancadas de separação e prateleiras de material hidráulico", "100vw")}
+  <div class="wrap"><div class="galpao-nota"><h2 id="gal-h">Até 20 mil kits por mês</h2><p>É a capacidade de produção da MYB. A fábrica fica em Cajamar (SP) e também produz as estruturas metálicas.</p><a href="sobre.html">Conhecer a MYB</a></div></div>
+</section>
+
 <section class="section" aria-labelledby="seg-h">
   <div class="wrap">
-    <div class="section-head">
-      <h2 id="seg-h">Seis frentes, uma engenharia.</h2>
-      <p>Cada sistema tem aplicação, especificação e norma próprias. Escolha o segmento para ver como a MYB trabalha nele.</p>
-    </div>
-    <ul class="segments">{seg_rows}</ul>
+    <h2 id="seg-h">Sistemas que a MYB especifica e fornece</h2>
+    <ul class="sistemas">{seg_rows}</ul>
   </div>
 </section>
 
-<section class="section bg-white" aria-labelledby="proc-h">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 id="proc-h">Antes do produto, a engenharia.</h2>
-      <p>O projeto chega, a engenharia lê, e só então se decide o que vira kit e o que vai como material. É assim que a obra ganha prazo sem perder controle.</p>
-    </div>
-    <ol class="process">
-      <li><span class="n">1</span><h3>Projeto</h3><p>Você envia o projeto hidráulico ou de gás em PDF ou DWG, com as tipologias e o número de unidades.</p></li>
-      <li><span class="n">2</span><h3>Levantamento</h3><p>A engenharia faz o levantamento de quantitativos, compatibiliza os pontos e propõe o que vale industrializar.</p></li>
-      <li><span class="n">3</span><h3>Aprovação e fábrica</h3><p>Cada tipologia vira uma prancha para aprovação. Aprovada, entra em produção em série e passa por teste de estanqueidade.</p></li>
-      <li><span class="n">4</span><h3>Entrega na obra</h3><p>Kits identificados por pavimento e unidade, mais o restante do material de água e gás, num fornecedor só.</p></li>
-    </ol>
-  </div>
-</section>
-
-<section class="section on-dark" aria-labelledby="sw-h">
-  <div class="wrap split">
-    <figure>
-      {img("steel-wall-obra", "Steel Wall instalado no shaft de uma obra, com registros, prumadas e tubo de gás fixados na estrutura galvanizada", "(max-width: 900px) 100vw, 45vw", ratio="490/760")}
-      <figcaption>Steel Wall na obra: a estrutura galvanizada já é a parede do shaft.</figcaption>
-    </figure>
-    <div>
-      <h2 id="sw-h">Steel Wall: o shaft que dispensa a alvenaria.</h2>
-      <p class="lead">Estrutura bipartida em aço galvanizado, do piso ao teto, que sustenta os kits e recebe a placa de drywall diretamente. Saem da obra os montantes, a fiada de blocos, a vedação e o acabamento de alvenaria.</p>
-      <table class="compare">
-        <caption>Estudo real de uma obra com 450 unidades</caption>
-        <thead><tr><th scope="col">Item</th><th scope="col" class="r">Alvenaria + drywall</th><th scope="col" class="r">Steel Wall</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Kits hidráulicos</th><td class="r">R$ 182.364</td><td class="r">R$ 225.789</td></tr>
-          <tr><th scope="row">Alvenaria do shaft</th><td class="r">R$ 269.994</td><td class="r gain">eliminada</td></tr>
-          <tr><th scope="row">Drywall</th><td class="r">R$ 92.933</td><td class="r">R$ 227.033</td></tr>
-        </tbody>
-        <tfoot><tr><th scope="row">Total</th><td class="r">R$ 545.291</td><td class="r">R$ 452.822</td></tr></tfoot>
-      </table>
-      <p class="saving"><strong class="num">R$ 92.469</strong><span>a menos na obra, cerca de 17%.</span></p>
-      <p class="small">O kit com estrutura custa mais por unidade; a economia vem da alvenaria que deixa de existir. O resultado varia conforme o projeto.</p>
-      <p style="margin-top:1.5rem"><a class="btn btn-signal" href="steel-wall.html">Conhecer o Steel Wall {I["arrow"]}</a></p>
-    </div>
-  </div>
-</section>
-
-
-<section class="section-tight bg-paper2" aria-labelledby="cl-h">
-  <div class="wrap">
-    <div class="section-head" style="margin-bottom:1.6rem">
-      <h2 id="cl-h" style="font-size:var(--step-3)">Mais de 220 obras fechadas com as construtoras de São Paulo.</h2>
-      <p>Algumas das construtoras atendidas pela MYB. <a href="casos.html">Ver obras e casos</a></p>
-    </div>
-    <ul class="clients">{"".join(f"<li>{e(b)}</li>" for b in BUILDERS)}</ul>
-  </div>
-</section>
-<section class="section" aria-labelledby="fab-h">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 id="fab-h">Do galpão para o canteiro.</h2>
-      <p>O que se vê nas fotos é o que chega à obra: kits montados por tipologia, estruturas galvanizadas e carga organizada por pavimento.</p>
-    </div>
-    <div class="mosaic">
-      <figure class="m1">{img("kits-ppr", "Centenas de kits de PPR verdes montados e enfileirados no galpão da MYB", "(max-width: 900px) 100vw, 42vw")}<figcaption>Kits de PPR prontos, um lote por tipologia.</figcaption></figure>
-      <figure class="m2">{img("carga-quadros", "Quadros galvanizados carregados no caminhão para entrega", "(max-width: 900px) 100vw, 33vw")}<figcaption>Estruturas TH Steel a caminho da obra.</figcaption></figure>
-      <figure class="m3">{img("kit-obra-laser", "Kit hidráulico instalado na obra e alinhado com nível a laser", "(max-width: 900px) 50vw, 25vw")}<figcaption>Kit instalado e alinhado no laser.</figcaption></figure>
-      <figure class="m4">{img("kits-registros", "Kits com registros estocados no galpão", "(max-width: 900px) 50vw, 25vw")}<figcaption>Registros montados e testados.</figcaption></figure>
-      <figure class="m5">{img("carga-kits", "Kits com tubos vermelhos de água quente carregados no caminhão", "(max-width: 900px) 100vw, 33vw")}<figcaption>Carga separada por pavimento.</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section class="section bg-white" aria-labelledby="ct-h">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 id="ct-h">Central técnica.</h2>
-      <p>Respostas diretas para as dúvidas que mais aparecem em obra e em projeto. Sem jargão de catálogo.</p>
-    </div>
-    <ul class="guides">
-      {guide_links(limit=4)}
-    </ul>
-    <p style="margin-top:2rem"><a class="btn btn-line" href="central-tecnica.html">Ver todos os guias {I["arrow"]}</a></p>
+<section class="section bg-aco" aria-labelledby="ct-h">
+  <div class="wrap central">
+    <div><h2 id="ct-h">Central técnica</h2><p>Guias para decidir sistema, norma e método antes de comprar.</p><p><a href="central-tecnica.html">Ver todos os guias</a></p></div>
+    <ul class="guides">{guide_links()}</ul>
   </div>
 </section>
 
 <section class="section" aria-labelledby="ig-h">
   <div class="wrap">
-    <div class="section-head">
-      <h2 id="ig-h">A fábrica e a obra, toda semana no Instagram.</h2>
-      <p>Bastidores, testes, comparativos e explicações técnicas em vídeos curtos. <a href="{IG}" target="_blank" rel="noopener">Seguir @myb.hidraulica</a></p>
-    </div>
+    <h2 id="ig-h">Vídeos da fábrica e da obra</h2>
+    <p><a href="{IG}" target="_blank" rel="noopener">Seguir @myb.hidraulica no Instagram</a></p>
     <div class="reels">{reel_html}</div>
   </div>
 </section>
 '''
-    page("index", "MYB Hidráulica | Engenharia de instalações prediais em termoplásticos",
-         "Engenharia, consultoria técnica e industrialização de instalações prediais: água quente, água fria, gás e ar-condicionado em termoplásticos de alto desempenho. Fábrica em Cajamar (SP).",
-         body, ORG)
+    page("index", "Kits hidráulicos para construtoras em São Paulo | MYB",
+         "Engenharia e fábrica de kits hidráulicos para construtoras: levantamento do projeto, kits testados, Steel Wall e material de água e gás. Fábrica em Cajamar.", body)
 
 
 GUIDES = [
-    ("ppr-pert", "PPR, PE-Xa ou PE-RT: qual tubo em cada trecho", "--quente", "Água quente e fria",
-     "Rígido por termofusão ou flexível por união mecânica? Depende do trecho, da temperatura e de quem vai instalar."),
-    ("termofusao", "Termofusão: como duas peças viram uma", "--fria", "Água quente e fria",
-     "O que acontece a 260 °C, por que a junta não tem rosca nem cola e onde ficam os cuidados."),
-    ("sigas-cobre", "Gás sem cobre: Sigas na prumada e no ramal", "--gas", "Gás",
-     "Alma de aço, capa de polietileno e normas de instalação. E por que ninguém furta tubo de gás em termoplástico."),
-    ("ar-sem-cobre", "Linha frigorígena de ar-condicionado em multicamada", "--ar", "Ar-condicionado",
-     "Onde o tubo multicamada substitui o cobre na infraestrutura de split, multi split e VRF."),
-    ("kit-cronograma", "Kit industrializado: o que muda no cronograma", "--ind", "Industrialização",
-     "Montagem fora do canteiro, teste antes da entrega e menos gente no andar tipo."),
-    ("shaft-visitavel", "Shaft visitável e manutenção sem quebra", "--eng", "Engenharia",
-     "Por que pensar a manutenção no projeto barateia a obra e a vida útil do prédio."),
+    ("guia-ppr-pex-pert", "PPR, PEX ou PERT: qual tubo usar em cada trecho", "--quente", "Água quente e fria", "Rígido por termofusão ou flexível por união mecânica: o que muda na prumada, no kit e no ramal."),
+    ("guia-termofusao-ppr", "Termofusão de PPR: como funciona e onde estão os cuidados", "--fria", "Água quente e fria", "O que acontece a 260 °C, por que a junta não leva cola e o que conferir na obra."),
+    ("guia-gas-sem-cobre", "Tubulação de gás sem cobre: Sigas na prumada e no ramal", "--gas", "Gás", "Composição do tubo, normas ABNT e a diferença entre Termofusão e Flex."),
+    ("guia-ar-condicionado-multicamada", "Ar-condicionado em tubo multicamada no lugar do cobre", "--ar", "Ar-condicionado", "Fluidos, pressão e temperatura que o tubo atende, e o que confirmar com o fabricante."),
+    ("guia-kit-hidraulico", "Kit hidráulico ou montagem no andar: o que muda na obra", "--ind", "Industrialização", "O que passa para a fábrica, o que fica com o instalador e como comparar o custo."),
+    ("guia-shaft-visitavel", "Shaft visitável: como prever manutenção sem quebra", "--eng", "Engenharia", "Tampas, painéis e módulos removíveis, e o que decidir ainda no projeto."),
 ]
 
 
-def guide_links(limit=None):
-    out = []
-    for g in GUIDES[:limit]:
-        out.append(f'<li><a href="central-tecnica.html#{g[0]}"><span class="tag" style="--c:var({g[2]})"><i></i>{e(g[3])}</span><h3>{e(g[1])}</h3><p>{e(g[4])}</p></a></li>')
-    return "".join(out)
+def guide_links(limit=None, h="h3"):
+    return "".join(f'<li><a href="{g[0]}.html"><{h}>{e(g[1])}</{h}><p>{e(g[4])}</p></a></li>' for g in GUIDES[:limit])
 
 
 # ================================================================ SEGMENTS
@@ -430,55 +454,55 @@ SEG_CONTENT = {
 "agua-quente": dict(
     title="Água quente",
     lead="Sistemas para água quente em edifícios residenciais e comerciais, do aquecedor ao ponto de consumo, com tubo, conexão, isolamento e fixação especificados para a temperatura e a pressão de trabalho.",
-    aside=("Sistemas que especificamos", "<p>PPR Acqua System PN20 e PN25 · PE-RT tipo II Acqua System Flex · PPR com alma de alumínio (Acqua Lúminum)</p>"),
+    aside=("Sistemas que especificamos", "<p>PPR Acqua System PN20 e PN25 · PERT tipo II Acqua System Flex · PPR com alma de alumínio (Acqua Lúminum)</p>"),
     photo=("kit-chuveiro-ppr", "Kit de chuveiro em PPR com misturador, montado na estrutura metálica"),
     body=lambda: f'''
 <h2>Qual sistema em cada trecho</h2>
-<p>Na água quente, o que decide o sistema é a combinação de temperatura, pressão, traçado e forma de instalação. Em prédios, o mais comum é PPR nas prumadas e nos kits rígidos, e PE-RT nos ramais que correm por dentro do drywall.</p>
+<p>Na água quente, o que decide o sistema é a combinação de temperatura, pressão, traçado e forma de instalação. Em prédios, o mais comum é PPR nas prumadas e nos kits rígidos, e PERT nos ramais que correm por dentro do drywall.</p>
 {spec(["Sistema", "União", "Diâmetros", "Onde rende mais"], [
     ["PPR PN20 / PN25", "Termofusão a 260 °C, sem rosca, solda ou cola", "20 a 160 mm", "Prumadas, barriletes, kits rígidos de chuveiro e aquecedor"],
-    ["PE-RT tipo II", "Mecânica: anel deslizante ou crimpagem", "16 a 32 mm", "Ramais ponto a ponto em drywall, ligação ao misturador"],
+    ["PERT tipo II", "Mecânica: anel deslizante ou crimpagem", "16 a 32 mm", "Ramais ponto a ponto em drywall, ligação ao misturador"],
     ["PPR com alma de alumínio", "Termofusão, após raspar a camada externa", "Linha Acqua Lúminum", "Trechos aparentes e calefação, onde a dilatação precisa ser menor"],
 ])}
 <h2>O que resolver no projeto</h2>
 <ul>
-  <li><strong>Dilatação térmica.</strong> Tubo de água quente trabalha. Pontos fixos e deslizantes precisam estar definidos no projeto e na fixação.</li>
+  <li><strong>Dilatação térmica.</strong> O tubo de água quente se movimenta com a temperatura. Pontos fixos e deslizantes precisam estar definidos no projeto e na fixação.</li>
   <li><strong>Isolamento.</strong> Tubulação isolada perde menos calor no caminho e evita condensação. A MYB entrega o trecho já isolado de fábrica quando o projeto pede.</li>
-  <li><strong>Raios UV.</strong> PPR e PE-RT não devem ficar expostos ao sol sem proteção.</li>
+  <li><strong>Raios UV.</strong> PPR e PERT não devem ficar expostos ao sol sem proteção.</li>
   <li><strong>Transição para metal.</strong> Registros, misturadores e aquecedores se ligam por peças de transição rosca-fusão, nunca por rosca aberta no tubo.</li>
   <li><strong>Ponto e fixação do aquecedor.</strong> Na parede hidráulica, as chapas de fixação do aquecedor e do tanque saem da fábrica posicionadas e identificadas.</li>
 </ul>
 <h2>Como a MYB entra</h2>
-<p>Kits de chuveiro com registro ou misturador, em PPR ou PE-RT, para chuveiro elétrico ou com aquecedor; paredes hidráulicas com ponto do aquecedor; e o restante do material da obra no mesmo pedido. Os tubos e conexões são das linhas Acqua System, da Tecnofluidos, com garantia do fabricante.</p>
+<p>Kits de chuveiro com registro ou misturador, em PPR ou PERT, para chuveiro elétrico ou com aquecedor; paredes hidráulicas com ponto do aquecedor; e o restante do material da obra no mesmo pedido. Os tubos e conexões são das linhas Acqua System, da Tecnofluidos, com garantia do fabricante.</p>
 <h2>Dúvidas frequentes</h2>
 {faq([
-    ("PPR ou PE-RT na água quente?", "Os dois servem. O PPR é rígido e forma uma peça só na termofusão, o que favorece prumadas e kits. O PE-RT é flexível, usa menos conexões e corre melhor dentro do drywall. Muitas obras usam os dois, cada um no seu trecho."),
+    ("PPR ou PERT na água quente?", "Os dois servem. O PPR é rígido e forma uma peça só na termofusão, o que favorece prumadas e kits. O PERT é flexível, usa menos conexões e corre melhor dentro do drywall. Muitas obras usam os dois, cada um no seu trecho."),
     ("Preciso isolar a tubulação de água quente?", "Em trechos longos ou que passam por áreas frias, sim: o isolamento reduz a perda de calor e a espera pela água quente no ponto. O projeto define onde."),
     ("Posso ligar o PPR direto num registro metálico?", "Não por rosca no tubo. A ligação é feita com conexão de transição, que tem inserto metálico de um lado e termofusão do outro."),
-    ("Dá para usar PE-RT com aquecedor a gás?", "Sim, dentro dos limites de pressão e temperatura do fabricante: 10 bar na água fria e 6 bar a 70 °C para o PE-RT tipo II."),
+    ("Dá para usar PERT com aquecedor a gás?", "Sim, dentro dos limites de pressão e temperatura do fabricante: 10 bar na água fria e 6 bar a 70 °C para o PERT tipo II."),
 ])}'''),
 
 "agua-fria": dict(
     title="Água fria",
     lead="Prumadas, barriletes, ramais e áreas molhadas com tubo, conexão e pressão de trabalho especificados, dimensionados conforme a ABNT NBR 5626.",
-    aside=("Sistemas que especificamos", "<p>PPR Acqua System PN12 e PN20 · PE-Xa (ABNT NBR 15939) · PE-RT tipo II (ISO 22391)</p>"),
+    aside=("Sistemas que especificamos", "<p>PPR Acqua System PN12 e PN20 · PE-Xa (ABNT NBR 15939) · PERT tipo II (ISO 22391)</p>"),
     photo=("kits-registros", "Kits de água fria com registros montados no galpão da MYB"),
     body=lambda: f'''
 <h2>Qual sistema em cada trecho</h2>
-<p>Água fria parece simples, mas é onde está o maior volume de material da obra. Escolher bem o sistema em cada trecho reduz conexões, tempo de instalação e pontos de vazamento.</p>
+<p>A água fria concentra muito material na obra. O sistema certo em cada trecho reduz conexões e tempo de instalação.</p>
 {spec(["Sistema", "Pressão / classe", "Diâmetros", "Onde rende mais"], [
     ["PPR PN12", "Somente água fria (linhas azuis no tubo)", "20 a 160 mm", "Prumadas e barriletes de água fria"],
     ["PPR PN20", "Água fria e quente", "20 a 160 mm", "Kits, cavaletes e trechos que dividem o shaft com a água quente"],
     ["PE-Xa", "ABNT NBR 15939", "16 a 32 mm", "Ramais flexíveis, distribuição por manifold"],
-    ["PE-RT tipo II", "10 bar na água fria · ISO 22391", "16 a 32 mm", "Ramais ponto a ponto, área de serviço, cozinha"],
+    ["PERT (PE-RT tipo II)", "10 bar na água fria · ISO 22391", "16 a 32 mm", "Ramais ponto a ponto, área de serviço, cozinha"],
 ])}
-<div class="note"><strong>Ligação entre sistemas.</strong> PE-RT e PE-Xa se ligam ao PPR por adaptador de transição, não por termofusão direta.</div>
+<div class="note"><strong>Ligação entre sistemas.</strong> PERT e PE-Xa se ligam ao PPR por adaptador de transição, não por termofusão direta.</div>
 <h2>O que resolver no projeto</h2>
 <ul>
   <li><strong>Pontos por tipologia.</strong> Lavatório, vaso, ducha higiênica, pia, máquina de lavar e tanque: cada ponto com altura e afastamento definidos vira cota de fábrica.</li>
   <li><strong>Registros e medição.</strong> Registro geral, de gaveta e de pressão, e cavaletes de medição individualizada no shaft.</li>
   <li><strong>Fixação.</strong> Prumadas fixadas com suportes de engenharia (Demafix), com pontos fixos e deslizantes.</li>
-  <li><strong>Raio de curvatura.</strong> Nos tubos flexíveis, respeitar o raio mínimo: 5 vezes o diâmetro no PE-RT e 6 vezes no PE-Xa.</li>
+  <li><strong>Raio de curvatura.</strong> Nos tubos flexíveis, respeitar o raio mínimo: 5 vezes o diâmetro no PERT e 6 vezes no PE-Xa.</li>
 </ul>
 <h2>Como a MYB entra</h2>
 <p>Kits de área de serviço, travessas de registro, kits chicote para os sub-ramais e cavaletes modulares de shaft, todos montados por tipologia e testados antes da entrega. O restante do material de água fria vai no mesmo pedido.</p>
@@ -519,7 +543,7 @@ SEG_CONTENT = {
 
 "ar-condicionado": dict(
     title="Ar-condicionado",
-    lead="Infraestrutura frigorígena em tubo multicamada para split, multi split e VRF. A tubulação deixa de ser de cobre e passa a ser especificada como o resto da instalação predial.",
+    lead="Infraestrutura frigorígena em tubo multicamada para split, multi split e VRF. Substitui o cobre e entra no mesmo levantamento da água e do gás.",
     aside=("Sistema que especificamos", "<p>Sigas Air Tec: multicamada PE-RT / alumínio / PE-RT, norma ASTM F3346-19</p>"),
     photo=None,
     body=lambda: f'''
@@ -554,7 +578,7 @@ SEG_CONTENT = {
     photo=("parede-hidraulica", "Parede hidráulica MYB: estrutura galvanizada do piso ao teto com tubulações e chapas identificadas"),
     body=lambda: f'''
 <h2>Por que industrializar</h2>
-<p>Um prédio repete a mesma tipologia dezenas ou centenas de vezes. Montar cada banheiro no canteiro é repetir o mesmo trabalho, com variação de qualidade a cada andar. Na fábrica, a tipologia vira um kit, e o kit sai igual do primeiro ao último.</p>
+<p>Um prédio repete a mesma tipologia dezenas ou centenas de vezes. Montar cada banheiro no canteiro é repetir o mesmo trabalho, com variação de qualidade a cada andar. Na fábrica, a tipologia vira um kit montado sempre na mesma cota.</p>
 <ul>
   <li><strong>Obra padronizada:</strong> o mesmo kit, a mesma cota, em todas as unidades.</li>
   <li><strong>Menos retrabalho:</strong> cada kit passa por teste de estanqueidade antes da entrega.</li>
@@ -563,11 +587,11 @@ SEG_CONTENT = {
 </ul>
 <h2>O que sai da fábrica</h2>
 {spec(["Produto", "O que é", "Onde vai"], [
-    ["Kit de chuveiro", "Registro ou misturador, tubos e conexões montados em quadro, em PPR ou PE-RT", "Banheiros, para chuveiro elétrico ou com aquecedor"],
+    ["<a href=\"kits-hidraulicos.html#chuveiro\">Kit de chuveiro</a>", "Registro ou misturador, tubos e conexões montados em quadro, em PPR ou PERT", "Banheiros, para chuveiro elétrico ou com aquecedor"],
     ["Kit área de serviço", "Pontos de tanque e máquina de lavar montados por tipologia", "Áreas de serviço"],
     ["Kit chicote", "Sub-ramais flexíveis prontos para os pontos de consumo", "Banheiro, cozinha, lavabo, varanda"],
-    ["Parede hidráulica", "Estrutura galvanizada do piso ao teto com travessas e chapas identificadas: fixação e ponto do aquecedor, tanque, esgoto do tanque, suporte do medidor de gás", "Shafts e paredes técnicas"],
-    ["Steel Wall", "Shaft modular bipartido que dispensa alvenaria e montantes", "Shafts hidráulicos"],
+    ["<a href=\"parede-hidraulica.html\">Parede hidráulica</a>", "Estrutura galvanizada do piso ao teto com travessas e chapas identificadas: fixação e ponto do aquecedor, tanque, esgoto do tanque, suporte do medidor de gás", "Shafts e paredes técnicas"],
+    ["<a href=\"steel-wall.html\">Steel Wall</a>", "Shaft modular bipartido que dispensa alvenaria e montantes", "Shafts hidráulicos"],
     ["Kit chassi para lavatório", "Estrutura galvanizada com registros de água fria e quente, fixada abaixo do lavatório", "Banheiros e lavabos"],
 ])}
 <figure class="figure-wide">{img("kits-ppr-2", "Kits de PPR verdes empilhados no galpão, prontos para expedição", "(max-width: 1080px) 100vw, 800px")}<figcaption>Lote de kits de PPR por tipologia, pronto para expedição.</figcaption></figure>
@@ -582,7 +606,7 @@ SEG_CONTENT = {
 
 "engenharia": dict(
     title="Engenharia e soluções construtivas",
-    lead="Levantamento de quantitativos, compatibilização, pranchas para aprovação e desenvolvimento de soluções construtivas. É aqui que a proposta da MYB começa.",
+    lead="Levantamento de quantitativos, compatibilização, pranchas para aprovação e desenvolvimento de soluções construtivas.",
     aside=("Para quem", "<p>Engenharia de obra, suprimentos e coordenação de instalações de construtoras · projetistas · instaladoras</p>"),
     photo=None,
     body=lambda: f'''
@@ -594,9 +618,9 @@ SEG_CONTENT = {
   <li><strong>Comparativos de custo</strong> entre o método convencional e a solução industrializada.</li>
   <li><strong>Especificação técnica</strong> de sistemas, com aplicação e norma de cada trecho.</li>
 </ul>
-<figure class="figure-wide prancha"><img src="assets/img/prancha-kit.webp" alt="Prancha técnica de um kit de chuveiro com cotas da estrutura, posição do registro e vistas das cantoneiras" loading="lazy" width="1174" height="1009"><figcaption>Trecho de uma prancha de aprovação de kit de chuveiro: estrutura, cotas e posição de cada item.</figcaption></figure>
+<figure class="figure-wide prancha"><img src="assets/img/prancha-kit.webp" alt="Prancha técnica de um kit de chuveiro com cotas da estrutura, posição do registro e vistas das cantoneiras" loading="lazy" width="1174" height="979"><figcaption>Trecho de uma prancha de aprovação de kit de chuveiro: estrutura, cotas e posição de cada item.</figcaption></figure>
 <h2>Soluções construtivas</h2>
-<p>Quando o problema da obra não cabe num produto de catálogo, a engenharia desenvolve a solução. Foi assim que nasceu o <a href="steel-wall.html">Steel Wall</a>, o shaft modular bipartido com pedido de patente depositado no INPI, e as paredes hidráulicas com chapas específicas para cada obra.</p>
+<p>A engenharia também desenvolve soluções sob medida. Duas já são produto: o <a href="steel-wall.html">Steel Wall</a>, shaft modular bipartido com pedido de patente depositado no INPI, e a <a href="parede-hidraulica.html">parede hidráulica</a>, com chapas específicas para cada obra.</p>
 <h2>Consultoria para projetistas</h2>
 <p>Para escritórios de projeto, a MYB apoia a escolha do sistema em cada trecho, a compatibilização com a industrialização e as normas aplicáveis: ABNT NBR 5626 para água fria e quente, ABNT NBR 15526 para instalação de gás, ABNT NBR 17247 e 16821 para os sistemas de gás em termoplástico.</p>
 <h2>Dúvidas frequentes</h2>
@@ -608,10 +632,20 @@ SEG_CONTENT = {
 }
 
 
+SEO_SEG = {
+    "agua-quente": ("Água quente predial: PPR e PERT | MYB Hidráulica", "Tubulação de água quente para prédios em PPR e PERT: qual sistema usar em cada trecho, dilatação, isolamento e kits de chuveiro prontos."),
+    "agua-fria": ("Água fria predial: PPR, PEX e PERT | MYB Hidráulica", "Sistemas de água fria para edifícios em PPR, PEX e PERT: classes de pressão, diâmetros, normas ABNT e kits montados por tipologia."),
+    "gas": ("Tubulação de gás Sigas para prédios | MYB Hidráulica", "Rede de gás natural e GLP com Sigas Termofusão e Sigas Flex: normas, diâmetros, onde usar cada um e por que dispensar o cobre."),
+    "ar-condicionado": ("Tubulação de ar-condicionado sem cobre | MYB Hidráulica", "Tubo multicamada Sigas Air Tec para split, multi split e VRF: fluidos compatíveis, pressão, temperatura e o que conferir no projeto."),
+    "industrializacao": ("Industrialização de instalações prediais | MYB Hidráulica", "Kits, paredes hidráulicas e shafts montados em fábrica, testados e identificados por pavimento. Fábrica em Cajamar (SP)."),
+    "engenharia": ("Engenharia de instalações prediais | MYB Hidráulica", "Levantamento de quantitativos, pranchas por tipologia, comparativo de custo e especificação de sistemas de água, gás e ar-condicionado."),
+}
+
+
 def build_segments():
     for slug, s in SEG_CONTENT.items():
         seg = SEGMAP[slug]
-        hero = page_hero(seg[2], [("index.html", "Início"), (None, "Segmentos"), (None, s["title"])], e(s["title"]) + ".", e(s["lead"]), s["aside"][0], s["aside"][1])
+        hero = page_hero(seg[2], [("index.html", "Início"), (None, s["title"])], e(s["title"]), e(s["lead"]), s["aside"][0], s["aside"][1])
         photo = ""
         if s["photo"]:
             photo = f'<figure class="figure-wide" style="margin-top:0">{img(s["photo"][0], s["photo"][1], "(max-width: 1080px) 100vw, 800px", ratio="16/10")}</figure>'
@@ -629,13 +663,13 @@ def build_segments():
     </div>
   </div>
 </section>'''
-        page(slug, f"{s['title']} | MYB Hidráulica", s["lead"], body, ORG)
+        page(slug, SEO_SEG[slug][0], SEO_SEG[slug][1], body, [servico(s['title'], s['lead'], slug)])
 
 
 # ================================================================ STEEL WALL
 def build_steel_wall():
     hero = page_hero("--eng", [("index.html", "Início"), ("produtos.html", "Produtos"), (None, "Steel Wall")],
-        "Steel Wall: o shaft inteiro em estrutura metálica.",
+        "Steel Wall: shaft em estrutura metálica, sem alvenaria",
         "Shaft modular bipartido em aço galvanizado, fabricado pela MYB, que vai do piso ao teto, sustenta os kits hidráulicos e elétricos e recebe a placa de drywall diretamente.",
         "Pedido de patente", "<p>Depositado no INPI. Desenvolvido e fabricado pela MYB na unidade de Cajamar (SP).</p>")
     body = f'''{hero}
@@ -653,6 +687,7 @@ def build_steel_wall():
       <p>Montado o shaft, a equipe de drywall já faz o plaqueamento.</p>
       <figure class="figure-wide">{img("steel-wall-desenho", "Desenho técnico do Steel Wall em perspectiva, vista frontal desmontada e vista lateral montada, mostrando os dois módulos", "(max-width: 1080px) 100vw, 800px")}<figcaption>Os dois módulos independentes se encaixam na obra e formam um único shaft.</figcaption></figure>
       <h2>Como ele é</h2>
+      {figura_steel()}
       <ul>
         <li><strong>Aço galvanizado,</strong> fabricado na fábrica de chapas da MYB (linha TH Steel).</li>
         <li><strong>Bipartido:</strong> dois módulos complementares, mais fáceis de transportar, manusear e instalar.</li>
@@ -661,8 +696,9 @@ def build_steel_wall():
         <li><strong>Hidráulica e elétrica:</strong> sustenta, alinha e ancora kits e componentes dos dois sistemas.</li>
       </ul>
       <figure class="figure-wide">{img("steel-wall-kits", "Desenho do Steel Wall com tubulações de água quente e fria, registros e conexões ancorados na estrutura", "(max-width: 1080px) 100vw, 800px")}<figcaption>A mesma estrutura recebe e ancora tubos, registros e conexões.</figcaption></figure>
-      <figure class="figure-wide">{img("steel-wall-retirada", "Sequência de fotos de um técnico retirando e recolocando um módulo do Steel Wall", "(max-width: 1080px) 100vw, 800px")}<figcaption>Módulo separado, reposicionado e recomposto: manutenção sem quebrar parede.</figcaption></figure>
+      <figure class="figure-wide">{img("steel-wall-retirada", "Técnico separa, reposiciona e recoloca um módulo do Steel Wall", "(max-width: 1080px) 100vw, 800px")}<figcaption>Módulo separado, reposicionado e recomposto: manutenção sem quebrar parede.</figcaption></figure>
       <h2>O comparativo de 450 unidades</h2>
+      {comparativo()}
       <p>Estudo feito para uma obra real com 450 unidades: 359 com kit de chuveiro e kit de área de serviço e 91 nas versões com aquecedor. Os valores comparam o modelo com alvenaria e drywall com o modelo Steel Wall.</p>
       <div class="table-scroll"><table class="compare">
         <thead><tr><th scope="col">Item</th><th scope="col" class="r">Alvenaria + drywall</th><th scope="col" class="r">Steel Wall</th></tr></thead>
@@ -686,13 +722,13 @@ def build_steel_wall():
   </div>
 </section>'''
     page("steel-wall", "Steel Wall: shaft modular bipartido | MYB Hidráulica",
-         "Shaft modular bipartido em aço galvanizado que dispensa alvenaria e montantes. Estudo de 450 unidades: R$ 92.469 de economia, cerca de 17%.", body, ORG)
+         "Shaft modular bipartido em aço galvanizado que dispensa alvenaria e montantes. Estudo de 450 unidades: R$ 92.469 de economia, cerca de 17%.", body)
 
 
 # ================================================================ PRODUTOS
 PROD_GROUPS = [
-    ("Kits hidráulicos", "TH Kits. Montados por tipologia, em PPR ou PE-RT, testados antes da entrega.", [
-        ("kit-chuveiro-ppr", "Kit de chuveiro", "Registro ou misturador montados em quadro metálico. Versões para chuveiro elétrico e com aquecedor, para drywall ou alvenaria.", "PPR (CH001 a CH010) · PE-RT (CH011 a CH020)"),
+    ("Kits hidráulicos", "TH Kits. Montados por tipologia, em PPR ou PERT, testados antes da entrega.", [
+        ("kit-chuveiro-ppr", "Kit de chuveiro", "Registro ou misturador montados em quadro metálico. Versões para chuveiro elétrico e com aquecedor, para drywall ou alvenaria.", "PPR (CH001 a CH010) · PERT (CH011 a CH020)"),
         ("kits-ppr", "Kit área de serviço", "Pontos de tanque e máquina de lavar na cota do projeto, com as chapas de fixação que a obra precisa.", "Sob projeto, por tipologia"),
         ("chicote", "Kit chicote", "Sub-ramais flexíveis prontos para banho, cozinha, lavabo, varanda gourmet, filtro e geladeira.", "CHT001 a CHT012"),
         ("kits-registros", "Travessas", "Travessas de registro geral, vaso, ducha higiênica e lavatório, e travessas sob encomenda.", "TR001 a TR009"),
@@ -711,25 +747,25 @@ PROD_GROUPS = [
 
 SYSTEMS = [
     ("Acqua System (PPR)", "Água fria e quente por termofusão, 20 a 160 mm, PN12 a PN25."),
-    ("Acqua System Flex (PE-RT tipo II e PE-Xa)", "Tubo flexível 16 a 32 mm, união por anel deslizante ou crimpagem."),
+    ("Acqua System Flex (PERT tipo II e PE-Xa)", "Tubo flexível 16 a 32 mm, união por anel deslizante ou crimpagem."),
     ("Sigas Termofusão e Sigas Flex", "Gás natural e GLP em termoplástico com alma de aço e multicamada."),
     ("Sigas Air Tec", "Multicamada para linha frigorígena de ar-condicionado."),
     ("Duratop X e XR", "Esgoto de alta temperatura com junta deslizante; XR com desempenho acústico."),
     ("Duratop Sifonix", "Drenagem sifônica de águas pluviais para coberturas e galpões."),
-    ("Tubotherm", "Piso aquecido em PE-RT termofundido, com coletores pré-montados."),
+    ("Tubotherm (PEX)", "Sistema flexível em PEX para água quente e fria, conforme a ABNT NBR 15939, com união por anel deslizante ou crimpagem."),
     ("Demafix", "Suportes de engenharia para fixação de prumadas e ramais, de 16 a 160 mm."),
     ("Tampas de inspeção", "Fechadas (TPF) e ventiladas (TPA), 300 × 200 e 500 × 300 mm, para shaft visitável."),
 ]
 
 
 def build_produtos():
-    hero = page_hero(None, [("index.html", "Início"), (None, "Produtos")], "Produtos.",
+    hero = page_hero(None, [("index.html", "Início"), (None, "Produtos")], "Produtos",
         "O que a MYB fabrica e o que fornece. Os kits e as estruturas são feitos sob projeto; os sistemas de tubulação são das linhas Tecnofluidos, que a MYB especifica e distribui pela TH Flex.",
         "Não achou o que procura?", f'<p>Muito do que a MYB fabrica é sob encomenda. <a href="contato.html">Envie o projeto</a> e a engenharia propõe a solução.</p>')
     groups = []
     for title, sub, items in PROD_GROUPS:
         cards = "".join(f'<article class="prod">{img(i[0], i[1], "(max-width: 620px) 100vw, (max-width: 900px) 50vw, 33vw")}<h3>{e(i[1])}</h3><p>{e(i[2])}</p><span class="meta">{e(i[3])}</span></article>' for i in items)
-        groups.append(f'<section class="prod-group"><header><h2>{e(title)}</h2><p>{e(sub)}</p></header><div class="prod-list">{cards}</div></section>')
+        groups.append(f'<section class="prod-group"><header><h2>{e(title)}</h2><p>{e(sub)}</p></header><div class="prod-list n{len(items)}">{cards}</div></section>')
     sys_rows = "".join(f"<tr><th scope=\"row\">{e(a)}</th><td>{e(b)}</td></tr>" for a, b in SYSTEMS)
     body = f'''{hero}
 <section class="section">
@@ -743,61 +779,217 @@ def build_produtos():
   </div>
 </section>'''
     page("produtos", "Produtos: kits, estruturas e sistemas | MYB Hidráulica",
-         "Kits hidráulicos, Steel Wall, parede hidráulica, chassi, carenagens e sistemas de tubulação em PPR, PE-RT, Sigas e Duratop.", body, ORG)
+         "Kits hidráulicos, Steel Wall, parede hidráulica, chassi, carenagens e sistemas de tubulação em PPR, PERT, Sigas e Duratop.", body)
 
 
-# ================================================================ CENTRAL TÉCNICA
-ARTICLES = {
-"ppr-pert": '''<p>Não existe tubo melhor em absoluto. Existe o tubo certo para cada trecho. Em edifícios, a escolha costuma se dividir assim:</p>
-<ul>
-<li><strong>PPR</strong> é rígido e une por termofusão. Funciona muito bem em prumadas, barriletes e kits, onde a geometria é fixa e o trecho se repete. Existe em classes de pressão: PN12 só para água fria, PN20 e PN25 para fria e quente.</li>
-<li><strong>PE-Xa</strong> é flexível, une por conexão mecânica e segue a ABNT NBR 15939. Atende bem a distribuição por manifold e os ramais longos.</li>
-<li><strong>PE-RT tipo II</strong> também é flexível, segue a ISO 22391 e trabalha a 10 bar na água fria e 6 bar a 70 °C. É opaco, o que impede algas, e vai do registro ao ponto sem conexões no meio.</li>
-</ul>
-<p>Na prática, muitos projetos usam PPR até o kit e PE-RT do kit até o ponto de consumo. A ligação entre os dois é feita por adaptador de transição, nunca por termofusão direta.</p>''',
-"termofusao": '''<p>Na termofusão, o tubo e a conexão de PPR são aquecidos ao mesmo tempo, a cerca de 260 °C, com uma ferramenta própria. Encaixados ainda quentes, os dois materiais se fundem e esfriam como uma peça só.</p>
-<p>Por isso a junta não tem rosca, cola nem solda, e não depende de anel de vedação. O cuidado está no processo: tempo de aquecimento conforme o diâmetro, encaixe alinhado e sem girar, e tempo de resfriamento antes de mexer na peça.</p>
-<p>Em trechos expostos ao sol, o PPR precisa de proteção contra UV. Onde há dilatação, a fixação precisa prever pontos fixos e deslizantes. E a ligação com registros e metais sempre passa por uma conexão de transição rosca-fusão.</p>''',
-"sigas-cobre": '''<p>O Sigas Termofusão é um tubo com alma de aço, de no mínimo 0,8 mm, e capa de polietileno, de no mínimo 2,3 mm. O aço dá resistência mecânica; o polietileno protege contra corrosão. A união é por termofusão, sem selante e sem solda.</p>
-<p>O sistema segue as ABNT NBR 17247-1 e 2, e a instalação segue a ABNT NBR 15526. Para levar o gás até o ponto de consumo, o Sigas Flex, multicamada PE-X / alumínio / PE-X, liga direto ao Termofusão e é prensado no final da montagem.</p>
-<p>Há um efeito prático que a obra sente: o tubo não tem valor de sucata. Rede de cobre some do canteiro; rede de Sigas, não.</p>''',
-"ar-sem-cobre": '''<p>A linha frigorígena de split, multi split e VRF tradicionalmente é feita em cobre. O Sigas Air Tec é um tubo multicamada PE-RT / alumínio / PE-RT, preto, para fluidos refrigerantes como R410A, R32, R22, R134A e R407A, de 14 a 20 mm, a 45 bar e de −40 a 95 °C, conforme a ASTM F3346-19.</p>
-<p>Tratar a infraestrutura de ar-condicionado como sistema de tubulação desde o projeto permite levantá-la, especificá-la e entregá-la junto com água e gás. A compatibilidade final com cada equipamento deve ser conferida com o fabricante do ar-condicionado.</p>''',
-"kit-cronograma": '''<p>No método convencional, o banheiro é montado no andar: o instalador mede, corta, une e testa, unidade por unidade. Com o kit, essa etapa acontece na fábrica, em série, e chega à obra pronta.</p>
-<ul>
-<li><strong>Menos tempo no andar tipo:</strong> o instalador fixa o kit na estrutura e liga.</li>
-<li><strong>Menos variação:</strong> a cota do ponto sai igual em todas as unidades.</li>
-<li><strong>Menos retrabalho:</strong> o kit passa por teste de estanqueidade antes de sair.</li>
-<li><strong>Menos resíduo e perda:</strong> sobra de tubo e conexão fica na fábrica.</li>
-</ul>
-<p>O kit pode custar mais que o material solto. A comparação certa é com o custo total do trecho: material, mão de obra, perda, retrabalho e prazo.</p>''',
-"shaft-visitavel": '''<p>Prumadas, registros e medidores ficam dentro do shaft por décadas. Se o shaft é fechado em alvenaria, qualquer manutenção vira quebra-quebra e reforma de acabamento.</p>
-<p>O shaft visitável prevê acesso desde o projeto: tampas de inspeção nos pontos certos e estrutura que permita chegar à tubulação. No <a href="steel-wall.html">Steel Wall</a>, o módulo inteiro pode ser retirado e recolocado sem quebrar parede.</p>
-<p>Pensar a manutenção na fase de projeto custa pouco. Corrigir depois, com o prédio ocupado, custa muito.</p>''',
-}
-
-
-def build_central():
-    hero = page_hero(None, [("index.html", "Início"), (None, "Central técnica")], "Central técnica.",
-        "Guias curtos sobre sistemas de tubulação em termoplásticos, normas e industrialização predial, escritos pela engenharia da MYB.",
-        "Tem uma dúvida que não está aqui?", f'<p>Pergunte à engenharia pelo <a href="{wa("Olá! Tenho uma dúvida técnica:")}" target="_blank" rel="noopener">WhatsApp</a>. As perguntas mais frequentes viram guia.</p>')
-    toc = "".join(f'<li><a href="#{g[0]}">{e(g[1])}</a></li>' for g in GUIDES)
-    arts = "".join(f'<section id="{g[0]}" style="--c:var({g[2]})"><span class="tag" style="--c:var({g[2]})"><i></i>{e(g[3])}</span><h2 style="margin-top:.2em">{e(g[1])}</h2>{ARTICLES[g[0]]}</section><hr class="rule" style="margin:3rem 0">' for g in GUIDES)
+# ================================================================ KITS HIDRÁULICOS
+def build_kits():
+    hero = page_hero(None, [("index.html", "Início"), ("produtos.html", "Produtos"), (None, "Kits hidráulicos")], "Kits hidráulicos industrializados para construtoras",
+        "Conjuntos de tubos, conexões e registros montados em fábrica, na cota do projeto, e testados antes de ir para a obra. A MYB produz em PPR e em PERT.",
+        "Para orçar", "<p>Projeto hidráulico em PDF ou DWG e o número de unidades de cada tipologia.</p>")
     body = f'''{hero}
 <section class="section-tight">
   <div class="wrap content-grid">
-    <article class="prose">{arts}</article>
-    <div>{sticky("Consultoria técnica", "Projetista ou engenheiro de obra? A engenharia da MYB ajuda na escolha do sistema e na compatibilização com a industrialização.", "Falar com a engenharia")}
-      <nav aria-label="Guias" style="margin-top:1.5rem"><h3 style="font-size:1rem">Neste guia</h3><ul class="toc">{toc}</ul></nav></div>
+    <article class="prose">
+      <figure class="figure-wide" style="margin-top:0">{img("kits-registros", "Fileiras de kits hidráulicos com registros no galpão da MYB", "(max-width: 1080px) 100vw, 800px", ratio="16/10")}<figcaption>Lote de kits com registros aguardando expedição.</figcaption></figure>
+      <h2>Quais kits a MYB fabrica</h2>
+      {spec(["Kit", "O que vem montado", "Códigos do catálogo"], [
+        ["Chuveiro em PPR", "Registro ou misturador em quadro metálico, união por termofusão", "CH001 a CH010"],
+        ["Chuveiro em PERT", "Mesma função, com tubo flexível e união mecânica", "CH011 a CH020"],
+        ["Travessas", "Registro geral, vaso, ducha higiênica e lavatório", "TR001 a TR009"],
+        ["Chassi", "Estrutura com pontos de lavatório, cozinha, lavabo, varanda, lava-louça e geladeira", "CHS001 a CHS010"],
+        ["Chicote", "Sub-ramais flexíveis para banho, cozinha, lavabo, varanda, filtro e geladeira", "CHT001 a CHT012"],
+        ["Área de serviço", "Pontos de tanque e máquina de lavar", "Sob projeto"],
+      ])}
+      <h2 id="chuveiro">Kit de chuveiro</h2>
+      <p>O quadro galvanizado já traz os registros ou o misturador e a subida para o ponto do chuveiro. Há versões para chuveiro elétrico e para aquecedor, em drywall ou alvenaria.</p>
+      <figure class="figure-wide foto-alta">{img("kit-chuveiro-ppr", "Kit de chuveiro em PPR verde com misturador, montado em quadro galvanizado", "(max-width: 700px) 100vw, 420px")}<figcaption>Kit de chuveiro em PPR com misturador.</figcaption></figure>
+      <h2 id="lavatorio">Kit chassi para lavatório</h2>
+      <p>Estrutura galvanizada com os registros de água fria e quente, fixada na parede abaixo do lavatório. Uma carenagem metálica ou plástica cobre o conjunto e dá o acabamento. O rasgo do esgoto fica na altura definida no projeto.</p>
+      <figure class="figure-wide par">{img("chassi-lavatorio", "Kit chassi para lavatório com registros", "(max-width: 700px) 50vw, 380px")}{img("carenagem-metalica", "Carenagem metálica branca com furos para esgoto e água", "(max-width: 700px) 50vw, 380px")}<figcaption>O kit chassi e a carenagem metálica que vai por cima.</figcaption></figure>
+      <h2>PPR ou PERT no kit</h2>
+      {spec(["", "PPR", "PERT"], [
+        ["Tubo", "Rígido", "Flexível"],
+        ["União", "Termofusão a 260 °C", "Anel deslizante ou crimpagem"],
+        ["Diâmetros", "20 a 160 mm", "16 a 32 mm"],
+        ["Onde costuma entrar", "Prumadas e kits de geometria fixa", "Ramais dentro do drywall e chicotes"],
+      ])}
+      <p>Muitos projetos usam os dois: PPR até o kit e PERT do kit ao ponto de consumo, ligados por adaptador de transição. O <a href="guia-ppr-pex-pert.html">guia de PPR, PEX e PERT</a> explica a escolha.</p>
+      <h2>Como o kit chega na obra</h2>
+      <p>Os kits saem identificados por pavimento e unidade, depois do teste de estanqueidade. O restante do material de água e gás pode ir no mesmo pedido.</p>
+      <h2>Dúvidas frequentes</h2>
+      {faq([
+        ("Quando compensa usar kit hidráulico?", "Quando a mesma tipologia se repete. No levantamento, a engenharia indica o que compensa industrializar e o que segue como material solto."),
+        ("O kit serve para drywall e alvenaria?", "Sim. A estrutura metálica facilita a fixação em drywall, e os kits também podem ser aplicados em alvenaria."),
+        ("Dá para mudar a cota ou os pontos?", "Sim. O kit é feito a partir do seu projeto, e cada tipologia tem uma prancha para aprovação antes da produção."),
+        ("O kit custa mais que o material solto?", "Pode custar. A conta certa inclui mão de obra no andar, perda de material, retrabalho e prazo."),
+      ])}
+    </article>
+    <div>{sticky("Orçar kits", "Envie o projeto e o número de unidades por tipologia. A engenharia devolve o levantamento e a proposta.")}
+      <nav aria-label="Produtos relacionados" style="margin-top:1.5rem"><h3 style="font-size:1rem">Veja também</h3><ul class="toc"><li><a href="parede-hidraulica.html">Parede hidráulica</a></li><li><a href="steel-wall.html">Steel Wall</a></li><li><a href="industrializacao.html">Industrialização predial</a></li><li><a href="guia-kit-hidraulico.html">Kit ou montagem no andar</a></li></ul></nav></div>
   </div>
 </section>'''
-    page("central-tecnica", "Central técnica | MYB Hidráulica",
-         "Guias técnicos sobre PPR, PE-RT, termofusão, Sigas, ar-condicionado sem cobre, kits industrializados e shaft visitável.", body, ORG)
+    page("kits-hidraulicos", "Kits hidráulicos industrializados | MYB Hidráulica",
+         "Kits hidráulicos em PPR e PERT para construtoras: chuveiro, lavatório, área de serviço, travessas e chicotes, montados por tipologia e testados em fábrica.", body,
+         [servico("Kits hidráulicos industrializados", "Fabricação de kits hidráulicos em PPR e PERT por tipologia, com teste de estanqueidade.", "kits-hidraulicos")])
+
+
+# ================================================================ PAREDE HIDRÁULICA
+def build_parede():
+    hero = page_hero(None, [("index.html", "Início"), ("produtos.html", "Produtos"), (None, "Parede hidráulica")], "Parede hidráulica pronta para drywall",
+        "Estrutura galvanizada do piso ao teto com tubos, registros e chapas de fixação já na posição. Cada travessa sai da fábrica com etiqueta que diz o que ela recebe.",
+        "Sob projeto", "<p>As chapas mudam conforme a obra: aquecedor, tanque, esgoto do tanque, medidor de gás.</p>")
+    body = f'''{hero}
+<section class="section-tight">
+  <div class="wrap content-grid">
+    <article class="prose">
+      <figure class="figure-wide par" style="margin-top:0">{img("parede-hidraulica", "Parede hidráulica MYB vista inteira, com tubos vermelhos e azuis", "(max-width: 700px) 50vw, 380px")}{img("parede-hidraulica-travessas", "Travessas da parede hidráulica com etiquetas de identificação", "(max-width: 700px) 50vw, 380px")}<figcaption>A estrutura inteira e o detalhe das travessas identificadas.</figcaption></figure>
+      <h2>O que ela reúne</h2>
+      <ul>
+        <li>Fixação e ponto do aquecedor</li>
+        <li>Fixação e ponto do tanque, com o esgoto</li>
+        <li>Suporte do medidor de gás, quando o projeto pede</li>
+        <li>Registros e tubulação de água fria e quente</li>
+      </ul>
+      <h2>Parede hidráulica e Steel Wall são produtos diferentes</h2>
+      {spec(["", "Parede hidráulica", "Steel Wall"], [
+        ["Função", "Reúne pontos e fixações numa estrutura pronta", "Forma o próprio shaft, no lugar da alvenaria"],
+        ["Construção", "Estrutura galvanizada com travessas e chapas", "Dois módulos galvanizados que se encaixam"],
+        ["Manutenção", "Acesso definido no projeto", "O módulo pode ser retirado e recolocado"],
+      ])}
+      <p>A mesma obra pode usar os dois. Veja o <a href="steel-wall.html">Steel Wall e o estudo de custo com 450 unidades</a>.</p>
+      <h2>Dúvidas frequentes</h2>
+      {faq([
+        ("A parede hidráulica já vem testada?", "Sim. As tubulações passam por teste de estanqueidade na fábrica antes da entrega."),
+        ("As chapas são padronizadas?", "Não. Quantidade, altura e função de cada chapa seguem o projeto da obra."),
+        ("O que preciso enviar para orçar?", "O projeto hidráulico em PDF ou DWG, com aquecedor, tanque e medidor definidos, e o número de unidades."),
+      ])}
+    </article>
+    <div>{sticky("Orçar parede hidráulica", "Mande o projeto da área de serviço ou do shaft. A engenharia devolve a prancha para aprovação.")}
+      <nav aria-label="Produtos relacionados" style="margin-top:1.5rem"><h3 style="font-size:1rem">Veja também</h3><ul class="toc"><li><a href="kits-hidraulicos.html">Kits hidráulicos</a></li><li><a href="steel-wall.html">Steel Wall</a></li><li><a href="guia-shaft-visitavel.html">Shaft visitável</a></li></ul></nav></div>
+  </div>
+</section>'''
+    page("parede-hidraulica", "Parede hidráulica pronta para drywall | MYB Hidráulica",
+         "Parede hidráulica em estrutura galvanizada do piso ao teto, com tubos, registros e chapas de aquecedor, tanque e medidor na posição do projeto.", body,
+         [servico("Parede hidráulica", "Estrutura galvanizada com tubulação, registros e chapas de fixação montadas em fábrica.", "parede-hidraulica")], foto="parede-hidraulica")
+
+
+# ================================================================ GUIAS
+# slug: (título SEO, descrição, resposta curta, corpo, [relacionados])
+def guias():
+    return {
+"guia-ppr-pex-pert": ("PPR, PEX ou PERT: qual usar em prédios | MYB Hidráulica", "Compare PPR, PEX e PERT para água quente e fria em edifícios: união, diâmetros, pressão, normas e o trecho em que cada tubo rende mais.",
+"Use PPR onde a geometria é fixa, como prumadas, barriletes e kits rígidos. Use PEX ou PERT nos ramais que correm dentro do drywall até o ponto de consumo. Os dois grupos convivem na mesma obra, ligados por adaptador de transição.",
+f'''<h2>Comparação direta</h2>
+{spec(["", "PPR", "PEX (PE-Xa)", "PERT (PE-RT tipo II)"], [
+    ["Tubo", "Rígido, em barras", "Flexível, em rolos", "Flexível, em rolos"],
+    ["União", "Termofusão a 260 °C", "Mecânica", "Mecânica: anel deslizante ou crimpagem"],
+    ["Diâmetros", "20 a 160 mm", "16 a 32 mm", "16 a 32 mm"],
+    ["Raio mínimo de curva", "Não se aplica: usa conexão", "6 vezes o diâmetro", "5 vezes o diâmetro"],
+    ["Referência", "PN12, PN20 e PN25", "ABNT NBR 15939", "ISO 22391; 10 bar na água fria e 6 bar a 70 °C"],
+])}
+<h2>Na prumada e no barrilete</h2>
+<p>O PPR leva vantagem nos diâmetros maiores e na rigidez. O PN12 é só para água fria. Onde passa água quente, a especificação é PN20 ou PN25.</p>
+<h2>No ramal dentro da unidade</h2>
+<p>O tubo flexível vai do registro ao ponto sem conexão no meio do caminho. Isso reduz mão de obra e pontos de união escondidos na parede.</p>
+<h2>O que não fazer</h2>
+<ul><li>Não termofundir PPR com PEX ou PERT. A ligação é por adaptador de transição.</li><li>Não deixar nenhum dos três exposto ao sol sem proteção.</li><li>Não abrir rosca no tubo de PPR para ligar registro metálico.</li></ul>''', ["agua-quente", "agua-fria", "kits-hidraulicos"]),
+
+"guia-termofusao-ppr": ("Termofusão de PPR: como funciona | MYB Hidráulica", "Como a termofusão une tubo e conexão de PPR a 260 °C, quais cuidados tomar na execução e o que conferir antes de fechar a parede.",
+"Na termofusão, tubo e conexão de PPR são aquecidos juntos a cerca de 260 °C e encaixados ainda quentes. Ao esfriar, viram uma peça só. A junta não leva cola, rosca nem anel de vedação.",
+'''<h2>Os passos da junta</h2>
+<ol><li>Cortar o tubo no esquadro e limpar as pontas.</li><li>Marcar a profundidade de encaixe.</li><li>Aquecer tubo e conexão ao mesmo tempo, pelo tempo indicado para o diâmetro.</li><li>Encaixar alinhado, sem girar.</li><li>Esperar o resfriamento antes de mover a peça ou pressurizar.</li></ol>
+<p>Os tempos de aquecimento e resfriamento mudam com o diâmetro. Siga a tabela do fabricante do tubo.</p>
+<h2>O que conferir antes de fechar a parede</h2>
+<ul><li>Junta alinhada e com cordão uniforme em volta.</li><li>Pontos fixos e deslizantes nos trechos de água quente, por causa da dilatação.</li><li>Peça de transição em toda ligação com registro ou metal.</li><li>Teste de estanqueidade feito e registrado.</li></ul>
+<h2>Na fábrica ou no andar</h2>
+<p>A junta é a mesma. Na bancada, o instalador trabalha com gabarito e luz, e o kit é testado antes de sair. Em trechos longos e prumadas, a termofusão continua sendo feita na obra.</p>''', ["agua-quente", "kits-hidraulicos", "guia-ppr-pex-pert"]),
+
+"guia-gas-sem-cobre": ("Tubulação de gás sem cobre: Sigas | MYB Hidráulica", "Como funciona a rede de gás em Sigas Termofusão e Sigas Flex: composição, normas ABNT, diâmetros e onde usar cada um no prédio.",
+"Uma rede predial de gás pode dispensar o cobre com dois sistemas: Sigas Termofusão, de aço e polietileno, nas prumadas e ramais principais, e Sigas Flex, multicamada, no trecho até o ponto de consumo. A instalação segue a ABNT NBR 15526.",
+f'''<h2>Os dois sistemas</h2>
+{spec(["", "Sigas Termofusão", "Sigas Flex"], [
+    ["Composição", "Alma de aço (mín. 0,8 mm) e capa de polietileno (mín. 2,3 mm)", "PE-X / alumínio / PE-X"],
+    ["União", "Termofusão", "Conexão de latão prensada"],
+    ["Diâmetros", "20 a 110 mm", "16 a 32 mm"],
+    ["Norma do produto", "ABNT NBR 17247-1 e 2", "ABNT NBR 16821 e ISO 17484"],
+    ["Uso", "Prumada e ramal principal", "Ramal até o ponto de consumo"],
+])}
+<h2>O que muda em relação ao cobre</h2>
+<ul><li>A rede dispensa solda e selante.</li><li>O polietileno protege o aço contra corrosão.</li><li>O tubo não tem valor de sucata, o que tira o motivo do furto no canteiro.</li></ul>
+<h2>Cuidados</h2>
+<ul><li>A linha amarela exposta ao sol precisa de fita aluminizada. A linha negra já tem proteção UV.</li><li>O instalador precisa de treinamento e das ferramentas do sistema.</li><li>Confirme as exigências da concessionária e do Corpo de Bombeiros do local da obra.</li></ul>''', ["gas", "guia-ar-condicionado-multicamada", "engenharia"]),
+
+"guia-ar-condicionado-multicamada": ("Ar-condicionado em multicamada, sem cobre | MYB Hidráulica", "Tubo multicamada para linha frigorígena de split, multi split e VRF: fluidos, pressão, temperatura e o que confirmar com o fabricante.",
+"O Sigas Air Tec é um tubo multicamada para linha frigorígena de split, multi split e VRF. Atende R410A, R32, R22, R134A e R407A, a 45 bar e de −40 a 95 °C. A compatibilidade final deve ser confirmada com o fabricante do equipamento.",
+f'''<h2>Dados do tubo</h2>
+{spec(["Característica", "Sigas Air Tec"], [
+    ["Composição", "PE-RT / alumínio / PE-RT, preto"], ["Diâmetros", "14 a 20 mm"], ["Pressão de trabalho", "45 bar"], ["Temperatura", "−40 a 95 °C"], ["Norma", "ASTM F3346-19"],
+])}
+<h2>Por que decidir no projeto</h2>
+<p>A infraestrutura de ar-condicionado costuma ser definida no fim da obra. Quando entra no projeto junto com água e gás, o trajeto, o shaft e os pontos de espera são compatibilizados, e o material sai no mesmo levantamento.</p>
+<h2>O que confirmar antes de especificar</h2>
+<ul><li>Fluido e pressão do equipamento escolhido.</li><li>Diâmetros pedidos pelo fabricante para líquido e gás.</li><li>Comprimento e desnível máximos da linha.</li><li>Efeito sobre a garantia do equipamento.</li></ul>''', ["ar-condicionado", "guia-gas-sem-cobre", "engenharia"]),
+
+"guia-kit-hidraulico": ("Kit hidráulico ou montagem no andar? | MYB Hidráulica", "O que muda no cronograma, na equipe e no custo quando a hidráulica chega em kits, e como comparar com a montagem convencional.",
+"Com kit, medir, cortar, unir e testar passam para a fábrica. No andar, o instalador fixa o conjunto e liga os pontos. O kit pode custar mais que o material solto, por isso a comparação precisa incluir mão de obra, perda, retrabalho e prazo.",
+f'''<h2>Quem faz o quê</h2>
+{spec(["Etapa", "Montagem no andar", "Com kit"], [
+    ["Medir e cortar", "Unidade por unidade", "Na fábrica, por tipologia"], ["Unir tubo e conexão", "No andar", "Na bancada"], ["Primeiro teste", "Depois de montado na parede", "Antes de sair da fábrica"], ["No andar tipo", "Montagem completa", "Fixar, ligar e testar o conjunto"],
+])}
+<h2>Como comparar o custo</h2>
+<ol><li>Some o material solto da tipologia, com a perda prevista.</li><li>Acrescente as horas de instalador por unidade.</li><li>Inclua o que a estrutura do kit elimina, como alvenaria e montantes no caso do Steel Wall.</li><li>Compare o total por unidade, não o preço do kit isolado.</li></ol>
+<h2>Um exemplo com números</h2>
+<p>Num estudo da MYB com 450 unidades, os kits do <a href="steel-wall.html">Steel Wall</a> custaram R$ 43.425 a mais. O total do shaft ficou R$ 92.469 mais barato, porque a alvenaria foi eliminada. O resultado varia conforme o projeto.</p>
+<h2>O que o kit exige da obra</h2>
+<ul><li>Projeto definido antes da produção, porque a cota vira medida de fábrica.</li><li>Aprovação da prancha de cada tipologia.</li><li>Espaço e ordem para receber a carga por pavimento.</li></ul>''', ["kits-hidraulicos", "steel-wall", "industrializacao"]),
+
+"guia-shaft-visitavel": ("Shaft visitável: manutenção sem quebra | MYB Hidráulica", "Como projetar um shaft hidráulico visitável: tampas de inspeção, painéis e módulos removíveis para manutenção sem quebrar parede.",
+"Shaft visitável é o que permite chegar a registros e prumadas sem demolir a parede. O acesso pode ser por tampa de inspeção, painel ou módulo removível, e precisa ser definido no projeto.",
+f'''<h2>Formas de acesso</h2>
+{spec(["Solução", "Acesso", "Quando usar"], [
+    ["Tampa de inspeção", "A um ponto. Fechada ou ventilada, de 300 × 200 ou 500 × 300 mm", "Registro ou conexão que precisa de acesso localizado"],
+    ["Parede hidráulica", "Definido no projeto, conforme as chapas", "Área de serviço com aquecedor, tanque e medidor"],
+    ["Steel Wall", "Ao shaft inteiro, retirando o módulo", "Shaft que concentra prumadas e registros"],
+])}
+<h2>O que decidir no projeto</h2>
+<ul><li>Quais registros e conexões precisam de acesso.</li><li>De que lado a manutenção vai trabalhar.</li><li>Que acabamento fica na frente e como ele é removido.</li><li>Se o shaft recebe gás, qual ventilação a norma e a concessionária exigem.</li></ul>
+<h2>Na prática</h2>
+<p>No <a href="steel-wall.html">Steel Wall</a>, o módulo é separado, retirado e recolocado. Num shaft fechado em alvenaria, o mesmo serviço começa com a quebra da parede e termina com a reforma do acabamento.</p>''', ["steel-wall", "parede-hidraulica", "engenharia"]),
+    }
+
+
+NOMES = {"kits-hidraulicos": "Kits hidráulicos", "parede-hidraulica": "Parede hidráulica", "steel-wall": "Steel Wall"}
+
+
+def build_central():
+    hero = page_hero(None, [("index.html", "Início"), (None, "Central técnica")], "Central técnica",
+        "Guias da engenharia da MYB sobre tubulação em termoplásticos, normas e industrialização de instalações prediais.",
+        "Tem outra dúvida?", f'<p>Pergunte pelo <a href="{wa("Olá! Tenho uma dúvida técnica:")}" target="_blank" rel="noopener">WhatsApp</a>. As perguntas que mais aparecem viram guia.</p>')
+    body = f'''{hero}
+<section class="section"><div class="wrap"><ul class="guides guides-pagina">{guide_links(h="h2")}</ul></div></section>
+<section class="section-tight bg-aco"><div class="wrap"><h2>Catálogos</h2><p>Catálogo técnico do Steel Wall e catálogo geral da MYB em PDF.</p><p><a class="btn btn-navy" href="materiais.html">Baixar catálogos</a></p></div></section>'''
+    page("central-tecnica", "Central técnica de instalações prediais | MYB Hidráulica",
+         "Guias sobre PPR, PEX, PERT, termofusão, Sigas, ar-condicionado sem cobre, kits hidráulicos e shaft visitável, para quem projeta e executa.", body)
+    nomes = {**NOMES, **{s[0]: s[1] for s in SEGMENTS}, **{g[0]: g[1] for g in GUIDES}}
+    for g in GUIDES:
+        titulo, desc, curta, corpo, rel = guias()[g[0]]
+        hero = page_hero(g[2], [("index.html", "Início"), ("central-tecnica.html", "Central técnica"), (None, g[3])], e(g[1]), e(curta),
+            "Engenharia MYB", f'<p>Atualizado em <time datetime="{HOJE}">27 de dezembro de 2026</time>.</p>')
+        links = "".join(f'<li><a href="{r}.html">{e(nomes[r])}</a></li>' for r in rel)
+        body = f'''{hero}
+<section class="section-tight"><div class="wrap content-grid">
+  <article class="prose" style="--c:var({g[2]})">{corpo}</article>
+  <div>{sticky("Dúvida no seu projeto?", "Projetista ou engenheiro de obra: a engenharia da MYB ajuda a escolher o sistema de cada trecho.", "Enviar projeto")}
+    <nav aria-label="Relacionados" style="margin-top:1.5rem"><h3 style="font-size:1rem">Veja também</h3><ul class="toc">{links}</ul></nav></div>
+</div></section>'''
+        page(g[0], titulo, desc, body, [{"@type": "TechArticle", "headline": g[1], "description": desc, "inLanguage": "pt-BR", "datePublished": HOJE, "dateModified": HOJE,
+            "mainEntityOfPage": f"{SITE}/{g[0]}.html", "author": {"@id": SITE + "/#empresa"}, "publisher": {"@id": SITE + "/#empresa"}}])
 
 
 # ================================================================ CASOS
 def build_casos():
-    hero = page_hero(None, [("index.html", "Início"), (None, "Casos")], "Projetos e casos.",
+    hero = page_hero(None, [("index.html", "Início"), (None, "Casos")], "Obras e casos",
         "Mais de 220 obras fechadas com construtoras de São Paulo, de kits industrializados ao fornecimento completo de água e gás.",
         "Quer um caso parecido com a sua obra?", '<p>A engenharia mostra números de projetos com tipologia semelhante na reunião técnica.</p>')
     body = f'''{hero}
@@ -824,47 +1016,47 @@ def build_casos():
     <div class="table-scroll"><table class="spec" style="max-width:900px"><thead><tr><th scope="col">Obra</th><th scope="col">Construtora</th></tr></thead><tbody>{"".join(f"<tr><th scope='row'>{e(o)}</th><td>{e(b)}</td></tr>" for o, b in OBRAS)}</tbody></table></div>
   </div>
 </section>
-<section class="section bg-white">
+<section class="section bg-aco">
   <div class="wrap">
     <div class="section-head"><h2>Entregas recentes</h2><p>Registros da fábrica e das entregas. Cada lote sai identificado por tipologia, pavimento e unidade.</p></div>
     <div class="mosaic">
       <figure class="m1">{img("kits-ppr-2", "Lote de kits de PPR prontos no galpão", "(max-width: 900px) 100vw, 42vw")}<figcaption>Lote de kits de PPR para residencial vertical.</figcaption></figure>
       <figure class="m2">{img("carga-kits", "Caminhão carregado com kits de água quente", "(max-width: 900px) 100vw, 33vw")}<figcaption>Carga de kits com tubulação de água quente.</figcaption></figure>
-      <figure class="m3">{img("kits-pex", "Kits com tubos vermelhos estocados", "(max-width: 900px) 50vw, 25vw")}<figcaption>Kits em PE-RT aguardando expedição.</figcaption></figure>
+      <figure class="m3">{img("kits-pex", "Kits com tubos vermelhos estocados", "(max-width: 900px) 50vw, 25vw")}<figcaption>Kits em PERT aguardando expedição.</figcaption></figure>
       <figure class="m4">{img("parede-hidraulica-travessas", "Close das travessas identificadas da parede hidráulica", "(max-width: 900px) 50vw, 25vw")}<figcaption>Travessas identificadas da parede hidráulica.</figcaption></figure>
       <figure class="m5">{img("kit-obra-laser", "Kit instalado na obra e alinhado com laser", "(max-width: 900px) 100vw, 33vw")}<figcaption>Kit fixado e alinhado no andar tipo.</figcaption></figure>
     </div>
   </div>
 </section>'''
     page("casos", "Projetos e casos | MYB Hidráulica",
-         "Casos de obras atendidas pela MYB: Steel Wall em obra de 450 unidades com R$ 92.469 de economia, e entregas de kits industrializados.", body, ORG)
+         "Casos de obras atendidas pela MYB: Steel Wall em obra de 450 unidades com R$ 92.469 de economia, e entregas de kits industrializados.", body)
 
 
 # ================================================================ MATERIAIS
 def build_materiais():
     def size(p):
         return f"PDF, {os.path.getsize(os.path.join(ROOT, p)) / 1048576:.1f} MB".replace(".", ",")
-    hero = page_hero(None, [("index.html", "Início"), (None, "Materiais")], "Catálogos e materiais técnicos.",
+    hero = page_hero(None, [("index.html", "Início"), (None, "Materiais")], "Catálogos e materiais técnicos",
         "Catálogos, fichas e materiais de apoio para especificação e orçamento.",
         "Ficha técnica de um item específico?", f'<p>Peça à engenharia pelo <a href="{wa("Olá! Preciso da ficha técnica de:")}" target="_blank" rel="noopener">WhatsApp</a> ou pelo e-mail {EMAIL}.</p>')
     body = f'''{hero}
 <section class="section">
   <div class="wrap" style="max-width:900px;margin-inline:auto">
     <ul class="downloads">
-      <li><span class="ico">PDF</span><div><h3>Catálogo técnico Steel Wall</h3><p>Shaft modular bipartido: características, vistas, sequência de manutenção. {size("assets/docs/catalogo-tecnico-steel-wall.pdf")}.</p></div><a class="btn btn-navy" href="assets/docs/catalogo-tecnico-steel-wall.pdf" download>{I["download"]} Baixar</a></li>
-      <li><span class="ico">PDF</span><div><h3>Catálogo geral MYB</h3><p>TH Kits, TH Flex e TH Steel: kits, códigos e sistemas de tubulação. {size("assets/docs/catalogo-myb.pdf")}.</p></div><a class="btn btn-navy" href="assets/docs/catalogo-myb.pdf" download>{I["download"]} Baixar</a></li>
-      <li><span class="ico">BIM</span><div><h3>Bibliotecas BIM dos sistemas</h3><p>As bibliotecas BIM das linhas Acqua System, Sigas e Duratop são disponibilizadas pelo fabricante. A engenharia indica a versão certa para o seu projeto.</p></div><a class="btn btn-line" href="{wa("Olá! Preciso das bibliotecas BIM para o meu projeto.")}" target="_blank" rel="noopener">Solicitar</a></li>
-      <li><span class="ico">DWG</span><div><h3>Pranchas de kits por tipologia</h3><p>Feitas para cada obra a partir do projeto do cliente. Envie o projeto para receber as pranchas de aprovação.</p></div><a class="btn btn-line" href="contato.html">Enviar projeto</a></li>
+      <li><span class="ico">PDF</span><div><h2>Catálogo técnico Steel Wall</h2><p>Shaft modular bipartido: características, vistas, sequência de manutenção. {size("assets/docs/catalogo-tecnico-steel-wall.pdf")}.</p></div><a class="btn btn-navy" href="assets/docs/catalogo-tecnico-steel-wall.pdf" download>{I["download"]} Baixar</a></li>
+      <li><span class="ico">PDF</span><div><h2>Catálogo geral MYB</h2><p>TH Kits, TH Flex e TH Steel: kits, códigos e sistemas de tubulação. {size("assets/docs/catalogo-myb.pdf")}.</p></div><a class="btn btn-navy" href="assets/docs/catalogo-myb.pdf" download>{I["download"]} Baixar</a></li>
+      <li><span class="ico">BIM</span><div><h2>Bibliotecas BIM dos sistemas</h2><p>As bibliotecas BIM das linhas Acqua System, Sigas e Duratop são disponibilizadas pelo fabricante. A engenharia indica a versão certa para o seu projeto.</p></div><a class="btn btn-line" href="{wa("Olá! Preciso das bibliotecas BIM para o meu projeto.")}" target="_blank" rel="noopener">Solicitar</a></li>
+      <li><span class="ico">DWG</span><div><h2>Pranchas de kits por tipologia</h2><p>Feitas para cada obra a partir do projeto do cliente. Envie o projeto para receber as pranchas de aprovação.</p></div><a class="btn btn-line" href="contato.html">Enviar projeto</a></li>
     </ul>
   </div>
 </section>'''
     page("materiais", "Catálogos e materiais técnicos | MYB Hidráulica",
-         "Baixe o catálogo técnico do Steel Wall e o catálogo geral MYB. Solicite bibliotecas BIM e pranchas de kits.", body, ORG)
+         "Baixe o catálogo técnico do Steel Wall e o catálogo geral MYB. Solicite bibliotecas BIM e pranchas de kits.", body)
 
 
 # ================================================================ SOBRE
 def build_sobre():
-    hero = page_hero(None, [("index.html", "Início"), (None, "A MYB")], "Engenharia que começa no projeto.",
+    hero = page_hero(None, [("index.html", "Início"), (None, "A MYB")], "Engenharia e fábrica para instalações prediais",
         "A MYB orienta, desenvolve e fornece soluções completas de instalações prediais para engenheiros, projetistas, construtoras e instaladoras.",
         "Onde estamos", "<p>Escritório no Butantã, em São Paulo, e fábrica em Cajamar (SP).</p>")
     body = f'''{hero}
@@ -872,7 +1064,7 @@ def build_sobre():
   <div class="wrap split">
     <div class="prose">
       <h2>O que a MYB faz</h2>
-      <p>Recebemos o projeto hidráulico e de gás, fazemos o levantamento, propomos o que vale industrializar e fornecemos o resto do material. Tudo num fornecedor só, com uma engenharia que conhece a obra por dentro.</p>
+      <p>Recebemos o projeto hidráulico e de gás, fazemos o levantamento, propomos o que vale industrializar e fornecemos o resto do material. Kits e material solto saem no mesmo pedido.</p>
       <p>Nosso foco são sistemas de tubulação em termoplásticos de alto desempenho para água quente, água fria, gás e ar-condicionado, e a industrialização das instalações prediais.</p>
       <h2>Três marcas, uma operação</h2>
       <ul>
@@ -886,7 +1078,7 @@ def build_sobre():
     <figure>{img("fabrica-linha", "Vista do alto da linha de montagem de kits na fábrica de Cajamar", "(max-width: 900px) 100vw, 45vw")}<figcaption>Linha de montagem em Cajamar.</figcaption></figure>
   </div>
 </section>
-<section class="section bg-white">
+<section class="section bg-aco">
   <div class="wrap">
     <div class="section-head"><h2>Endereços e horário</h2><p>Visitas à fábrica com agendamento.</p></div>
     <div class="contact-cards" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));display:grid;gap:0 2rem">
@@ -898,12 +1090,12 @@ def build_sobre():
   </div>
 </section>'''
     page("sobre", "A MYB | Engenharia e industrialização de instalações prediais",
-         "Conheça a MYB: engenharia, consultoria técnica e fábrica própria de kits e estruturas em Cajamar (SP).", body, ORG)
+         "Conheça a MYB: engenharia, consultoria técnica e fábrica própria de kits e estruturas em Cajamar (SP).", body)
 
 
 # ================================================================ CONTATO
 def build_contato():
-    hero = page_hero(None, [("index.html", "Início"), (None, "Contato")], "Fale com a engenharia.",
+    hero = page_hero(None, [("index.html", "Início"), (None, "Contato")], "Fale com a engenharia",
         "Envie o projeto para levantamento e proposta, ou tire uma dúvida técnica. Respondemos em horário comercial.",
         "Mais rápido pelo WhatsApp", f'<p><a href="{wa()}" target="_blank" rel="noopener">{WA_FMT}</a>. Mande o projeto em PDF ou DWG direto na conversa.</p>')
     segs = "".join(f'<label><input type="checkbox" name="segmento" value="{e(s[1])}"> {e(s[1])}</label>' for s in SEGMENTS)
@@ -933,29 +1125,29 @@ def build_contato():
       <div class="full" style="grid-column:1/-1"><button class="btn btn-navy" type="submit">{I["wa"]} Enviar pelo WhatsApp</button></div>
     </form>
     <div class="contact-cards">
-      <div><h3>WhatsApp da engenharia</h3><p><a href="{wa()}" target="_blank" rel="noopener">{WA_FMT}</a></p></div>
-      <div><h3>Telefone</h3><p><a href="tel:+551130310808">{TEL}</a></p></div>
-      <div><h3>E-mail</h3><p><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
-      <div><h3>Escritório</h3><p>Av. Vital Brasil, 305, sala 805, Butantã, São Paulo, SP</p></div>
-      <div><h3>Fábrica</h3><p>R. Alfredo Del Vigna, 198, Jordanésia, Cajamar, SP</p></div>
-      <div><h3>Horário</h3><p>Seg. a qui. 8h às 18h · sex. 8h às 17h</p></div>
+      <div><h2>WhatsApp da engenharia</h2><p><a href="{wa()}" target="_blank" rel="noopener">{WA_FMT}</a></p></div>
+      <div><h2>Telefone</h2><p><a href="tel:+551130310808">{TEL}</a></p></div>
+      <div><h2>E-mail</h2><p><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
+      <div><h2>Escritório</h2><p>Av. Vital Brasil, 305, sala 805, Butantã, São Paulo, SP</p></div>
+      <div><h2>Fábrica</h2><p>R. Alfredo Del Vigna, 198, Jordanésia, Cajamar, SP</p></div>
+      <div><h2>Horário</h2><p>Seg. a qui. 8h às 18h · sex. 8h às 17h</p></div>
     </div>
   </div>
 </section>'''
     page("contato", "Contato e envio de projeto | MYB Hidráulica",
-         "Envie seu projeto hidráulico ou de gás para levantamento e proposta, ou fale com a engenharia da MYB pelo WhatsApp (11) 98820-0543.", body, ORG)
+         "Envie seu projeto hidráulico ou de gás para levantamento e proposta, ou fale com a engenharia da MYB pelo WhatsApp (11) 98820-0543.", body)
 
 
 def build_misc():
     with open(os.path.join(ROOT, "assets/img/favicon.svg"), "w") as f:
         f.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#18293b"/><rect x="4" y="9" width="7" height="14" rx="2" fill="#2f6be0"/><rect x="12.5" y="9" width="7" height="14" rx="2" fill="#149ea8"/><rect x="21" y="9" width="7" height="14" rx="2" fill="#5e4fd6"/></svg>')
-    pages = ["", "steel-wall.html", "produtos.html", "central-tecnica.html", "casos.html", "materiais.html", "sobre.html", "contato.html"] + [s[0] + ".html" for s in SEGMENTS]
+    pages = ["", "kits-hidraulicos.html", "parede-hidraulica.html", "steel-wall.html", "produtos.html", "central-tecnica.html", "casos.html", "materiais.html", "sobre.html", "contato.html"] + [s[0] + ".html" for s in SEGMENTS] + [g[0] + ".html" for g in GUIDES]
     with open(os.path.join(ROOT, "sitemap.xml"), "w") as f:
-        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}/{p}</loc></url>" for p in pages) + "</urlset>\n")
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}/{p}</loc><lastmod>{HOJE}</lastmod></url>" for p in pages) + "</urlset>\n")
     with open(os.path.join(ROOT, "robots.txt"), "w") as f:
         f.write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
 
 
 if __name__ == "__main__":
-    build_home(); build_segments(); build_steel_wall(); build_produtos(); build_central(); build_casos(); build_materiais(); build_sobre(); build_contato(); build_misc()
+    build_home(); build_kits(); build_parede(); build_segments(); build_steel_wall(); build_produtos(); build_central(); build_casos(); build_materiais(); build_sobre(); build_contato(); build_misc()
     print("ok")
