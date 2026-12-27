@@ -93,6 +93,7 @@ def header(active):
 
 
 def footer(cta=True):
+    """cta=False (Contato): sem faixa de chamada e sem botão fixo, para não cobrir o formulário."""
     segs = "".join(f'<li><a href="{s[0]}.html">{e(s[1])}</a></li>' for s in SEGMENTS)
     band = f'''<section class="cta-band on-dark" aria-labelledby="cta-h">
   <div class="wrap">
@@ -136,8 +137,7 @@ def footer(cta=True):
     </div>
     <div class="foot-bottom"><span>© 2026 MYB Soluções Hidráulicas. Todos os direitos reservados.</span><span>TH Kits · TH Flex · TH Steel</span></div>
   </div>
-</footer>
-<a class="wa-float" href="{wa()}" target="_blank" rel="noopener" aria-label="Falar com a engenharia no WhatsApp">{I["wa"]}<span class="vh">WhatsApp</span></a>'''
+</footer>''' + (f'''<div class="acao-fixa"><a class="acao-projeto" href="contato.html">Enviar projeto</a><a class="acao-wa" href="{wa()}" target="_blank" rel="noopener" aria-label="Falar com a engenharia no WhatsApp">{I["wa"]}<span>WhatsApp</span></a></div>''' if cta else '')
 
 
 TRILHA = {
@@ -188,7 +188,7 @@ def page(slug, title, desc, body, extra=None, foto="kits-ppr-2"):
 <script>document.documentElement.classList.add("js")</script>
 {ld}
 </head>
-<body>
+<body{" class=sem-acao" if slug == "contato" else ""}>
 {header(slug)}
 <main id="conteudo">
 {body}
@@ -208,21 +208,6 @@ def img(name, alt, sizes="(max-width: 900px) 100vw, 50vw", cls="", eager=False, 
     lz = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
     c = f' class="{cls}"' if cls else ""
     return f'<img{c} src="assets/img/{name}-1400.webp" srcset="assets/img/{name}-700.webp 700w, assets/img/{name}-1400.webp 1400w" sizes="{sizes}" alt="{e(alt)}" {lz}{st}>'
-
-
-def pipeline(colors=None, labels=True):
-    cols = colors or [("var(--quente)", "água quente"), ("var(--fria)", "água fria"), ("var(--gas)", "gás"), ("var(--ar)", "ar-condicionado")]
-    paths = []
-    xs = [0.18, 0.43, 0.68, 0.9]
-    for i, (c, lbl) in enumerate(cols):
-        y = 22 + i * 16
-        x = xs[i % 4] * 1440
-        d = f"M-10 {y} H{x - 18} Q{x} {y} {x} {y + 18} V140"
-        ln = int(x + 140)
-        paths.append(f'<path class="pipe pipe-draw" style="--len:{ln};stroke:{c}" d="{d}"/>')
-        if labels:
-            paths.append(f'<text class="lbl" x="{x + 14}" y="112">{e(lbl)}</text>')
-    return f'<div class="pipeline" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="xMidYMid slice">{"".join(paths)}</svg></div>'
 
 
 def page_hero(seg_c, crumbs, h1, lead, aside_title=None, aside_body=None):
@@ -293,11 +278,22 @@ def servico(nome, desc, slug):
 
 
 BUILDERS = ["Cyrela", "Vibra", "Sinco", "Rocontec", "Trisul", "Máximo Aldana", "Helbor", "Mundo Apto", "Bild", "Unitá", "Moura Dubeux", "Vitacon"]
+# (arquivo da foto, nome no site, construtora, o que a perspectiva mostra)
 OBRAS = [
-    ("Eden", "Cyrela"), ("Infinity", "Sinco"), ("The Collection Vila Clementino", "Trisul"),
-    ("Helbor Patteo Club São Bernardo", "Helbor"), ("Jardins da Flórida", "Máximo Aldana"), ("Senses", "Cyrela"),
-    ("Park Meraki", "Iben"), ("Chanes", "Sinco"), ("Rio Tupã", "Vibra"), ("Quartier", "Rocontec"),
-    ("Casa Ibirapuera", "Cyrela"), ("Vivaz Connection Klabin", "Cyrela"), ("Mundo Apto Ipiranga", "Mundo Apto"), ("Seven Living", "Máximo Aldana"),
+    ("casa-eden-by-yoo", "Casa Eden by YOO", "Cyrela", "fachada"),
+    ("infinity-brooklin", "Infinity Brooklin", "Sinco", "duas torres"),
+    ("the-collection-vila-clementino", "The Collection Vila Clementino", "Trisul", "fachada"),
+    ("helbor-clube-patteo", "Helbor Clube Patteo São Bernardo", "Helbor", "fachada"),
+    ("brooklin-senses", "Brooklin Senses", "Cyrela", "fachada"),
+    ("casa-senses", "Casa Senses", "Cyrela", "fachada"),
+    ("casa-ibirapuera-residences", "Casa Ibirapuera Residences", "Cyrela", "varandas"),
+    ("casa-ibirapuera-apartments", "Casa Ibirapuera Apartments", "Cyrela", "fachada"),
+    ("chanes-street", "Chanés Street", "Sinco", "fachada"),
+    ("vibra-parque-cidade-universitaria", "Vibra Parque Cidade Universitária", "Vibra", "fachada"),
+    ("quartier-capote", "Quartier Capote by You", "Rocontec", "fachada"),
+    ("vivaz-connection-klabin", "Vivaz Connection Klabin", "Cyrela", "fachada"),
+    ("mundo-apto-alto-do-ipiranga", "Mundo Apto Alto do Ipiranga", "Mundo Apto", "fachada"),
+    ("seven-living", "Seven Living", "Máximo Aldana", "fachada"),
 ]
 
 def comparativo():
@@ -412,7 +408,7 @@ def build_home():
 <section class="section" aria-labelledby="seg-h">
   <div class="wrap">
     <h2 id="seg-h">Sistemas que a MYB especifica e fornece</h2>
-    <ul class="sistemas">{seg_rows}</ul>
+    <ul class="sistemas" id="sistemas">{seg_rows}</ul>
   </div>
 </section>
 
@@ -645,7 +641,7 @@ SEO_SEG = {
 def build_segments():
     for slug, s in SEG_CONTENT.items():
         seg = SEGMAP[slug]
-        hero = page_hero(seg[2], [("index.html", "Início"), (None, s["title"])], e(s["title"]), e(s["lead"]), s["aside"][0], s["aside"][1])
+        hero = page_hero(seg[2], [("index.html", "Início"), ("index.html#sistemas", "Sistemas"), (None, s["title"])], e(s["title"]), e(s["lead"]), s["aside"][0], s["aside"][1])
         photo = ""
         if s["photo"]:
             photo = f'<figure class="figure-wide" style="margin-top:0">{img(s["photo"][0], s["photo"][1], "(max-width: 1080px) 100vw, 800px", ratio="16/10")}</figure>'
@@ -697,7 +693,7 @@ def build_steel_wall():
       </ul>
       <figure class="figure-wide">{img("steel-wall-kits", "Desenho do Steel Wall com tubulações de água quente e fria, registros e conexões ancorados na estrutura", "(max-width: 1080px) 100vw, 800px")}<figcaption>A mesma estrutura recebe e ancora tubos, registros e conexões.</figcaption></figure>
       <figure class="figure-wide">{img("steel-wall-retirada", "Técnico separa, reposiciona e recoloca um módulo do Steel Wall", "(max-width: 1080px) 100vw, 800px")}<figcaption>Módulo separado, reposicionado e recomposto: manutenção sem quebrar parede.</figcaption></figure>
-      <h2>O comparativo de 450 unidades</h2>
+      <h2 id="comparativo">O comparativo de 450 unidades</h2>
       {comparativo()}
       <p>Estudo feito para uma obra real com 450 unidades: 359 com kit de chuveiro e kit de área de serviço e 91 nas versões com aquecedor. Os valores comparam o modelo com alvenaria e drywall com o modelo Steel Wall.</p>
       <div class="table-scroll"><table class="compare">
@@ -992,31 +988,29 @@ def build_casos():
     hero = page_hero(None, [("index.html", "Início"), (None, "Casos")], "Obras e casos",
         "Mais de 220 obras fechadas com construtoras de São Paulo, de kits industrializados ao fornecimento completo de água e gás.",
         "Quer um caso parecido com a sua obra?", '<p>A engenharia mostra números de projetos com tipologia semelhante na reunião técnica.</p>')
+    obras = "".join(f'<li><img src="assets/img/obra-{s}.webp" width="720" height="960" alt="Perspectiva: {v}, {e(n)}" loading="lazy" decoding="async"><h3>{e(n)}</h3><p>{e(c)}</p></li>' for s, n, c, v in OBRAS)
     body = f'''{hero}
 <section class="section">
-  <div class="wrap split">
+  <div class="wrap">
+    <h2>Obras atendidas</h2>
+    <ul class="obras">{obras}</ul>
+    <p style="margin-top:2rem">Também atendidas: Jardins da Flórida (Máximo Aldana) e Park Meraki (Iben).</p>
+    <p class="small">Perspectivas ilustradas. Imagens: divulgação das construtoras e incorporadoras de cada empreendimento.</p>
+  </div>
+</section>
+<section class="section bg-aco">
+  <div class="wrap estudo">
+    <figure>{img("steel-wall-obra", "Steel Wall instalado no shaft da obra", "(max-width: 900px) 100vw, 30vw")}</figure>
     <div>
-      <h2>Shaft com Steel Wall em obra de 450 unidades</h2>
-      <p class="lead">Residencial com 359 unidades com kit de chuveiro e kit de área de serviço e 91 unidades nas versões com aquecedor.</p>
-      <p>O estudo comparou o modelo previsto, com shaft em alvenaria e drywall, com o modelo Steel Wall. Os kits com estrutura custaram R$ 43.425 a mais, mas a alvenaria do shaft saiu da obra: 2.934 m² de mão de obra, 36.900 blocos e a argamassa.</p>
-      <table class="compare"><tbody>
-        <tr><th scope="row">Modelo com alvenaria e drywall</th><td class="r num">R$ 545.291</td></tr>
-        <tr><th scope="row">Modelo Steel Wall</th><td class="r num">R$ 452.822</td></tr>
-      </tbody><tfoot><tr><th scope="row">Diferença</th><td class="r num gain">− R$ 92.469 (17%)</td></tr></tfoot></table>
-      <p class="small" style="margin-top:1rem">O resultado varia conforme o projeto.</p>
-      <p><a class="btn btn-navy" href="steel-wall.html">Ver o estudo completo {I["arrow"]}</a></p>
+      <h2>Estudo de custo do shaft com 450 unidades</h2>
+      <p class="lead">Trocar a alvenaria do shaft pelo Steel Wall reduziu o custo previsto em cerca de 17%. São 359 unidades com kit de chuveiro e de área de serviço e 91 com aquecedor.</p>
+      <p class="small">O resultado varia conforme o projeto.</p>
+      <p><a class="btn btn-navy" href="steel-wall.html#comparativo">Ver a conta item a item</a></p>
     </div>
-    <figure>{img("steel-wall-obra", "Steel Wall instalado no shaft da obra", "(max-width: 900px) 100vw, 45vw", ratio="490/760")}</figure>
   </div>
 </section>
 
 <section class="section">
-  <div class="wrap">
-    <div class="section-head"><h2>Obras atendidas</h2><p>Uma seleção das maiores obras fechadas pela MYB, por construtora.</p></div>
-    <div class="table-scroll"><table class="spec" style="max-width:900px"><thead><tr><th scope="col">Obra</th><th scope="col">Construtora</th></tr></thead><tbody>{"".join(f"<tr><th scope='row'>{e(o)}</th><td>{e(b)}</td></tr>" for o, b in OBRAS)}</tbody></table></div>
-  </div>
-</section>
-<section class="section bg-aco">
   <div class="wrap">
     <div class="section-head"><h2>Entregas recentes</h2><p>Registros da fábrica e das entregas. Cada lote sai identificado por tipologia, pavimento e unidade.</p></div>
     <div class="mosaic">
@@ -1029,7 +1023,7 @@ def build_casos():
   </div>
 </section>'''
     page("casos", "Projetos e casos | MYB Hidráulica",
-         "Casos de obras atendidas pela MYB: Steel Wall em obra de 450 unidades com R$ 92.469 de economia, e entregas de kits industrializados.", body)
+         "Obras atendidas pela MYB com Cyrela, Vibra, Trisul, Helbor, Sinco e outras construtoras, e o estudo de custo do Steel Wall com 450 unidades.", body)
 
 
 # ================================================================ MATERIAIS
@@ -1113,16 +1107,16 @@ def build_contato():
       </fieldset>
       <div class="field"><label for="f-nome">Nome</label><input id="f-nome" name="nome" autocomplete="name" required><span class="err" id="e-nome"></span></div>
       <div class="field"><label for="f-empresa">Empresa</label><input id="f-empresa" name="empresa" autocomplete="organization" required><span class="err" id="e-empresa"></span></div>
-      <div class="field"><label for="f-cargo">Cargo ou função</label><select id="f-cargo" name="cargo"><option value="">Selecione</option><option>Engenharia de obra</option><option>Suprimentos ou compras</option><option>Coordenação de instalações</option><option>Projetista</option><option>Instaladora</option><option>Outro</option></select></div>
+      <div class="field"><label for="f-cargo">Cargo ou função <span class="opc">(opcional)</span></label><select id="f-cargo" name="cargo"><option value="">Selecione</option><option>Engenharia de obra</option><option>Suprimentos ou compras</option><option>Coordenação de instalações</option><option>Projetista</option><option>Instaladora</option><option>Outro</option></select></div>
       <div class="field"><label for="f-tel">WhatsApp</label><input id="f-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" required><span class="err" id="e-tel"></span></div>
       <div class="field full"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" required><span class="err" id="e-email"></span></div>
-      <fieldset class="field full"><legend>Segmentos</legend><div class="choices">{segs}</div></fieldset>
-      <div class="field"><label for="f-cidade">Cidade da obra</label><input id="f-cidade" name="cidade" autocomplete="address-level2"></div>
-      <div class="field"><label for="f-unid">Número de unidades</label><input id="f-unid" name="unidades" inputmode="numeric" placeholder="Ex.: 240"><span class="hint">Aproximado, somando as torres.</span></div>
-      <div class="field full"><label for="f-msg">Conte sobre a obra ou a dúvida</label><textarea id="f-msg" name="mensagem" placeholder="Fase da obra, tipologias, prazo para o material no canteiro…"></textarea></div>
-      <p class="small full" style="grid-column:1/-1;margin:0">O projeto em PDF ou DWG pode ser enviado na conversa do WhatsApp que abre ao enviar, ou para {EMAIL}.</p>
+      <fieldset class="field full"><legend>Sistemas <span class="opc">(opcional)</span></legend><div class="choices">{segs}</div></fieldset>
+      <div class="field"><label for="f-cidade">Cidade da obra <span class="opc">(opcional)</span></label><input id="f-cidade" name="cidade" autocomplete="address-level2"></div>
+      <div class="field"><label for="f-unid">Número de unidades <span class="opc">(opcional)</span></label><input id="f-unid" name="unidades" inputmode="numeric" placeholder="Ex.: 240"><span class="hint">Aproximado, somando as torres.</span></div>
+      <div class="field full"><label for="f-msg">Conte sobre a obra ou a dúvida <span class="opc">(opcional)</span></label><textarea id="f-msg" name="mensagem" placeholder="Fase da obra, tipologias, prazo para o material no canteiro…"></textarea></div>
+      <p class="small full" style="grid-column:1/-1;margin:0">O botão abre o WhatsApp com seus dados preenchidos. Anexe o PDF ou DWG na conversa. Se preferir, envie para {EMAIL}.</p>
       <div class="form-status" id="f-status" role="status" aria-live="polite"></div>
-      <div class="full" style="grid-column:1/-1"><button class="btn btn-navy" type="submit">{I["wa"]} Enviar pelo WhatsApp</button></div>
+      <div class="full" style="grid-column:1/-1"><button class="btn btn-navy" type="submit">{I["wa"]} Enviar e anexar o projeto no WhatsApp</button></div>
     </form>
     <div class="contact-cards">
       <div><h2>WhatsApp da engenharia</h2><p><a href="{wa()}" target="_blank" rel="noopener">{WA_FMT}</a></p></div>

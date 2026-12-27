@@ -33,11 +33,6 @@
     });
   });
 
-  // Pipe lengths for the drawing animation
-  document.querySelectorAll(".pipe-draw").forEach(function (p) {
-    try { p.style.setProperty("--len", Math.ceil(p.getTotalLength())); } catch (e) {}
-  });
-
   // Contact form: validate, then open WhatsApp with the message composed
   var form = document.getElementById("form-contato");
   if (form) {
@@ -81,7 +76,7 @@
         "WhatsApp: " + fd.get("telefone"),
         "E-mail: " + fd.get("email")
       ];
-      if (segs) { lines.push("Segmentos: " + segs); }
+      if (segs) { lines.push("Sistemas: " + segs); }
       if (fd.get("cidade")) { lines.push("Cidade da obra: " + fd.get("cidade")); }
       if (fd.get("unidades")) { lines.push("Unidades: " + fd.get("unidades")); }
       if (fd.get("mensagem")) { lines.push("", String(fd.get("mensagem"))); }
@@ -94,7 +89,7 @@
       a.href = url; a.target = "_blank"; a.rel = "noopener";
       a.textContent = "Abrir no WhatsApp e enviar";
       status.appendChild(a);
-      status.appendChild(document.createTextNode(". Anexe o projeto na conversa, se tiver."));
+      status.appendChild(document.createTextNode(". Na conversa, anexe o PDF ou DWG."));
       try { window.open(url, "_blank", "noopener"); } catch (e) {}
     });
   }
