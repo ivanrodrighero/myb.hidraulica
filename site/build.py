@@ -287,7 +287,7 @@ FABRICA = {
 
 
 def servico(nome, desc, slug):
-    return {"@type": "Service", "name": nome, "description": desc, "url": f"{SITE}/{slug}.html", "provider": {"@id": SITE + "/#empresa"}, "areaServed": {"@type": "State", "name": "São Paulo"}, "audience": {"@type": "BusinessAudience", "audienceType": "Construtoras, projetistas e instaladoras"}}
+    return {"@type": "Service", "name": nome, "description": desc, "url": f"{SITE}/{slug}.html", "provider": {"@id": SITE + "/#empresa"}, "areaServed": {"@type": "Country", "name": "Brasil"}, "audience": {"@type": "BusinessAudience", "audienceType": "Construtoras, projetistas e instaladoras"}}
 
 
 # (arquivo assets/img/logo-*.webp, nome).
@@ -542,8 +542,8 @@ def build_home():
   </div>
 </section>
 '''
-    page("index", "Kits hidráulicos para construtoras em São Paulo | MYB",
-         "Engenharia e fábrica de kits hidráulicos para construtoras: levantamento do projeto, kits testados, Steel Wall e material de água e gás. Fábrica em Cajamar.", body)
+    page("index", "Soluções de engenharia para todas as obras no Brasil! | MYB",
+         "Kits hidráulicos, Steel Wall e material de água, gás e esgoto para obras em todo o Brasil. Engenharia que lê o projeto e fábrica em Cajamar (SP).", body)
 
 
 GUIDES = [
@@ -750,7 +750,7 @@ SEG_CONTENT = {
 {faq([
     ("O levantamento tem custo?", "O levantamento faz parte da proposta. Envie o projeto e a engenharia retorna com o que vale industrializar e o orçamento."),
     ("Em que formato envio o projeto?", "PDF ou DWG do projeto hidráulico e de gás, com a quantidade de unidades por tipologia."),
-    ("Vocês atendem projetos fora de São Paulo?", "A fábrica fica em Cajamar (SP). Para obras em outros estados, fale com a engenharia para avaliar logística e prazo."),
+    ("Vocês atendem projetos fora de São Paulo?", "Sim, a MYB atende obras em todo o Brasil. A fábrica fica em Cajamar (SP), e a engenharia informa a logística e o prazo para cada estado."),
 ])}'''),
 }
 
