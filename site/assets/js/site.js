@@ -14,6 +14,15 @@
     });
   }
 
+  // Barra fixa do celular: espera os botões da abertura saírem da tela
+  var barra = document.querySelector(".acao-fixa");
+  var acoes = document.querySelector(".hero-actions");
+  if (barra && acoes && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) {
+      barra.classList.toggle("oculta", es[0].isIntersecting);
+    }).observe(acoes);
+  }
+
   // Segments dropdown
   document.querySelectorAll(".nav-group").forEach(function (group) {
     var btn = group.querySelector("button");
