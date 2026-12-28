@@ -6,21 +6,30 @@
   var nav = document.getElementById("nav");
   var toggle = document.querySelector(".menu-toggle");
   if (toggle && nav) {
-    toggle.addEventListener("click", function () {
-      var open = nav.hasAttribute("data-open");
-      if (open) { nav.removeAttribute("data-open"); } else { nav.setAttribute("data-open", ""); }
-      toggle.setAttribute("aria-expanded", String(!open));
-      toggle.setAttribute("aria-label", open ? "Abrir menu" : "Fechar menu");
+    var menu = function (open) {
+      nav.toggleAttribute("data-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+    };
+    toggle.addEventListener("click", function () { menu(!nav.hasAttribute("data-open")); });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && !ev.defaultPrevented && nav.hasAttribute("data-open")) { menu(false); toggle.focus(); }
+    });
+    document.addEventListener("click", function (ev) {
+      if (nav.hasAttribute("data-open") && !nav.contains(ev.target) && !toggle.contains(ev.target)) { menu(false); }
     });
   }
 
-  // Barra fixa do celular: espera os botões da abertura saírem da tela
+  // Barra fixa do celular: some enquanto os mesmos botões já estão na tela
   var barra = document.querySelector(".acao-fixa");
-  var acoes = document.querySelector(".hero-actions");
-  if (barra && acoes && "IntersectionObserver" in window) {
-    new IntersectionObserver(function (es) {
-      barra.classList.toggle("oculta", es[0].isIntersecting);
-    }).observe(acoes);
+  var acoes = document.querySelectorAll(".hero-actions, .cta-band .actions");
+  if (barra && acoes.length && "IntersectionObserver" in window) {
+    var visiveis = new Set();
+    var olho = new IntersectionObserver(function (es) {
+      es.forEach(function (x) { if (x.isIntersecting) { visiveis.add(x.target); } else { visiveis.delete(x.target); } });
+      barra.classList.toggle("oculta", visiveis.size > 0);
+    });
+    acoes.forEach(function (a) { olho.observe(a); });
   }
 
   // Parede interativa: botão ou peça do desenho escolhe o kit
@@ -49,7 +58,7 @@
       set(!group.hasAttribute("data-open"));
     });
     group.addEventListener("keydown", function (ev) {
-      if (ev.key === "Escape") { set(false); btn.focus(); }
+      if (ev.key === "Escape" && group.hasAttribute("data-open")) { ev.preventDefault(); set(false); btn.focus(); }
     });
     document.addEventListener("click", function (ev) {
       if (!group.contains(ev.target)) { set(false); }

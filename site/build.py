@@ -1117,8 +1117,7 @@ def build_casos():
 <section class="section">
   <div class="wrap">
     <h2>Obras atendidas</h2>
-    <ul class="obras">{obras}</ul>
-    <p style="margin-top:2rem">Também atendidas: Jardins da Flórida (Máximo Aldana) e Park Meraki (Iben).</p>
+    <ul class="obras">{obras}<li class="tambem"><h3>Também atendidas</h3><p>Jardins da Flórida (Máximo Aldana) e Park Meraki (Iben).</p><p><a href="contato.html">Enviar o projeto da sua obra</a></p></li></ul>
     <p class="small">Perspectivas ilustradas. Imagens: divulgação das construtoras e incorporadoras de cada empreendimento.</p>
   </div>
 </section>
