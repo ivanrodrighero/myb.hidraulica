@@ -312,9 +312,9 @@ def comparativo():
 
 def figura_steel():
     return '''<figure class="figura" data-steel-wall>
-  <div data-hairline data-hairline-theme="light" role="img" aria-label="Desenho do Steel Wall com os dois módulos encaixados. Os botões abaixo retiram cada módulo."></div>
-  <figcaption><span data-read aria-live="polite">Shaft montado, do piso ao teto</span>
-    <span class="opcoes"><button type="button" data-mod="-1" aria-pressed="true">Montado</button><button type="button" data-mod="0" aria-pressed="false">Tirar o menor</button><button type="button" data-mod="1" aria-pressed="false">Tirar o maior</button></span></figcaption>
+  <div data-hairline data-hairline-theme="light" role="img" aria-label="Desenho do Steel Wall: o módulo menor apoiado no piso e o maior encaixado em cima, até o teto. Os botões abaixo separam e montam os módulos."></div>
+  <figcaption><span data-read aria-live="polite">Montado, do piso ao teto</span>
+    <span class="opcoes"><button type="button" data-aberto="0" aria-pressed="true">Montado</button><button type="button" data-aberto="1" aria-pressed="false">Separado</button></span></figcaption>
 </figure>'''
 
 
@@ -372,7 +372,7 @@ def build_home():
     <div class="steel">
       <div>
         <h2 id="sw-h">Steel Wall troca a alvenaria do shaft por estrutura metálica</h2>
-        <p class="lead">São dois módulos de aço galvanizado que sustentam os kits e recebem a placa de drywall direto. Para manutenção, o módulo sai e volta sem quebrar parede.</p>
+        <p class="lead">São dois módulos de aço galvanizado. O menor fica no piso, o maior encaixa em cima e vai até o teto. A estrutura sustenta os kits e recebe a placa de drywall direto.</p>
         <p><a class="btn btn-navy" href="steel-wall.html">Conhecer o Steel Wall</a></p>
       </div>
       {figura_steel()}
@@ -666,7 +666,7 @@ def build_segments():
 def build_steel_wall():
     hero = page_hero("--eng", [("index.html", "Início"), ("produtos.html", "Produtos"), (None, "Steel Wall")],
         "Steel Wall: shaft em estrutura metálica, sem alvenaria",
-        "Shaft modular bipartido em aço galvanizado, fabricado pela MYB, que vai do piso ao teto, sustenta os kits hidráulicos e elétricos e recebe a placa de drywall diretamente.",
+        "Shaft em aço galvanizado, dividido em dois módulos que se encaixam um sobre o outro e vão do piso ao teto. Sustenta os kits hidráulicos e elétricos e recebe a placa de drywall diretamente.",
         "Pedido de patente", "<p>Depositado no INPI. Desenvolvido e fabricado pela MYB na unidade de Cajamar (SP).</p>")
     body = f'''{hero}
 <section class="section-tight">
@@ -680,18 +680,24 @@ def build_steel_wall():
         <li>a vedação do bloco;</li>
         <li>o acabamento de alvenaria.</li>
       </ul>
-      <p>Montado o shaft, a equipe de drywall já faz o plaqueamento.</p>
-      <figure class="figure-wide">{img("steel-wall-desenho", "Desenho técnico do Steel Wall em perspectiva, vista frontal desmontada e vista lateral montada, mostrando os dois módulos", "(max-width: 1080px) 100vw, 800px")}<figcaption>Os dois módulos independentes se encaixam na obra e formam um único shaft.</figcaption></figure>
-      <h2>Como ele é</h2>
+            <figure class="figure-wide">{img("steel-wall-desenho", "Desenho técnico do Steel Wall em perspectiva, vista frontal desmontada e vista lateral montada, mostrando os dois módulos", "(max-width: 1080px) 100vw, 800px")}<figcaption>À esquerda e no centro, os módulos separados, lado a lado. À direita, o conjunto montado: o menor embaixo e o maior em cima.</figcaption></figure>
+      <h2>Como se monta</h2>
+      <ol>
+        <li>O módulo menor é apoiado no piso.</li>
+        <li>O módulo maior encaixa em cima dele e vai até o teto.</li>
+        <li>A estrutura é fixada no piso, na parede e no teto.</li>
+        <li>A equipe de drywall aplica a placa direto na estrutura.</li>
+      </ol>
       {figura_steel()}
+      <h2>Como ele é</h2>
       <ul>
         <li><strong>Aço galvanizado,</strong> fabricado na fábrica de chapas da MYB (linha TH Steel).</li>
-        <li><strong>Bipartido:</strong> dois módulos complementares, mais fáceis de transportar, manusear e instalar.</li>
+        <li><strong>Bipartido:</strong> módulo menor embaixo, maior em cima. Dividido assim, fica mais fácil de transportar, manusear e instalar.</li>
         <li><strong>Sob projeto:</strong> dimensões, travessas, painéis e pontos de ancoragem definidos para cada obra.</li>
         <li><strong>Visitável:</strong> o módulo pode ser retirado e recolocado para manutenção, sem quebra.</li>
         <li><strong>Hidráulica e elétrica:</strong> sustenta, alinha e ancora kits e componentes dos dois sistemas.</li>
       </ul>
-      <figure class="figure-wide">{img("steel-wall-kits", "Desenho do Steel Wall com tubulações de água quente e fria, registros e conexões ancorados na estrutura", "(max-width: 1080px) 100vw, 800px")}<figcaption>A mesma estrutura recebe e ancora tubos, registros e conexões.</figcaption></figure>
+      <figure class="figure-wide">{img("steel-wall-kits", "Desenho do Steel Wall com tubulações de água quente e fria, registros e conexões ancorados na estrutura", "(max-width: 1080px) 100vw, 800px")}<figcaption>Os mesmos módulos com tubos, registros e conexões ancorados.</figcaption></figure>
       <figure class="figure-wide">{img("steel-wall-retirada", "Técnico separa, reposiciona e recoloca um módulo do Steel Wall", "(max-width: 1080px) 100vw, 800px")}<figcaption>Módulo separado, reposicionado e recomposto: manutenção sem quebrar parede.</figcaption></figure>
       <h2 id="comparativo">O comparativo de 450 unidades</h2>
       {comparativo()}
@@ -730,7 +736,7 @@ PROD_GROUPS = [
         ("kits-registros", "Travessas", "Travessas de registro geral, vaso, ducha higiênica e lavatório, e travessas sob encomenda.", "TR001 a TR009"),
     ]),
     ("Estruturas metálicas", "TH Steel. Fabricadas na unidade de chapas da MYB em Cajamar.", [
-        ("steel-wall-obra", "Steel Wall", "Shaft modular bipartido do piso ao teto que substitui alvenaria e montantes. Pedido de patente no INPI.", "Sob projeto"),
+        ("steel-wall-obra", "Steel Wall", "Shaft em dois módulos empilhados, do piso ao teto, que substitui alvenaria e montantes. Pedido de patente no INPI.", "Sob projeto"),
         ("parede-hidraulica", "Parede hidráulica", "Estrutura galvanizada do piso ao teto com travessas e chapas identificadas: aquecedor, tanque, esgoto do tanque, medidor de gás.", "Sob projeto"),
         ("chassi-lavatorio", "Kit chassi para lavatório", "Estrutura galvanizada com registros de água fria e quente, fixada na parede abaixo do lavatório.", "Recebe carenagem metálica ou plástica"),
     ]),
@@ -850,7 +856,7 @@ def build_parede():
       <h2>Parede hidráulica e Steel Wall são produtos diferentes</h2>
       {spec(["", "Parede hidráulica", "Steel Wall"], [
         ["Função", "Reúne pontos e fixações numa estrutura pronta", "Forma o próprio shaft, no lugar da alvenaria"],
-        ["Construção", "Estrutura galvanizada com travessas e chapas", "Dois módulos galvanizados que se encaixam"],
+        ["Construção", "Estrutura galvanizada com travessas e chapas", "Dois módulos galvanizados empilhados: o menor no piso, o maior até o teto"],
         ["Manutenção", "Acesso definido no projeto", "O módulo pode ser retirado e recolocado"],
       ])}
       <p>A mesma obra pode usar os dois. Veja o <a href="steel-wall.html">Steel Wall e o estudo de custo com 450 unidades</a>.</p>
