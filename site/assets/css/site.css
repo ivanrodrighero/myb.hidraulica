@@ -450,9 +450,9 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .etapas h3 { font-size: var(--step-1); margin: 0 0 0.25rem; }
 .etapas p { margin: 0; color: var(--ink-2); }
 
-.galpao figure { position: relative; margin: 0; }
+.galpao figure { margin: 0; }
 .galpao img { display: block; width: 100%; height: auto; }
-.galpao figcaption { position: absolute; right: 0; bottom: 0; margin: 0; padding: 0.35rem 0.75rem; background: rgba(11, 22, 34, 0.82); color: var(--white); font-size: 0.85rem; }
+.galpao-nota small { font-size: 0.85rem; white-space: nowrap; }
 .galpao > .wrap { padding-block: 2.5rem; }
 .galpao { background: var(--signal); }
 .galpao-nota { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) auto; gap: 1rem clamp(1.5rem, 4vw, 4rem); align-items: center; color: var(--signal-ink); }
