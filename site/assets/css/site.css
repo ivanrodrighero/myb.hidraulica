@@ -610,13 +610,14 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .parede .kit.on { opacity: 1; }
 .parede .plate { fill: #a9b8c4; }
 .parede .frame { fill: none; stroke: #8b9dac; stroke-width: 9; }
-.parede :is(.pipe, .flex, .joint, .sleeve) { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.parede :is(.pipe, .flex, .joint, .drain, .sleeve) { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .parede .pipe { stroke-width: 14; }
 .parede .flex { stroke-width: 9; }
 .parede .cold { stroke: #4aa3ea; }
 .parede .hot { stroke: #ee5b4f; }
 .parede .mix { stroke: #f2f5f6; }
 .parede .joint { stroke: #d3a94f; stroke-width: 15; }
+.parede .drain { stroke: #f2f5f6; stroke-width: 22; }
 .parede .sleeve { stroke: #f2f5f6; stroke-width: 16; stroke-linecap: butt; }
 .parede .brass circle { fill: #dcb45c; stroke: #8f6d24; stroke-width: 4; }
 .parede figcaption { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-content: center; margin-top: 1rem; color: #c4d0db; }
