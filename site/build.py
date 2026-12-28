@@ -936,7 +936,7 @@ def build_kits():
       <p>O quadro galvanizado já traz os registros ou o misturador e a subida para o ponto do chuveiro. Há versões para chuveiro elétrico e para aquecedor, em drywall ou alvenaria.</p>
       <figure class="figure-wide foto-alta">{img("kit-chuveiro-ppr", "Kit de chuveiro em PPR verde com misturador, montado em quadro galvanizado", "(max-width: 700px) 100vw, 420px")}<figcaption>Kit de chuveiro em PPR com misturador.</figcaption></figure>
       <h2 id="lavatorio">Kit chassi para lavatório</h2>
-      <p>Estrutura galvanizada com os registros de água fria e quente, fixada na parede abaixo do lavatório. Uma carenagem metálica ou plástica cobre o conjunto e dá o acabamento. O rasgo do esgoto fica na altura definida no projeto.</p>
+      <p>Estrutura galvanizada com os registros de água fria e quente, fixada na parede abaixo do lavatório. Uma carenagem metálica ou plástica cobre o conjunto e dá o acabamento.</p>
       <figure class="figure-wide par">{img("chassi-lavatorio", "Kit chassi para lavatório com registros", "(max-width: 700px) 50vw, 380px")}{img("carenagem-metalica", "Carenagem metálica branca com furos para esgoto e água", "(max-width: 700px) 50vw, 380px")}<figcaption>O kit chassi e a carenagem metálica que vai por cima.</figcaption></figure>
       <h2>PPR ou PERT no kit</h2>
       {spec(["", "PPR", "PERT"], [
