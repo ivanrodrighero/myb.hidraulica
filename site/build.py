@@ -558,6 +558,13 @@ def guide_links(limit=None, h="h3"):
 
 
 # ================================================================ SEGMENTS
+GAS_PASSOS = [
+    (1, 640, 853, "Prumada.", "O tubo rígido de Sigas Termofusão sobe pelo prédio com as derivações do pavimento.", "Prumada amarela de Sigas Termofusão com duas derivações e tubos Sigas Flex ao lado"),
+    (2, 720, 960, "Derivação.", "Cada saída roscada espera um medidor. Ao lado, o Flex já está fixado na parede.", "Detalhe das saídas roscadas da derivação e dos terminais de latão do Sigas Flex"),
+    (3, 720, 960, "Medidor.", "O gás entra e sai do medidor em Sigas Flex.", "Medidores de gás ligados à prumada e ao ramal por tubo Sigas Flex"),
+    (4, 720, 960, "Ponto de consumo.", "O ramal em Flex termina na conexão de latão que recebe o aparelho.", "Ramal amarelo de Sigas Flex terminando em conexão de latão na parede azulejada"),
+]
+
 SEG_CONTENT = {
 "agua-quente": dict(
     title="Água quente",
@@ -625,13 +632,18 @@ SEG_CONTENT = {
     title="Gás",
     lead="Redes de gás natural e GLP em termoplástico com alma de aço, da prumada ao ponto do fogão, sem solda, sem selante e sem valor de sucata no canteiro.",
     aside=("Sistemas que especificamos", "<p>Sigas Termofusão (ABNT NBR 17247-1 e 2), Sigas Flex multicamada (ABNT NBR 16821 e ISO 17484), instalação conforme ABNT NBR 15526</p>"),
-    photo=("medidores-gas", "Medidores de gás individuais ligados à tubulação amarela de gás"),
+    photo=("centro-medicao-gas", "Centro de medição de gás em Sigas Termofusão, com as saídas prontas para receber os medidores"),
     body=lambda: f'''
 <h2>Os dois sistemas e onde cada um entra</h2>
 {spec(["Sistema", "Construção", "Diâmetros e pressão", "Onde rende mais"], [
     ["Sigas Termofusão", "Tubo com alma de aço e capa de polietileno, unido por termofusão", "20 a 110 mm", "Prumadas, ramais principais e redes de distribuição de GN e GLP"],
     ["Sigas Flex", "Multicamada PE-X / alumínio / PE-X, conexão de latão prensada (perfil B)", "16 a 32 mm, 5 bar, −20 a 60 °C", "Ramal até o ponto de consumo; liga direto ao Sigas Termofusão, sem rosca"],
 ])}
+<h2>Da prumada ao ponto de gás</h2>
+<ol class="passos quatro">
+{"".join(f'<li><img src="assets/img/gas-passo-{n}.webp" width="{w}" height="{h}" alt="{a}" loading="lazy" decoding="async"><strong>{t}</strong> {x}</li>' for n, w, h, t, x, a in GAS_PASSOS)}
+</ol>
+<p class="small">As três primeiras fotos são de painéis demonstrativos do sistema. A quarta é de uma instalação.</p>
 <h2>Por que tirar o cobre da rede de gás</h2>
 <ul>
   <li><strong>Sem solda e sem selante.</strong> A rede é termofundida ou prensada, e a instalação pode começar por qualquer ponto.</li>
@@ -757,8 +769,8 @@ def build_segments():
         photo = ""
         if s["photo"]:
             photo = f'<figure class="figure-wide" style="margin-top:0">{img(s["photo"][0], s["photo"][1], "(max-width: 1080px) 100vw, 800px", ratio="16/10")}</figure>'
-            if s["photo"][0] == "medidores-gas":  # original de 441 px: não ampliar
-                photo = f'<figure class="foto-alta" style="margin-top:0"><img src="assets/img/medidores-gas.webp" width="441" height="525" alt="{e(s["photo"][1])}" fetchpriority="high"></figure>'
+            if slug == "gas":
+                photo = f'<figure class="figure-wide" style="margin-top:0"><img src="assets/img/centro-medicao-gas.webp" width="890" height="556" alt="{e(s["photo"][1])}" fetchpriority="high"><figcaption>Centro de medição em Sigas Termofusão, antes da instalação dos medidores.</figcaption></figure>'
         others = "".join(f'<li><a href="{o[0]}.html">{e(o[1])}</a></li>' for o in SEGMENTS if o[0] != slug)
         body = f'''{hero}
 <section class="section-tight">
@@ -1037,6 +1049,7 @@ f'''<h2>Os dois sistemas</h2>
     ["Norma do produto", "ABNT NBR 17247-1 e 2", "ABNT NBR 16821 e ISO 17484"],
     ["Uso", "Prumada e ramal principal", "Ramal até o ponto de consumo"],
 ])}
+<figure class="figure-wide"><img src="assets/img/te-gas-flex.webp" width="1280" height="960" alt="Tê de Sigas Termofusão em prumada preta, com duas saídas prensadas para o tubo Sigas Flex" loading="lazy" decoding="async"><figcaption>Transição na obra: a prumada termofundida sai por um tê e passa para o Flex nas duas pontas.</figcaption></figure>
 <h2>O que muda em relação ao cobre</h2>
 <ul><li>A rede dispensa solda e selante.</li><li>O polietileno protege o aço contra corrosão.</li><li>O tubo não tem valor de sucata, o que tira o motivo do furto no canteiro.</li></ul>
 <h2>Cuidados</h2>

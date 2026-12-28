@@ -680,3 +680,8 @@ h1, h2, h3, h4, dt, dd, th, td, li, .btn, .brand-text { overflow-wrap: break-wor
   .toc a { min-height: 44px; padding: 0.65rem 0; }
   .crumbs a { display: inline-block; padding: 14px 0; margin: -14px 0; }
 }
+
+.passos.quatro { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-bottom: 0.75rem; }
+.passos.quatro img { aspect-ratio: 3 / 4; object-position: 50% 50%; }
+.passos.quatro strong { display: block; color: var(--ink); }
+@media (max-width: 900px) { .passos.quatro { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 0.75rem; } }
