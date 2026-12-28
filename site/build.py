@@ -449,8 +449,9 @@ def build_home():
     body = f'''
 <section class="abre on-dark">
   <div class="abre-texto">
-    <h1>Engenharia e kits hidráulicos para obras prediais</h1>
-    <p class="lead">A MYB lê o projeto da construtora, monta em fábrica o que se repete e entrega testado, com o restante do material de água e gás.</p>
+    <h1>A hidráulica da sua obra chega pronta para instalar</h1>
+    <p class="lead">A MYB lê o projeto da construtora, monta os kits hidráulicos em fábrica e entrega testado, com o restante do material de água, gás e esgoto.</p>
+    <p class="abre-chamada">Se você tem 1 ou 1.000 apartamentos, nós temos a solução.</p>
     <div class="hero-actions">
       <a class="btn btn-signal" href="contato.html">Enviar projeto</a>
       <a class="btn btn-line" href="{wa()}" target="_blank" rel="noopener">Falar no WhatsApp</a>
