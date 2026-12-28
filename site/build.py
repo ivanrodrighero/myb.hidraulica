@@ -277,7 +277,17 @@ def servico(nome, desc, slug):
     return {"@type": "Service", "name": nome, "description": desc, "url": f"{SITE}/{slug}.html", "provider": {"@id": SITE + "/#empresa"}, "areaServed": {"@type": "State", "name": "São Paulo"}, "audience": {"@type": "BusinessAudience", "audienceType": "Construtoras, projetistas e instaladoras"}}
 
 
-BUILDERS = ["Cyrela", "Vibra", "Sinco", "Rocontec", "Trisul", "Máximo Aldana", "Helbor", "Mundo Apto", "Bild", "Unitá", "Moura Dubeux", "Vitacon"]
+# (arquivo assets/img/logo-*.webp, nome). Faltam os logos de Rocontec, Mundo Apto e Bild.
+BUILDERS = [("cyrela", "Cyrela"), ("vibra", "Vibra Residencial"), ("trisul", "Trisul"), ("helbor", "Helbor"), ("sinco", "Sinco"),
+            ("moura-dubeux", "Moura Dubeux"), ("vitacon", "Vitacon"), ("unita", "Unità Engenharia"), ("aldana-engenharia", "Aldana Engenharia")]
+
+
+def logo_li(arq, nome):
+    """Todos os logos com a mesma área visual: quanto mais largo, mais baixo."""
+    from PIL import Image
+    w, h = Image.open(os.path.join(ROOT, "assets/img", f"logo-{arq}.webp")).size
+    lw = round((5200 * w / h) ** 0.5)
+    return f'<li><img src="assets/img/logo-{arq}.webp" width="{lw}" height="{round(lw * h / w)}" alt="{e(nome)}" loading="lazy" decoding="async"></li>'
 # (arquivo da foto, nome no site, construtora, o que a perspectiva mostra)
 OBRAS = [
     ("casa-eden-by-yoo", "Casa Eden by YOO", "Cyrela", "fachada"),
@@ -349,8 +359,8 @@ def build_home():
 
 <section class="faixa-clientes" aria-labelledby="cl-h">
   <div class="wrap">
-    <h2 id="cl-h">Mais de 220 obras fechadas com construtoras de São Paulo</h2>
-    <ul class="clients">{"".join(f"<li>{e(b)}</li>" for b in BUILDERS)}</ul>
+    <h2 id="cl-h">Construtoras atendidas pela MYB</h2>
+    <ul class="clients">{"".join(logo_li(*b) for b in BUILDERS)}</ul>
     <a href="casos.html">Ver obras e casos</a>
   </div>
 </section>
@@ -992,7 +1002,7 @@ def build_central():
 # ================================================================ CASOS
 def build_casos():
     hero = page_hero(None, [("index.html", "Início"), (None, "Casos")], "Obras e casos",
-        "Mais de 220 obras fechadas com construtoras de São Paulo, de kits industrializados ao fornecimento completo de água e gás.",
+        "Obras de construtoras atendidas pela MYB, de kits industrializados ao fornecimento completo de água e gás.",
         "Quer um caso parecido com a sua obra?", '<p>A engenharia mostra números de projetos com tipologia semelhante na reunião técnica.</p>')
     obras = "".join(f'<li><img src="assets/img/obra-{s}.webp" width="720" height="960" alt="Perspectiva: {v}, {e(n)}" loading="lazy" decoding="async"><h3>{e(n)}</h3><p>{e(c)}</p></li>' for s, n, c, v in OBRAS)
     body = f'''{hero}

@@ -216,8 +216,9 @@ figure figcaption { font-size: 0.85rem; color: var(--ink-3); margin-top: 0.6rem;
 .reels img { aspect-ratio: 9/16; object-fit: cover; width: 100%; }
 
 /* Clients */
-.clients { display: flex; flex-wrap: wrap; gap: 0.6rem 2.2rem; list-style: none; padding: 0; margin: 0; }
-.clients li { font-family: var(--font-display); font-weight: 700; font-size: var(--step-1); color: var(--ink-3); letter-spacing: -0.01em; }
+.clients { display: flex; flex-wrap: wrap; align-items: center; gap: 1.75rem 3.5rem; list-style: none; padding: 0; margin: 0; }
+.clients li { display: flex; margin: 0; }
+.clients img { height: auto; }
 
 /* CTA band */
 .cta-band { background: var(--navy-800); color: #d4dee8; }
@@ -406,9 +407,9 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
 .faixa-clientes { padding-block: 2.5rem; border-bottom: 1px solid var(--line); }
-.faixa-clientes h2 { font-size: var(--step-1); margin-bottom: 1rem; }
-.faixa-clientes .clients { margin-bottom: 1rem; }
-.clients li { font-weight: 600; color: var(--ink-2); }
+.faixa-clientes h2 { font-size: var(--step-1); margin-bottom: 1.75rem; }
+.faixa-clientes .clients { margin-bottom: 1.75rem; }
+@media (max-width: 640px) { .clients { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem 1.5rem; } .clients li { justify-content: center; } .clients img { max-width: 100%; } }
 
 .fabrica-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 1rem + 4vw, 5rem); align-items: center; }
 .fabrica-grid figure { margin: 0; }
