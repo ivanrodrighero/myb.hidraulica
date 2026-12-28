@@ -350,7 +350,7 @@ PAREDE_KITS = [
      [("Material", "PPR ou PERT"), ("Registros", "Gaveta de 3/4 e pressão de 1/2 ou 3/4"), ("Opções", "Versão para chuveiro elétrico e modelos personalizados")]),
     ("lavatorio", "Lavatório", "Kit lavatório", "Travessa com os pontos de água quente e água fria na distância definida em projeto.",
      [("Material", "PPR ou PERT"), ("Códigos", "TR003 e TR007")]),
-    ("chassi", "Chassi", "Kit chassi", "Quadro com a saída de esgoto da cuba. Conforme o projeto, inclui os registros e os pontos de água.",
+    ("chassi", "Chassi", "Kit chassi", "Quadro galvanizado com os registros de água fria e quente, fixado na parede abaixo da cuba. A carenagem cobre o conjunto.",
      [("Ambientes", "Cozinha com cuba simples ou dupla, lavatório, lavabo e varanda"), ("Opções", "Ponto para geladeira ou máquina de lavar louça")]),
     ("vaso", "Vaso sanitário", "Kit vaso sanitário", "Travessa com o ponto de água do vaso na altura definida em projeto.",
      [("Material", "PPR ou PERT"), ("Códigos", "TR001 e TR005")]),
@@ -358,7 +358,6 @@ PAREDE_KITS = [
      [("Material", "PPR ou PERT"), ("Códigos", "TR002 e TR006")]),
     ("chicote", "Chicote", "Kit chicote", "Sub-ramais flexíveis que levam a água até cada ponto do ambiente.",
      [("Material", "PERT"), ("Ambientes", "Banho, cozinha, lavabo e varanda gourmet"), ("Opções", "Só água fria, ou fria e quente")]),
-    ("esgoto", "Esgoto", "Kit esgoto", "Trecho de esgoto que liga as saídas da parede, montado conforme o projeto da obra.", []),
     ("travessa", "Travessas", "Travessas TH Steel", "Suportes que fixam os kits hidráulicos entre os montantes da parede de drywall.",
      [("Opções", "Travessa para registro geral e peças sob encomenda")]),
 ]
@@ -376,14 +375,12 @@ PAREDE_SVG = """<svg viewBox="130 345 970 1300" role="img" aria-labelledby="pare
             <path class="flex cold" d="M637 1383c4 66 11 100 11 199 M745 1476v112"/>
             <path class="sleeve" d="M221 1536v36 M317 1536v36 M648 1536v36 M745 1536v36 M837 1536v36 M995 1536v36"/>
           </g>
-          <g class="kit" data-kit="esgoto">
-            <path class="drain" d="M286 1552v42q0 28 28 28h606q28 0 28-28v-30"/>
-          </g>
           <g class="kit" data-kit="chassi">
             <path class="frame" d="M210 1262h152v282H210z"/>
             <path class="plate" d="M210 1302h152v36H210z M210 1470h152v22H210z"/>
-            <path class="drain" d="M286 1322v230"/>
-            <circle class="port" cx="286" cy="1320" r="14"/>
+            <path class="pipe cold" d="M247 1320v161"/>
+            <path class="pipe hot" d="M325 1320v161"/>
+            <g class="brass"><circle cx="247" cy="1320" r="14"/><circle cx="325" cy="1320" r="14"/></g>
           </g>
           <g class="kit" data-kit="lavatorio">
             <path class="plate" d="M187 1190h191v28H187z"/>
