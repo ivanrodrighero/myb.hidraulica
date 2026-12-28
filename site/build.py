@@ -277,9 +277,10 @@ def servico(nome, desc, slug):
     return {"@type": "Service", "name": nome, "description": desc, "url": f"{SITE}/{slug}.html", "provider": {"@id": SITE + "/#empresa"}, "areaServed": {"@type": "State", "name": "São Paulo"}, "audience": {"@type": "BusinessAudience", "audienceType": "Construtoras, projetistas e instaladoras"}}
 
 
-# (arquivo assets/img/logo-*.webp, nome). Faltam os logos de Rocontec, Mundo Apto e Bild.
+# (arquivo assets/img/logo-*.webp, nome).
 BUILDERS = [("cyrela", "Cyrela"), ("vibra", "Vibra Residencial"), ("trisul", "Trisul"), ("helbor", "Helbor"), ("sinco", "Sinco"),
-            ("moura-dubeux", "Moura Dubeux"), ("vitacon", "Vitacon"), ("unita", "Unità Engenharia"), ("aldana-engenharia", "Aldana Engenharia")]
+            ("rocontec", "Rocontec"), ("bild", "Bild Desenvolvimento Imobiliário"),
+            ("mundo-apto", "Mundo Apto"), ("moura-dubeux", "Moura Dubeux"), ("vitacon", "Vitacon"), ("unita", "Unità Engenharia"), ("aldana-engenharia", "Aldana Engenharia")]
 
 
 def logo_li(arq, nome):
