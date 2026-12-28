@@ -23,6 +23,20 @@
     }).observe(acoes);
   }
 
+  // Parede interativa: botão ou peça do desenho escolhe o kit
+  var parede = document.getElementById("parede");
+  if (parede) {
+    var mostrar = function (id) {
+      parede.querySelectorAll(".picker button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.kit === id)); });
+      parede.querySelectorAll(".kit").forEach(function (g) { g.classList.toggle("on", g.dataset.kit === id); });
+      parede.querySelectorAll("[data-info]").forEach(function (a) { a.hidden = a.dataset.info !== id; });
+    };
+    parede.addEventListener("click", function (ev) {
+      var alvo = ev.target.closest("[data-kit]");
+      if (alvo) { mostrar(alvo.dataset.kit); }
+    });
+  }
+
   // Segments dropdown
   document.querySelectorAll(".nav-group").forEach(function (group) {
     var btn = group.querySelector("button");

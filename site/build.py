@@ -343,6 +343,91 @@ def figura_steel():
 </figure>'''
 
 
+# ================================================================ PAREDE INTERATIVA
+# (id, botão, título, texto, [(rótulo, valor)]). Posições e códigos: página 2 e páginas 4 a 6 do catálogo MYB.
+PAREDE_KITS = [
+    ("chuveiro", "Chuveiro", "Kit de chuveiro", "Registros, tubos e ponto do chuveiro já fixados no quadro. Serve para drywall e para alvenaria convencional.",
+     [("Material", "PPR ou PERT"), ("Registros", "Gaveta de 3/4 e pressão de 1/2 ou 3/4"), ("Opções", "Versão para chuveiro elétrico e modelos personalizados")]),
+    ("lavatorio", "Lavatório", "Kit lavatório", "Travessa com os pontos de água quente e água fria na distância definida em projeto.",
+     [("Material", "PPR ou PERT"), ("Códigos", "TR003 e TR007")]),
+    ("chassi", "Chassi", "Kit chassi", "Quadro com a saída de esgoto da cuba. Conforme o projeto, inclui os registros e os pontos de água.",
+     [("Ambientes", "Cozinha com cuba simples ou dupla, lavatório, lavabo e varanda"), ("Opções", "Ponto para geladeira ou máquina de lavar louça")]),
+    ("vaso", "Vaso sanitário", "Kit vaso sanitário", "Travessa com o ponto de água do vaso na altura definida em projeto.",
+     [("Material", "PPR ou PERT"), ("Códigos", "TR001 e TR005")]),
+    ("ducha", "Ducha higiênica", "Kit ducha higiênica", "Travessa com o ponto da ducha higiênica, ao lado do vaso.",
+     [("Material", "PPR ou PERT"), ("Códigos", "TR002 e TR006")]),
+    ("chicote", "Chicote", "Kit chicote", "Sub-ramais flexíveis que levam a água até cada ponto do ambiente.",
+     [("Material", "PERT"), ("Ambientes", "Banho, cozinha, lavabo e varanda gourmet"), ("Opções", "Só água fria, ou fria e quente")]),
+    ("esgoto", "Esgoto", "Kit esgoto", "Trecho de esgoto que liga as saídas da parede, montado conforme o projeto da obra.", []),
+    ("travessa", "Travessas", "Travessas TH Steel", "Suportes que fixam os kits hidráulicos entre os montantes da parede de drywall.",
+     [("Opções", "Travessa para registro geral e peças sob encomenda")]),
+]
+PAREDE_SVG = """<svg viewBox="130 345 970 1300" role="img" aria-labelledby="parede-t">
+          <title id="parede-t">Esquema de uma parede de drywall com os kits hidráulicos nas suas posições</title>
+          <g class="studs">
+            <path d="M180 383h870v1177H180z M385 383v1177 M590 383v1177 M800 383v1177"/>
+          </g>
+          <g class="kit" data-kit="travessa">
+            <path class="plate" d="M187 1012h191v28H187z M597 781h196v28H597z M392 1406h191v28H392z"/>
+          </g>
+          <g class="kit" data-kit="chicote">
+            <path class="flex cold" d="M247 1217c-6 60-34 110-34 170s8 100 8 158c4 60 60 66 160 58s300 4 390-6c50-6 66-14 66-52"/>
+            <path class="flex hot" d="M317 1217c8 60-6 200 0 328 4 46 40 40 130 34s220 4 320-2 130 14 190 4c30-6 38-10 38-36"/>
+            <path class="flex cold" d="M637 1383c4 66 11 100 11 199 M745 1476v112"/>
+            <path class="sleeve" d="M221 1536v36 M317 1536v36 M648 1536v36 M745 1536v36 M837 1536v36 M995 1536v36"/>
+          </g>
+          <g class="kit" data-kit="esgoto">
+            <path class="drain" d="M286 1552v42q0 28 28 28h606q28 0 28-28v-30"/>
+          </g>
+          <g class="kit" data-kit="chassi">
+            <path class="frame" d="M210 1262h152v282H210z"/>
+            <path class="plate" d="M210 1302h152v36H210z M210 1470h152v22H210z"/>
+            <path class="drain" d="M286 1322v230"/>
+            <circle class="port" cx="286" cy="1320" r="14"/>
+          </g>
+          <g class="kit" data-kit="lavatorio">
+            <path class="plate" d="M187 1190h191v28H187z"/>
+            <g class="brass"><circle cx="247" cy="1204" r="13"/><circle cx="317" cy="1204" r="13"/></g>
+          </g>
+          <g class="kit" data-kit="vaso">
+            <path class="plate" d="M597 1276h196v28H597z M597 1356h196v28H597z"/>
+            <g class="brass"><circle cx="637" cy="1370" r="13"/></g>
+          </g>
+          <g class="kit" data-kit="ducha">
+            <path class="plate" d="M597 1449h196v28H597z"/>
+            <g class="brass"><circle cx="745" cy="1463" r="13"/></g>
+          </g>
+          <g class="kit on" data-kit="chuveiro">
+            <path class="flex cold" d="M837 1545c4-120 16-240 12-340s-10-120-10-190"/>
+            <path class="flex hot" d="M995 1545c-10-120 6-240 6-340s-4-120-4-190"/>
+            <path class="frame" d="M812 550h226v464H812z"/>
+            <path class="plate" d="M808 550h234v37H808z M808 676h234v36H808z M808 978h234v36H808z"/>
+            <path class="pipe cold" d="M839 994V696"/>
+            <path class="pipe hot" d="M997 994V696"/>
+            <path class="pipe mix" d="M918 970V570"/>
+            <path class="joint" d="M839 994h52l27-24 27 24h52"/>
+            <g class="brass"><circle cx="918" cy="568" r="14"/><circle cx="839" cy="694" r="15"/><circle cx="997" cy="694" r="15"/><circle cx="868" cy="994" r="15"/><circle cx="968" cy="994" r="15"/></g>
+          </g>
+        </svg>"""
+
+
+def parede_interativa():
+    bts = "".join(f'<button type="button" data-kit="{k[0]}" aria-pressed="{"true" if i == 0 else "false"}">{e(k[1])}</button>' for i, k in enumerate(PAREDE_KITS))
+    info = ""
+    for i, (id_, _, tit, txt, dl) in enumerate(PAREDE_KITS):
+        d = "".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in dl)
+        info += f'<article data-info="{id_}"{" hidden" if i else ""}><h3>{e(tit)}</h3><p>{e(txt)}</p>{f"<dl>{d}</dl>" if d else ""}</article>'
+    return f'''<section class="parede on-dark" id="parede" aria-labelledby="parede-h">
+  <div class="wrap parede-grid">
+    <h2 id="parede-h">Escolha um kit e veja onde ele entra na parede</h2>
+    <div class="picker" role="group" aria-label="Kits da parede">{bts}</div>
+    <figure>{PAREDE_SVG}
+      <figcaption><span class="k-cold">Água fria</span><span class="k-hot">Água quente</span><span>Esquema ilustrativo</span></figcaption></figure>
+    <div class="info" aria-live="polite">{info}<p><a href="kits-hidraulicos.html">Ver todos os kits e códigos</a></p></div>
+  </div>
+</section>'''
+
+
 # ================================================================ HOME
 def build_home():
     seg_rows = "".join(
@@ -379,6 +464,8 @@ def build_home():
     <a href="casos.html">Ver obras e casos</a>
   </div>
 </section>
+
+{parede_interativa()}
 
 <section class="section" aria-labelledby="fab-h">
   <div class="wrap fabrica-grid">
