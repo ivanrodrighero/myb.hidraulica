@@ -176,7 +176,11 @@ def page(slug, title, desc, body, extra=None, foto="kits-ppr-2"):
 <meta property="og:type" content="website">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
-<meta property="og:image" content="{SITE}/assets/img/{foto}-1400.webp">
+<meta property="og:image" content="{SITE}/assets/img/compartilhar-myb.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MYB Hidráulica: soluções de engenharia para todas as obras no Brasil">
 <meta property="og:url" content="{canonical}">
 <meta property="og:site_name" content="MYB Hidráulica">
 <meta property="og:locale" content="pt_BR">
