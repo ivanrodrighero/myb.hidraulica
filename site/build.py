@@ -442,7 +442,7 @@ def build_home():
     reel_html = "".join(f'<a href="{IG}" target="_blank" rel="noopener"><img src="assets/img/{r}.webp" alt="Reel: {e(t)}" loading="lazy" width="432" height="768"></a>' for r, t in reels)
     prods = [
         ("kits-hidraulicos.html", "kit-chuveiro-ppr", "Kit de chuveiro", "Registro ou misturador já montado no quadro metálico, em PPR ou PERT."),
-        ("parede-hidraulica.html", "parede-hidraulica-travessas", "Parede hidráulica", "Pontos do aquecedor, do tanque e do esgoto numa estrutura só, do piso ao teto."),
+        ("parede-hidraulica.html", "parede-hidraulica-lateral", "Parede hidráulica", "Pontos do aquecedor, do tanque e do esgoto numa estrutura só, do piso ao teto."),
         ("kits-hidraulicos.html#lavatorio", "chassi-lavatorio", "Kit chassi para lavatório", "Registros de água fria e quente fixados abaixo do lavatório, com carenagem por cima."),
     ]
     prod_html = "".join(f'<li><a href="{h}">{img(i, n, "(max-width: 700px) 34vw, 180px")}<div><h3>{e(n)}</h3><p>{e(t)}</p></div></a></li>' for h, i, n, t in prods)
@@ -561,10 +561,10 @@ def guide_links(limit=None, h="h3"):
 
 # ================================================================ SEGMENTS
 GAS_PASSOS = [
-    (1, 640, 853, "Prumada.", "O tubo rígido de Sigas Termofusão sobe pelo prédio com as derivações do pavimento.", "Prumada amarela de Sigas Termofusão com duas derivações e tubos Sigas Flex ao lado"),
-    (2, 720, 960, "Derivação.", "Cada saída roscada espera um medidor. Ao lado, o Flex já está fixado na parede.", "Detalhe das saídas roscadas da derivação e dos terminais de latão do Sigas Flex"),
-    (3, 720, 960, "Medidor.", "O gás entra e sai do medidor em Sigas Flex.", "Medidores de gás ligados à prumada e ao ramal por tubo Sigas Flex"),
-    (4, 720, 960, "Ponto de consumo.", "O ramal em Flex termina na conexão de latão que recebe o aparelho.", "Ramal amarelo de Sigas Flex terminando em conexão de latão na parede azulejada"),
+    (1, 760, 1293, 'Prumada.', 'O tubo rígido de Sigas Termofusão sobe pelo prédio com as derivações do pavimento.', 'Painel Sigas Flex com a prumada amarela inteira, duas derivações e os tubos flexíveis ao lado'),
+    (2, 760, 1406, 'Derivação.', 'Cada saída roscada espera um medidor. Ao lado, o Flex já está fixado na parede.', 'Prumada vista de lado, com as saídas roscadas das derivações e os terminais de latão do Sigas Flex'),
+    (3, 760, 1351, 'Medidor.', 'O gás entra e sai do medidor em Sigas Flex.', 'Dois medidores de gás ligados à prumada e ao ramal por tubo Sigas Flex'),
+    (4, 581, 1032, 'Chegada na unidade.', 'O tubo rígido passa para o Flex, com registro de corte.', 'Transição do Sigas Termofusão para o Sigas Flex com registro, em parede azulejada'),
 ]
 
 SEG_CONTENT = {
@@ -572,7 +572,7 @@ SEG_CONTENT = {
     title="Água quente",
     lead="Sistemas para água quente em edifícios residenciais e comerciais, do aquecedor ao ponto de consumo, com tubo, conexão, isolamento e fixação especificados para a temperatura e a pressão de trabalho.",
     aside=("Sistemas que especificamos", "<p>PPR Acqua System PN20 e PN25, PERT tipo II Acqua System Flex, PPR com alma de alumínio (Acqua Lúminum)</p>"),
-    photo=("kit-chuveiro-ppr", "Kit de chuveiro em PPR com misturador, montado na estrutura metálica"),
+    photo=("kit-chuveiro-ppr", "Kit de chuveiro em PPR com misturador, montado na estrutura metálica", "kit-chuveiro-pert", "Kit de chuveiro em PERT, com tubo flexível e registros, montado na estrutura metálica"),
     body=lambda: f'''
 <h2>Qual sistema em cada trecho</h2>
 <p>Na água quente, o que decide o sistema é a combinação de temperatura, pressão, traçado e forma de instalação. Em prédios, o mais comum é PPR nas prumadas e nos kits rígidos, e PERT nos ramais que correm por dentro do drywall.</p>
@@ -603,7 +603,7 @@ SEG_CONTENT = {
     title="Água fria",
     lead="Prumadas, barriletes, ramais e áreas molhadas com tubo, conexão e pressão de trabalho especificados, dimensionados conforme a ABNT NBR 5626.",
     aside=("Sistemas que especificamos", "<p>PPR Acqua System PN12 e PN20, PE-Xa (ABNT NBR 15939), PERT tipo II (ISO 22391)</p>"),
-    photo=("kits-registros", "Kits de água fria com registros montados no galpão da MYB"),
+    photo=("kits-registros-larga", "Kits de água fria com registros montados no galpão da MYB"),
     body=lambda: f'''
 <h2>Qual sistema em cada trecho</h2>
 <p>A água fria concentra muito material na obra. O sistema certo em cada trecho reduz conexões e tempo de instalação.</p>
@@ -697,7 +697,7 @@ SEG_CONTENT = {
     title="Industrialização predial",
     lead="Kits hidráulicos, paredes hidráulicas e estruturas metálicas fabricados em série por tipologia, identificados por pavimento e unidade e testados antes de sair da fábrica.",
     aside=("Na fábrica de Cajamar", "<p>Capacidade de até 20 mil kits por mês, TH Kits (kits), TH Steel (estruturas e chapas), teste de estanqueidade em cada kit</p>"),
-    photo=("parede-hidraulica", "Parede hidráulica MYB: estrutura galvanizada do piso ao teto com tubulações e chapas identificadas"),
+    photo=("parede-hidraulica", "Parede hidráulica MYB: estrutura galvanizada do piso ao teto com tubulações e chapas identificadas", "kit-chuveiro-ppr", "Kit de chuveiro em PPR com misturador, montado no quadro galvanizado"),
     body=lambda: f'''
 <h2>Por que industrializar</h2>
 <p>Um prédio repete a mesma tipologia dezenas ou centenas de vezes. Montar cada banheiro no canteiro é repetir o mesmo trabalho, com variação de qualidade a cada andar. Na fábrica, a tipologia vira um kit montado sempre na mesma cota.</p>
@@ -716,7 +716,7 @@ SEG_CONTENT = {
     ["<a href=\"steel-wall.html\">Steel Wall</a>", "Shaft modular bipartido que dispensa alvenaria e montantes", "Shafts hidráulicos"],
     ["Kit chassi para lavatório", "Estrutura galvanizada com registros de água fria e quente, fixada abaixo do lavatório", "Banheiros e lavabos"],
 ])}
-<figure class="figure-wide">{img("kits-ppr-2", "Kits de PPR verdes empilhados no galpão, prontos para expedição", "(max-width: 1080px) 100vw, 800px")}<figcaption>Lote de kits de PPR por tipologia, pronto para expedição.</figcaption></figure>
+<figure class="figure-wide foto-alta">{img("kits-ppr-2", "Kits de PPR verdes empilhados no galpão, prontos para expedição", "(max-width: 1080px) 100vw, 800px")}<figcaption>Lote de kits de PPR por tipologia, pronto para expedição.</figcaption></figure>
 <h2>Como é a entrega</h2>
 <p>Os kits são separados e identificados por pavimento e unidade. O caminhão chega com a carga na ordem da obra, junto com o restante do material de água e gás do pedido.</p>
 <h2>Dúvidas frequentes</h2>
@@ -770,7 +770,9 @@ def build_segments():
         hero = page_hero(seg[2], [("index.html", "Início"), ("index.html#sistemas", "Sistemas"), (None, s["title"])], e(s["title"]), e(s["lead"]), s["aside"][0], s["aside"][1])
         photo = ""
         if s["photo"]:
-            photo = f'<figure class="figure-wide" style="margin-top:0">{img(s["photo"][0], s["photo"][1], "(max-width: 1080px) 100vw, 800px", ratio="16/10")}</figure>'
+            photo = f'<figure class="figure-wide" style="margin-top:0">{img(s["photo"][0], s["photo"][1], "(max-width: 1080px) 100vw, 800px")}</figure>'
+            if len(s["photo"]) > 2:  # duas fotos verticais lado a lado, inteiras
+                photo = f'<figure class="figure-wide par" style="margin-top:0">{img(s["photo"][0], s["photo"][1], "(max-width: 700px) 50vw, 380px")}{img(s["photo"][2], s["photo"][3], "(max-width: 700px) 50vw, 380px")}</figure>'
             if slug == "gas":
                 photo = f'<figure class="figure-wide" style="margin-top:0"><img src="assets/img/centro-medicao-gas.webp" width="890" height="556" alt="{e(s["photo"][1])}" fetchpriority="high"><figcaption>Centro de medição em Sigas Termofusão, antes da instalação dos medidores.</figcaption></figure>'
         others = "".join(f'<li><a href="{o[0]}.html">{e(o[1])}</a></li>' for o in SEGMENTS if o[0] != slug)
@@ -927,7 +929,7 @@ def build_kits():
 <section class="section-tight">
   <div class="wrap content-grid">
     <article class="prose">
-      <figure class="figure-wide" style="margin-top:0">{img("kits-registros", "Fileiras de kits hidráulicos com registros no galpão da MYB", "(max-width: 1080px) 100vw, 800px", ratio="16/10")}<figcaption>Lote de kits com registros aguardando expedição.</figcaption></figure>
+      <figure class="figure-wide" style="margin-top:0">{img("kits-registros-larga", "Fileiras de kits hidráulicos com registros no galpão da MYB", "(max-width: 1080px) 100vw, 800px")}<figcaption>Lote de kits com registros aguardando expedição.</figcaption></figure>
       <h2>Quais kits a MYB fabrica</h2>
       {spec(["Kit", "O que vem montado", "Códigos do catálogo"], [
         ["Chuveiro em PPR", "Registro ou misturador em quadro metálico, união por termofusão", "CH001 a CH010"],
@@ -979,7 +981,7 @@ def build_parede():
 <section class="section-tight">
   <div class="wrap content-grid">
     <article class="prose">
-      <figure class="figure-wide par" style="margin-top:0">{img("parede-hidraulica", "Parede hidráulica MYB vista inteira, com tubos vermelhos e azuis", "(max-width: 700px) 50vw, 380px")}{img("parede-hidraulica-travessas", "Travessas da parede hidráulica com etiquetas de identificação", "(max-width: 700px) 50vw, 380px")}<figcaption>A estrutura inteira e o detalhe das travessas identificadas.</figcaption></figure>
+      <figure class="figure-wide par" style="margin-top:0">{img("parede-hidraulica", "Parede hidráulica MYB vista inteira, com tubos vermelhos e azuis", "(max-width: 700px) 50vw, 380px")}{img("parede-hidraulica-lateral", "Parede hidráulica MYB vista do outro lado, com as travessas identificadas", "(max-width: 700px) 50vw, 380px")}<figcaption>A parede hidráulica inteira, vista dos dois lados.</figcaption></figure>
       <h2>O que ela reúne</h2>
       <ul>
         <li>Fixação e ponto do aquecedor</li>
@@ -1157,8 +1159,9 @@ def build_casos():
       <figure class="m1">{img("kits-ppr-2", "Lote de kits de PPR prontos no galpão", "(max-width: 900px) 100vw, 42vw")}<figcaption>Lote de kits de PPR para residencial vertical.</figcaption></figure>
       <figure class="m2">{img("carga-kits", "Caminhão carregado com kits de água quente", "(max-width: 900px) 100vw, 33vw")}<figcaption>Carga de kits com tubulação de água quente.</figcaption></figure>
       <figure class="m3">{img("kits-pex", "Kits com tubos vermelhos estocados", "(max-width: 900px) 50vw, 25vw")}<figcaption>Kits em PERT aguardando expedição.</figcaption></figure>
-      <figure class="m4">{img("parede-hidraulica-travessas", "Close das travessas identificadas da parede hidráulica", "(max-width: 900px) 50vw, 25vw")}<figcaption>Travessas identificadas da parede hidráulica.</figcaption></figure>
-      <figure class="m5">{img("kit-obra-laser", "Kit instalado na obra e alinhado com laser", "(max-width: 900px) 100vw, 33vw")}<figcaption>Kit fixado e alinhado no andar tipo.</figcaption></figure>
+      <figure class="m4">{img("parede-hidraulica-lateral", "Parede hidráulica inteira vista de lado, com as travessas identificadas", "(max-width: 900px) 50vw, 25vw")}<figcaption>Parede hidráulica com as travessas identificadas.</figcaption></figure>
+      <figure class="m5">{img("carga-quadros", "Caminhão carregado com estruturas galvanizadas da MYB", "(max-width: 900px) 50vw, 33vw")}<figcaption>Estruturas galvanizadas prontas para a entrega.</figcaption></figure>
+      <figure class="m6">{img("kit-obra-laser", "Kit instalado na obra e alinhado com laser", "(max-width: 900px) 100vw, 33vw")}<figcaption>Kit fixado e alinhado no andar tipo.</figcaption></figure>
     </div>
   </div>
 </section>'''
