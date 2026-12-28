@@ -485,7 +485,8 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .par { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
 .par img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 .par figcaption { grid-column: 1 / -1; margin-top: 0; }
-.foto-alta { max-width: 420px; }
+.foto-alta { max-width: 420px; margin-inline: 0; }
+.foto-alta img { border-radius: 8px; }
 .foto-alta img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 .prose ol { padding-left: 1.3rem; max-width: 66ch; }
 .prose .figura, .prose .barras { margin: 1.5rem 0 2rem; }
@@ -663,3 +664,19 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
   .prod-list, .prod-list.n4 { gap: 1.5rem; }
 }
 .obras + .small { margin-top: 2rem; }
+
+/* Texto ampliado até 200%: palavras longas quebram e as grades cabem na tela */
+h1, h2, h3, h4, dt, dd, th, td, li, .btn, .brand-text { overflow-wrap: break-word; }
+.brand { min-width: 0; }
+.menu-toggle { flex: none; }
+.picker { grid-template-columns: repeat(auto-fit, minmax(min(8.75rem, 100%), 1fr)); }
+.picker button { overflow-wrap: anywhere; }
+
+/* Área de toque de 44 px no celular, sem mudar o tamanho do texto */
+@media (max-width: 900px), (pointer: coarse) {
+  .brand, .mais, .contact-cards p > a:only-child, .obras .tambem a, .compare a { min-height: 44px; }
+  .mais, .contact-cards p > a:only-child, .obras .tambem a { display: inline-flex; align-items: center; }
+  .compare th > a:only-child, .compare td > a:only-child, .spec th > a:only-child, .spec td > a:only-child { min-height: 44px; display: inline-flex; align-items: center; }
+  .toc a { min-height: 44px; padding: 0.65rem 0; }
+  .crumbs a { display: inline-block; padding: 14px 0; margin: -14px 0; }
+}

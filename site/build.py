@@ -242,7 +242,7 @@ def page_hero(seg_c, crumbs, h1, lead, aside_title=None, aside_body=None, foto=N
 
 
 def sticky(title, text, cta_label="Enviar projeto", extra=""):
-    return f'''<aside class="sticky-card">
+    return f'''<aside class="sticky-card{" tem-extra" if extra else ""}">
   <h3>{e(title)}</h3>
   <p>{text}</p>
   <a class="btn btn-navy" href="contato.html">{I["upload"]} {e(cta_label)}</a>
@@ -423,7 +423,7 @@ def parede_interativa():
     <div class="picker" role="group" aria-label="Kits da parede">{bts}</div>
     <figure>{PAREDE_SVG}
       <figcaption><span class="k-cold">Água fria</span><span class="k-hot">Água quente</span><span>Esquema ilustrativo</span></figcaption></figure>
-    <div class="info" aria-live="polite">{info}<p><a href="kits-hidraulicos.html">Ver todos os kits e códigos</a></p></div>
+    <div class="info" aria-live="polite">{info}<p><a class="mais" href="kits-hidraulicos.html">Ver todos os kits e códigos</a></p></div>
   </div>
 </section>'''
 
@@ -461,7 +461,7 @@ def build_home():
   <div class="wrap">
     <h2 id="cl-h">Construtoras atendidas pela MYB</h2>
     <ul class="clients">{"".join(logo_li(*b) for b in BUILDERS)}</ul>
-    <a href="casos.html">Ver obras e casos</a>
+    <a class="mais" href="casos.html">Ver obras e casos</a>
   </div>
 </section>
 
@@ -474,7 +474,7 @@ def build_home():
       <h2 id="fab-h">O que sai pronto da fábrica</h2>
       <p class="lead">Cada tipologia do prédio vira um kit na cota do projeto. No andar, o instalador fixa e liga.</p>
       <ul class="prontos">{prod_html}</ul>
-      <p><a href="kits-hidraulicos.html">Ver todos os kits hidráulicos</a></p>
+      <p><a class="mais" href="kits-hidraulicos.html">Ver todos os kits hidráulicos</a></p>
     </div>
   </div>
 </section>
@@ -499,7 +499,7 @@ def build_home():
 
 <section class="section" aria-labelledby="proc-h">
   <div class="wrap processo">
-    <figure class="prancha"><img src="assets/img/prancha-kit.webp" alt="Prancha de aprovação de um kit de chuveiro, com cotas da estrutura e posição do registro" loading="lazy" width="1174" height="979"><figcaption>Prancha enviada para aprovação antes da produção.</figcaption></figure>
+    <figure class="prancha"><img src="assets/img/prancha-kit.webp" alt="Prancha de aprovação de um kit de chuveiro, com cotas da estrutura e posição do registro" loading="lazy" width="822" height="869"><figcaption>Prancha enviada para aprovação antes da produção.</figcaption></figure>
     <div>
       <h2 id="proc-h">Do projeto à entrega</h2>
       <ol class="etapas">
@@ -526,7 +526,7 @@ def build_home():
 
 <section class="section bg-aco" aria-labelledby="ct-h">
   <div class="wrap central">
-    <div><h2 id="ct-h">Central técnica</h2><p>Guias para decidir sistema, norma e método antes de comprar.</p><p><a href="central-tecnica.html">Ver todos os guias</a></p></div>
+    <div><h2 id="ct-h">Central técnica</h2><p>Guias para decidir sistema, norma e método antes de comprar.</p><p><a class="mais" href="central-tecnica.html">Ver todos os guias</a></p></div>
     <ul class="guides">{guide_links()}</ul>
   </div>
 </section>
@@ -534,7 +534,7 @@ def build_home():
 <section class="section" aria-labelledby="ig-h">
   <div class="wrap">
     <h2 id="ig-h">Vídeos da fábrica e da obra</h2>
-    <p><a href="{IG}" target="_blank" rel="noopener">Seguir @myb.hidraulica no Instagram</a></p>
+    <p><a class="mais" href="{IG}" target="_blank" rel="noopener">Seguir @myb.hidraulica no Instagram</a></p>
     <div class="reels">{reel_html}</div>
   </div>
 </section>
@@ -545,7 +545,7 @@ def build_home():
 
 GUIDES = [
     ("guia-ppr-pex-pert", "PPR, PEX ou PERT: qual tubo usar em cada trecho", "--quente", "Água quente e fria", "Rígido por termofusão ou flexível por união mecânica: o que muda na prumada, no kit e no ramal."),
-    ("guia-termofusao-ppr", "Termofusão de PPR: como funciona e onde estão os cuidados", "--fria", "Água quente e fria", "O que acontece a 260 °C, por que a junta não leva cola e o que conferir na obra."),
+    ("guia-termofusao-ppr", "Termofusão de PPR: como funciona e onde estão os cuidados", "--fria", "Água quente e fria", "O que acontece a 260 °C, por que a junta não leva cola e o que conferir na obra."),
     ("guia-gas-sem-cobre", "Tubulação de gás sem cobre: Sigas na prumada e no ramal", "--gas", "Gás", "Composição do tubo, normas ABNT e a diferença entre Termofusão e Flex."),
     ("guia-ar-condicionado-multicamada", "Ar-condicionado em tubo multicamada no lugar do cobre", "--ar", "Ar-condicionado", "Fluidos, pressão e temperatura que o tubo atende, e o que confirmar com o fabricante."),
     ("guia-kit-hidraulico", "Kit hidráulico ou montagem no andar: o que muda na obra", "--ind", "Industrialização", "O que passa para a fábrica, o que fica com o instalador e como comparar o custo."),
@@ -568,7 +568,7 @@ SEG_CONTENT = {
 <h2>Qual sistema em cada trecho</h2>
 <p>Na água quente, o que decide o sistema é a combinação de temperatura, pressão, traçado e forma de instalação. Em prédios, o mais comum é PPR nas prumadas e nos kits rígidos, e PERT nos ramais que correm por dentro do drywall.</p>
 {spec(["Sistema", "União", "Diâmetros", "Onde rende mais"], [
-    ["PPR PN20 / PN25", "Termofusão a 260 °C, sem rosca, solda ou cola", "20 a 160 mm", "Prumadas, barriletes, kits rígidos de chuveiro e aquecedor"],
+    ["PPR PN20 / PN25", "Termofusão a 260 °C, sem rosca, solda ou cola", "20 a 160 mm", "Prumadas, barriletes, kits rígidos de chuveiro e aquecedor"],
     ["PERT tipo II", "Mecânica: anel deslizante ou crimpagem", "16 a 32 mm", "Ramais ponto a ponto em drywall, ligação ao misturador"],
     ["PPR com alma de alumínio", "Termofusão, após raspar a camada externa", "Linha Acqua Lúminum", "Trechos aparentes e calefação, onde a dilatação precisa ser menor"],
 ])}
@@ -587,7 +587,7 @@ SEG_CONTENT = {
     ("PPR ou PERT na água quente?", "Os dois servem. O PPR é rígido e forma uma peça só na termofusão, o que favorece prumadas e kits. O PERT é flexível, usa menos conexões e corre melhor dentro do drywall. Muitas obras usam os dois, cada um no seu trecho."),
     ("Preciso isolar a tubulação de água quente?", "Em trechos longos ou que passam por áreas frias, sim: o isolamento reduz a perda de calor e a espera pela água quente no ponto. O projeto define onde."),
     ("Posso ligar o PPR direto num registro metálico?", "Não por rosca no tubo. A ligação é feita com conexão de transição, que tem inserto metálico de um lado e termofusão do outro."),
-    ("Dá para usar PERT com aquecedor a gás?", "Sim, dentro dos limites de pressão e temperatura do fabricante: 10 bar na água fria e 6 bar a 70 °C para o PERT tipo II."),
+    ("Dá para usar PERT com aquecedor a gás?", "Sim, dentro dos limites de pressão e temperatura do fabricante: 10 bar na água fria e 6 bar a 70 °C para o PERT tipo II."),
 ])}'''),
 
 "agua-fria": dict(
@@ -625,12 +625,12 @@ SEG_CONTENT = {
     title="Gás",
     lead="Redes de gás natural e GLP em termoplástico com alma de aço, da prumada ao ponto do fogão, sem solda, sem selante e sem valor de sucata no canteiro.",
     aside=("Sistemas que especificamos", "<p>Sigas Termofusão (ABNT NBR 17247-1 e 2), Sigas Flex multicamada (ABNT NBR 16821 e ISO 17484), instalação conforme ABNT NBR 15526</p>"),
-    photo=("carga-quadros", "Estruturas galvanizadas da MYB carregadas para entrega"),
+    photo=("medidores-gas", "Medidores de gás individuais ligados à tubulação amarela de gás"),
     body=lambda: f'''
 <h2>Os dois sistemas e onde cada um entra</h2>
 {spec(["Sistema", "Construção", "Diâmetros e pressão", "Onde rende mais"], [
     ["Sigas Termofusão", "Tubo com alma de aço e capa de polietileno, unido por termofusão", "20 a 110 mm", "Prumadas, ramais principais e redes de distribuição de GN e GLP"],
-    ["Sigas Flex", "Multicamada PE-X / alumínio / PE-X, conexão de latão prensada (perfil B)", "16 a 32 mm, 5 bar, −20 a 60 °C", "Ramal até o ponto de consumo; liga direto ao Sigas Termofusão, sem rosca"],
+    ["Sigas Flex", "Multicamada PE-X / alumínio / PE-X, conexão de latão prensada (perfil B)", "16 a 32 mm, 5 bar, −20 a 60 °C", "Ramal até o ponto de consumo; liga direto ao Sigas Termofusão, sem rosca"],
 ])}
 <h2>Por que tirar o cobre da rede de gás</h2>
 <ul>
@@ -661,7 +661,7 @@ SEG_CONTENT = {
     ["Fluidos refrigerantes", "R410A, R32, R22, R134A e R407A"],
     ["Diâmetros", "14 a 20 mm"],
     ["Pressão de trabalho", "45 bar"],
-    ["Temperatura", "−40 a 95 °C"],
+    ["Temperatura", "−40 a 95 °C"],
     ["Norma", "ASTM F3346-19"],
     ["Aplicações", "Split, multi split e VRF"],
 ])}
@@ -726,7 +726,7 @@ SEG_CONTENT = {
   <li><strong>Comparativos de custo</strong> entre o método convencional e a solução industrializada.</li>
   <li><strong>Especificação técnica</strong> de sistemas, com aplicação e norma de cada trecho.</li>
 </ul>
-<figure class="figure-wide prancha"><img src="assets/img/prancha-kit.webp" alt="Prancha técnica de um kit de chuveiro com cotas da estrutura, posição do registro e vistas das cantoneiras" loading="lazy" width="1174" height="979"><figcaption>Trecho de uma prancha de aprovação de kit de chuveiro: estrutura, cotas e posição de cada item.</figcaption></figure>
+<figure class="figure-wide prancha"><img src="assets/img/prancha-kit.webp" alt="Prancha técnica de um kit de chuveiro com cotas da estrutura, posição do registro e vistas das cantoneiras" loading="lazy" width="822" height="869"><figcaption>Trecho de uma prancha de aprovação de kit de chuveiro: estrutura, cotas e posição de cada item.</figcaption></figure>
 <h2>Soluções construtivas</h2>
 <p>A engenharia também desenvolve soluções sob medida. Duas já são produto: o <a href="steel-wall.html">Steel Wall</a>, shaft modular bipartido com pedido de patente depositado no INPI, e a <a href="parede-hidraulica.html">parede hidráulica</a>, com chapas específicas para cada obra.</p>
 <h2>Consultoria para projetistas</h2>
@@ -757,6 +757,8 @@ def build_segments():
         photo = ""
         if s["photo"]:
             photo = f'<figure class="figure-wide" style="margin-top:0">{img(s["photo"][0], s["photo"][1], "(max-width: 1080px) 100vw, 800px", ratio="16/10")}</figure>'
+            if s["photo"][0] == "medidores-gas":  # original de 441 px: não ampliar
+                photo = f'<figure class="foto-alta" style="margin-top:0"><img src="assets/img/medidores-gas.webp" width="441" height="525" alt="{e(s["photo"][1])}" fetchpriority="high"></figure>'
         others = "".join(f'<li><a href="{o[0]}.html">{e(o[1])}</a></li>' for o in SEGMENTS if o[0] != slug)
         body = f'''{hero}
 <section class="section-tight">
@@ -767,7 +769,7 @@ def build_segments():
     </article>
     <div>
       {sticky("Projeto de " + s["title"].lower() + "?", "Envie o projeto em PDF ou DWG. A engenharia faz o levantamento e indica o sistema e o que vale industrializar.")}
-      <nav aria-label="Outros segmentos" style="margin-top:1.5rem"><h3 style="font-size:1rem">Outros segmentos</h3><ul class="toc">{others}</ul></nav>
+      <nav aria-label="Outros sistemas" style="margin-top:1.5rem"><h3 style="font-size:1rem">Outros sistemas</h3><ul class="toc">{others}</ul></nav>
     </div>
   </div>
 </section>'''
@@ -837,7 +839,7 @@ def build_steel_wall():
       <p class="small">O resultado varia conforme o projeto. Envie o seu para receber o comparativo da sua obra.</p>
     </article>
     <div>
-      {sticky("Quer o comparativo da sua obra?", "Mande o projeto e o número de unidades por tipologia. A engenharia devolve a conta lado a lado.", "Pedir comparativo", f'<a class="btn btn-line" href="assets/docs/catalogo-tecnico-steel-wall.pdf" download>{I["download"]} Catálogo técnico</a>')}
+      {sticky("Quer o comparativo da sua obra?", "Mande o projeto e o número de unidades por tipologia. A engenharia devolve a conta lado a lado.", "Pedir comparativo", f'<a class="btn btn-line" href="assets/docs/catalogo-tecnico-steel-wall.pdf" download aria-label="Baixar catálogo técnico Steel Wall">{I["download"]} Catálogo técnico</a>')}
     </div>
   </div>
 </section>'''
@@ -930,7 +932,7 @@ def build_kits():
       <h2>PPR ou PERT no kit</h2>
       {spec(["", "PPR", "PERT"], [
         ["Tubo", "Rígido", "Flexível"],
-        ["União", "Termofusão a 260 °C", "Anel deslizante ou crimpagem"],
+        ["União", "Termofusão a 260 °C", "Anel deslizante ou crimpagem"],
         ["Diâmetros", "20 a 160 mm", "16 a 32 mm"],
         ["Onde costuma entrar", "Prumadas e kits de geometria fixa", "Ramais dentro do drywall e chicotes"],
       ])}
@@ -1003,10 +1005,10 @@ def guias():
 f'''<h2>Comparação direta</h2>
 {spec(["", "PPR", "PEX (PE-Xa)", "PERT (PE-RT tipo II)"], [
     ["Tubo", "Rígido, em barras", "Flexível, em rolos", "Flexível, em rolos"],
-    ["União", "Termofusão a 260 °C", "Mecânica", "Mecânica: anel deslizante ou crimpagem"],
+    ["União", "Termofusão a 260 °C", "Mecânica", "Mecânica: anel deslizante ou crimpagem"],
     ["Diâmetros", "20 a 160 mm", "16 a 32 mm", "16 a 32 mm"],
     ["Raio mínimo de curva", "Não se aplica: usa conexão", "6 vezes o diâmetro", "5 vezes o diâmetro"],
-    ["Referência", "PN12, PN20 e PN25", "ABNT NBR 15939", "ISO 22391; 10 bar na água fria e 6 bar a 70 °C"],
+    ["Referência", "PN12, PN20 e PN25", "ABNT NBR 15939", "ISO 22391; 10 bar na água fria e 6 bar a 70 °C"],
 ])}
 <h2>Na prumada e no barrilete</h2>
 <p>O PPR leva vantagem nos diâmetros maiores e na rigidez. O PN12 é só para água fria. Onde passa água quente, a especificação é PN20 ou PN25.</p>
@@ -1015,8 +1017,8 @@ f'''<h2>Comparação direta</h2>
 <h2>O que não fazer</h2>
 <ul><li>Não termofundir PPR com PEX ou PERT. A ligação é por adaptador de transição.</li><li>Não deixar nenhum dos três exposto ao sol sem proteção.</li><li>Não abrir rosca no tubo de PPR para ligar registro metálico.</li></ul>''', ["agua-quente", "agua-fria", "kits-hidraulicos"]),
 
-"guia-termofusao-ppr": ("Termofusão de PPR: como funciona | MYB Hidráulica", "Como a termofusão une tubo e conexão de PPR a 260 °C, quais cuidados tomar na execução e o que conferir antes de fechar a parede.",
-"Na termofusão, tubo e conexão de PPR são aquecidos juntos a cerca de 260 °C e encaixados ainda quentes. Ao esfriar, viram uma peça só. A junta não leva cola, rosca nem anel de vedação.",
+"guia-termofusao-ppr": ("Termofusão de PPR: como funciona | MYB Hidráulica", "Como a termofusão une tubo e conexão de PPR a 260 °C, quais cuidados tomar na execução e o que conferir antes de fechar a parede.",
+"Na termofusão, tubo e conexão de PPR são aquecidos juntos a cerca de 260 °C e encaixados ainda quentes. Ao esfriar, viram uma peça só. A junta não leva cola, rosca nem anel de vedação.",
 '''<h2>Os passos da junta</h2>
 <ol><li>Cortar o tubo no esquadro e limpar as pontas.</li><li>Marcar a profundidade de encaixe.</li><li>Aquecer tubo e conexão ao mesmo tempo, pelo tempo indicado para o diâmetro.</li><li>Encaixar alinhado, sem girar.</li><li>Esperar o resfriamento antes de mover a peça ou pressurizar.</li></ol>
 <p>Os tempos de aquecimento e resfriamento mudam com o diâmetro. Siga a tabela do fabricante do tubo.</p>
@@ -1041,10 +1043,10 @@ f'''<h2>Os dois sistemas</h2>
 <ul><li>A linha amarela exposta ao sol precisa de fita aluminizada. A linha negra já tem proteção UV.</li><li>O instalador precisa de treinamento e das ferramentas do sistema.</li><li>Confirme as exigências da concessionária e do Corpo de Bombeiros do local da obra.</li></ul>''', ["gas", "guia-ar-condicionado-multicamada", "engenharia"]),
 
 "guia-ar-condicionado-multicamada": ("Ar-condicionado em multicamada, sem cobre | MYB Hidráulica", "Tubo multicamada para linha frigorígena de split, multi split e VRF: fluidos, pressão, temperatura e o que confirmar com o fabricante.",
-"O Sigas Air Tec é um tubo multicamada para linha frigorígena de split, multi split e VRF. Atende R410A, R32, R22, R134A e R407A, a 45 bar e de −40 a 95 °C. A compatibilidade final deve ser confirmada com o fabricante do equipamento.",
+"O Sigas Air Tec é um tubo multicamada para linha frigorígena de split, multi split e VRF. Atende R410A, R32, R22, R134A e R407A, a 45 bar e de −40 a 95 °C. A compatibilidade final deve ser confirmada com o fabricante do equipamento.",
 f'''<h2>Dados do tubo</h2>
 {spec(["Característica", "Sigas Air Tec"], [
-    ["Composição", "PE-RT / alumínio / PE-RT, preto"], ["Diâmetros", "14 a 20 mm"], ["Pressão de trabalho", "45 bar"], ["Temperatura", "−40 a 95 °C"], ["Norma", "ASTM F3346-19"],
+    ["Composição", "PE-RT / alumínio / PE-RT, preto"], ["Diâmetros", "14 a 20 mm"], ["Pressão de trabalho", "45 bar"], ["Temperatura", "−40 a 95 °C"], ["Norma", "ASTM F3346-19"],
 ])}
 <h2>Por que decidir no projeto</h2>
 <p>A infraestrutura de ar-condicionado costuma ser definida no fim da obra. Quando entra no projeto junto com água e gás, o trajeto, o shaft e os pontos de espera são compatibilizados, e o material sai no mesmo levantamento.</p>
@@ -1160,8 +1162,8 @@ def build_materiais():
 <section class="section">
   <div class="wrap" style="max-width:900px;margin-inline:auto">
     <ul class="downloads">
-      <li><span class="ico">PDF</span><div><h2>Catálogo técnico Steel Wall</h2><p>Shaft modular bipartido: características, vistas, sequência de manutenção. {size("assets/docs/catalogo-tecnico-steel-wall.pdf")}.</p></div><a class="btn btn-navy" href="assets/docs/catalogo-tecnico-steel-wall.pdf" download>{I["download"]} Baixar</a></li>
-      <li><span class="ico">PDF</span><div><h2>Catálogo geral MYB</h2><p>TH Kits, TH Flex e TH Steel: kits, códigos e sistemas de tubulação. {size("assets/docs/catalogo-myb.pdf")}.</p></div><a class="btn btn-navy" href="assets/docs/catalogo-myb.pdf" download>{I["download"]} Baixar</a></li>
+      <li><span class="ico">PDF</span><div><h2>Catálogo técnico Steel Wall</h2><p>Shaft modular bipartido: características, vistas, sequência de manutenção. {size("assets/docs/catalogo-tecnico-steel-wall.pdf")}.</p></div><a class="btn btn-navy" href="assets/docs/catalogo-tecnico-steel-wall.pdf" download aria-label="Baixar catálogo técnico Steel Wall">{I["download"]} Baixar</a></li>
+      <li><span class="ico">PDF</span><div><h2>Catálogo geral MYB</h2><p>TH Kits, TH Flex e TH Steel: kits, códigos e sistemas de tubulação. {size("assets/docs/catalogo-myb.pdf")}.</p></div><a class="btn btn-navy" href="assets/docs/catalogo-myb.pdf" download aria-label="Baixar catálogo geral MYB">{I["download"]} Baixar</a></li>
       <li><span class="ico">BIM</span><div><h2>Bibliotecas BIM dos sistemas</h2><p>As bibliotecas BIM das linhas Acqua System, Sigas e Duratop são disponibilizadas pelo fabricante. A engenharia indica a versão certa para o seu projeto.</p></div><a class="btn btn-line" href="{wa("Olá! Preciso das bibliotecas BIM para o meu projeto.")}" target="_blank" rel="noopener">Solicitar</a></li>
       <li><span class="ico">DWG</span><div><h2>Pranchas de kits por tipologia</h2><p>Feitas para cada obra a partir do projeto do cliente. Envie o projeto para receber as pranchas de aprovação.</p></div><a class="btn btn-line" href="contato.html">Enviar projeto</a></li>
     </ul>
