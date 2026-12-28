@@ -450,11 +450,14 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .etapas h3 { font-size: var(--step-1); margin: 0 0 0.25rem; }
 .etapas p { margin: 0; color: var(--ink-2); }
 
-.galpao { position: relative; background: var(--navy-900); }
-.galpao > img { width: 100%; height: clamp(420px, 56vw, 820px); object-fit: cover; object-position: 50% 60%; }
-.galpao .wrap { position: absolute; inset: auto 0 0; }
-.galpao-nota { background: var(--signal); color: var(--signal-ink); width: min(440px, 100%); padding: 2rem; }
-.galpao-nota h2 { color: inherit; }
+.galpao figure { position: relative; margin: 0; }
+.galpao img { display: block; width: 100%; height: auto; }
+.galpao figcaption { position: absolute; right: 0; bottom: 0; margin: 0; padding: 0.35rem 0.75rem; background: rgba(11, 22, 34, 0.82); color: var(--white); font-size: 0.85rem; }
+.galpao > .wrap { padding-block: 2.5rem; }
+.galpao { background: var(--signal); }
+.galpao-nota { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) auto; gap: 1rem clamp(1.5rem, 4vw, 4rem); align-items: center; color: var(--signal-ink); }
+.galpao-nota h2 { color: inherit; margin: 0; }
+.galpao-nota p { margin: 0; }
 .galpao-nota a { color: inherit; font-weight: 650; }
 
 .sistemas { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem clamp(2rem, 5vw, 5rem); }
@@ -496,9 +499,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
   .prontos a { grid-template-columns: 104px minmax(0, 1fr); gap: 1rem; }
   .sistemas { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .hero-actions .btn { flex: 1 1 100%; }
-  .galpao .wrap { position: static; padding: 0; }
-  .galpao > img { height: auto; }
-  .galpao-nota { width: 100%; padding: 1.75rem var(--gutter); }
+  .galpao-nota { grid-template-columns: minmax(0, 1fr); }
   .pilha span { min-height: 28px; padding: 0; }
   .pilha b, .pilha em { display: none; }
   .figura { padding: 0.75rem; }

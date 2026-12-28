@@ -516,7 +516,7 @@ def build_home():
 </section>
 
 <section class="galpao" aria-labelledby="gal-h">
-  {img("galpao", "Galpão da MYB com bancadas de separação e prateleiras de material hidráulico", "100vw")}
+  <figure><img src="assets/img/fabrica-ilustrativa-1400.webp" srcset="assets/img/fabrica-ilustrativa-700.webp 700w, assets/img/fabrica-ilustrativa-1400.webp 1672w" sizes="100vw" width="1672" height="941" alt="Imagem ilustrativa de uma fábrica com a marca MYB, com kits de PPR empilhados e bancadas de montagem" loading="lazy" decoding="async"><figcaption>Imagem ilustrativa</figcaption></figure>
   <div class="wrap"><div class="galpao-nota"><h2 id="gal-h">Até 20 mil kits por mês</h2><p>É a capacidade de produção da MYB. A fábrica fica em Cajamar (SP) e também produz as estruturas metálicas.</p><a href="sobre.html">Conhecer a MYB</a></div></div>
 </section>
 
