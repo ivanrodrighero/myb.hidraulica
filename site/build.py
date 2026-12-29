@@ -461,7 +461,7 @@ def build_home():
       <a class="btn btn-line" href="{wa()}" target="_blank" rel="noopener">Falar no WhatsApp</a>
     </div>
   </div>
-  {img("kits-ppr-2", "Pilha de kits hidráulicos de PPR verde com tampões amarelos, prontos na fábrica da MYB", "(max-width: 900px) 100vw, 52vw", cls="abre-foto", eager=True)}
+  <img class="abre-foto" src="assets/img/capa-1400.webp" srcset="assets/img/capa-700.webp 800w, assets/img/capa-1400.webp 1500w" sizes="(max-width: 900px) 100vw, 54vw" width="1500" height="1398" alt="Kit de chuveiro em PPR e paredes hidráulicas MYB em série, prontos para instalar" fetchpriority="high">
 </section>
 
 <section class="faixa-clientes" aria-labelledby="cl-h">
