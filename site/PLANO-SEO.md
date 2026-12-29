@@ -15,6 +15,8 @@ Feito no roteiro do claude-seo (plano para negócio local) e do ai-search-optimi
 | kits-hidraulicos | kits hidráulicos industrializados |
 | parede-hidraulica | parede hidráulica pronta / drywall |
 | steel-wall | shaft modular, shaft metálico |
+| tampa-de-shaft | tampa de shaft, tampa de inspeção para shaft |
+| carenagem-plastica | carenagem plástica para lavatório, carenagem de pia |
 | industrializacao | industrialização de instalações prediais |
 | gas | tubulação de gás Sigas para prédios |
 | agua-quente / agua-fria | tubulação PPR e PERT predial |

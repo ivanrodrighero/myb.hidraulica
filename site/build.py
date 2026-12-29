@@ -42,11 +42,10 @@ def versao(arq):
     return hashlib.sha256((Path(__file__).parent / "assets" / arq).read_bytes()).hexdigest()[:8]
 
 
-# Símbolo: três painéis e três bases, como na etiqueta dos produtos e nos módulos do Steel Wall.
 LOGO = (
-    '<svg viewBox="0 0 98 59" role="img" aria-label="MYB">'
-    '<path fill="currentColor" fill-rule="evenodd" d="M0 0h30v46h-30zM4.97 31.25V14.75H11.11L13.88 22.77Q14.03 23.19 14.23 23.85Q14.43 24.5 14.64 25.18Q14.85 25.86 15 26.4H15.18Q15.3 25.94 15.49 25.3Q15.68 24.66 15.88 23.99Q16.08 23.31 16.26 22.78L19.03 14.75H25.03V31.25H21.06V22.81Q21.06 22.04 21.07 21.2Q21.09 20.37 21.12 19.68Q21.14 18.98 21.15 18.65H20.96Q20.87 19 20.68 19.64Q20.49 20.27 20.29 20.95Q20.09 21.63 19.93 22.12L16.7 31.25H13.1L9.87 22.13Q9.69 21.6 9.49 20.96Q9.3 20.33 9.13 19.71Q8.97 19.08 8.84 18.65H8.65Q8.67 19.13 8.69 19.85Q8.71 20.57 8.73 21.34Q8.74 22.12 8.74 22.81V31.25ZM34 0h30v46h-30zM47.01 31.25V24.62L39.78 14.75H44.48L49.03 21.29H49.2L53.76 14.75H58.22L51.01 24.62V31.25ZM68 0h30v46h-30zM74.81 31.25V14.75H86.11Q87.42 14.75 88.48 15.26Q89.53 15.77 90.14 16.69Q90.75 17.6 90.75 18.82Q90.75 19.83 90.38 20.6Q90.01 21.37 89.39 21.86Q88.76 22.36 87.99 22.61V22.71Q88.9 22.9 89.63 23.42Q90.35 23.94 90.77 24.77Q91.19 25.6 91.19 26.75Q91.19 28.23 90.51 29.23Q89.83 30.23 88.69 30.74Q87.56 31.25 86.15 31.25ZM78.82 28.12H85.15Q86 28.12 86.54 27.65Q87.08 27.18 87.08 26.2Q87.08 25.65 86.85 25.22Q86.63 24.8 86.17 24.56Q85.71 24.33 85.03 24.33H78.82ZM78.82 21.36H84.74Q85.36 21.36 85.78 21.13Q86.21 20.91 86.43 20.5Q86.66 20.1 86.66 19.58Q86.66 18.72 86.15 18.27Q85.65 17.82 84.85 17.82H78.82Z"/>'
-    '<path fill="#ffc20e" d="M0 50h30v9h-30zM34 50h30v9h-30zM68 50h30v9h-30z"/></svg>'
+    '<svg viewBox="0 0 112 34" role="img" aria-label="MYB">'
+    '<rect width="34" height="34" rx="8" fill="#2f6be0"/><rect x="39" width="34" height="34" rx="8" fill="#149ea8"/><rect x="78" width="34" height="34" rx="8" fill="#5e4fd6"/>'
+    '<path fill="#fff" d="M9.27 24V10.7H12.37L17.87 19.75H16.24L21.6 10.7H24.7L24.73 24H21.27L21.23 15.97H21.83L17.82 22.69H16.15L12.02 15.97H12.74V24ZM54.11 24V18.37L54.97 20.63L49.03 10.7H53.01L57.29 17.91H54.99L59.31 10.7H62.97L57.04 20.63L57.88 18.37V24ZM89.03 24V10.7H95.82Q98.45 10.7 99.74 11.66Q101.03 12.63 101.03 14.17Q101.03 15.2 100.49 15.97Q99.96 16.75 98.98 17.19Q98 17.63 96.65 17.63L97.02 16.72Q98.42 16.72 99.47 17.15Q100.51 17.57 101.09 18.39Q101.68 19.2 101.68 20.35Q101.68 22.07 100.28 23.04Q98.89 24 96.2 24ZM92.74 21.29H95.91Q96.88 21.29 97.38 20.96Q97.88 20.62 97.88 19.94Q97.88 19.25 97.38 18.92Q96.88 18.58 95.91 18.58H92.48V15.99H95.33Q96.28 15.99 96.76 15.66Q97.23 15.33 97.23 14.7Q97.23 14.05 96.76 13.73Q96.28 13.41 95.33 13.41H92.74Z"/></svg>'
 )
 
 SEGMENTS = [
@@ -60,10 +59,11 @@ SEGMENTS = [
 SEGMAP = {s[0]: s for s in SEGMENTS}
 
 NAV = [
-    ("kits-hidraulicos.html", "Kits hidráulicos"),
     ("steel-wall.html", "Steel Wall"),
+    ("tampa-de-shaft.html", "Tampas de shaft"),
+    ("carenagem-plastica.html", "Carenagens"),
+    ("kits-hidraulicos.html", "Kits hidráulicos"),
     ("produtos.html", "Produtos"),
-    ("central-tecnica.html", "Central técnica"),
     ("casos.html", "Casos"),
     ("sobre.html", "A MYB"),
 ]
@@ -82,7 +82,7 @@ def header(active):
     return f'''<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="MYB Hidráulica, página inicial">{LOGO}<span class="brand-text">Hidráulica<small>Soluções para sua obra</small></span></a>
+    <a class="brand" href="index.html" aria-label="MYB Hidráulica, página inicial">{LOGO}<span class="brand-text">MYB Hidráulica<small>Soluções para sua obra</small></span></a>
     <nav class="nav" id="nav" aria-label="Principal">
       <div class="nav-group">
         <button type="button" aria-expanded="false" aria-controls="mega"{seg_active}>Sistemas {I["chev"]}</button>
@@ -116,15 +116,17 @@ def footer(cta=True):
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <a class="brand" href="index.html" aria-label="MYB Hidráulica">{LOGO}<span class="brand-text">Hidráulica<small>Soluções para sua obra</small></span></a>
+        <a class="brand" href="index.html" aria-label="MYB Hidráulica">{LOGO}<span class="brand-text">MYB Hidráulica<small>Soluções para sua obra</small></span></a>
         <p style="margin-top:1rem">Engenharia, consultoria técnica e industrialização de instalações prediais com sistemas de tubulação em termoplásticos de alto desempenho.</p>
         <p><a href="{IG}" target="_blank" rel="noopener">Instagram</a> <a href="{LI}" target="_blank" rel="noopener">LinkedIn</a></p>
       </div>
       <div><h3>Sistemas</h3><ul>{segs}</ul></div>
       <div><h3>MYB</h3><ul>
+        <li><a href="steel-wall.html">Steel Wall</a></li>
+        <li><a href="tampa-de-shaft.html">Tampas de shaft</a></li>
+        <li><a href="carenagem-plastica.html">Carenagens plásticas</a></li>
         <li><a href="kits-hidraulicos.html">Kits hidráulicos</a></li>
         <li><a href="parede-hidraulica.html">Parede hidráulica</a></li>
-        <li><a href="steel-wall.html">Steel Wall</a></li>
         <li><a href="produtos.html">Produtos</a></li>
         <li><a href="central-tecnica.html">Central técnica</a></li>
         <li><a href="casos.html">Casos</a></li>
@@ -146,6 +148,7 @@ def footer(cta=True):
 
 
 TRILHA = {
+    "tampa-de-shaft": [("Produtos", "produtos.html")], "carenagem-plastica": [("Produtos", "produtos.html")],
     "steel-wall": [("Produtos", "produtos.html")], "kits-hidraulicos": [("Produtos", "produtos.html")], "parede-hidraulica": [("Produtos", "produtos.html")],
 }
 
@@ -223,13 +226,13 @@ def page_hero(seg_c, crumbs, h1, lead, aside_title=None, aside_body=None, foto=N
     cr = " / ".join(f'<a href="{h}">{e(t)}</a>' if h else e(t) for h, t in crumbs)
     aside = f'<aside><strong>{e(aside_title)}</strong>{aside_body}</aside>' if aside_title else "<div></div>"
     if foto:
-        return f'''<section class="page-hero com-foto">
+        return f'''<section class="page-hero com-foto{" recorte" if "painel-" in foto else ""}">
   <div class="wrap">
     <div>
       <nav class="crumbs" aria-label="Você está em">{cr}</nav>
       <h1>{h1}</h1>
       <p class="lead">{lead}</p>
-      <div class="hero-actions"><a class="btn btn-navy" href="contato.html">Pedir comparativo</a><a class="btn btn-line" href="{wa()}" target="_blank" rel="noopener">Falar no WhatsApp</a></div>
+      <div class="hero-actions"><a class="btn btn-navy" href="contato.html">{"Pedir comparativo" if crumbs[-1][1] == "Steel Wall" else "Pedir orçamento"}</a><a class="btn btn-line" href="{wa()}" target="_blank" rel="noopener">Falar no WhatsApp</a></div>
       {aside}
     </div>
     <figure>{foto}</figure>
@@ -459,7 +462,7 @@ def build_home():
 <section class="abre on-dark">
   <div class="abre-texto">
     <h1>O futuro da instalação predial sai pronto da fábrica</h1>
-    <p class="lead">A MYB lê o projeto da construtora, monta os kits hidráulicos em fábrica e entrega testado, com o restante do material de água, gás e esgoto.</p>
+    <p class="lead">A MYB lê o projeto da construtora e entrega o shaft, os kits e o acabamento prontos para instalar, com o restante do material de água, gás e esgoto.</p>
     <p class="abre-chamada">Se você tem 1 ou 1.000 apartamentos, nós temos a solução.</p>
     <div class="hero-actions">
       <a class="btn btn-signal" href="contato.html">Enviar projeto</a>
@@ -467,9 +470,9 @@ def build_home():
     </div>
   </div>
   <ul class="paineis">
-    <li><a href="kits-hidraulicos.html"><span class="painel"><img src="assets/img/painel-kit.webp" width="504" height="1200" alt="Kit de chuveiro em PPR com misturador, montado no quadro galvanizado" fetchpriority="high"></span><span class="base">Kits hidráulicos</span></a></li>
-    <li><a href="parede-hidraulica.html"><span class="painel"><img src="assets/img/painel-parede.webp" width="405" height="1300" alt="Parede hidráulica com estrutura galvanizada, do piso ao teto" fetchpriority="high"></span><span class="base">Paredes hidráulicas</span></a></li>
-    <li><a href="kits-hidraulicos.html#lavatorio"><span class="painel"><img src="assets/img/painel-chassi.webp" width="588" height="1000" alt="Kit chassi para lavatório com registros de água fria e quente"></span><span class="base">Chassis</span></a></li>
+    <li><a href="steel-wall.html"><span class="painel"><img src="assets/img/painel-steel.webp" width="446" height="1700" alt="Steel Wall: shaft em estrutura galvanizada com tubos e registros, do piso ao teto" fetchpriority="high"></span><span class="base">Steel Wall</span></a></li>
+    <li><a href="tampa-de-shaft.html"><span class="painel"><img src="assets/img/painel-tampa.webp" width="893" height="900" alt="Tampas de shaft em PVC branco, fechada e ventilada"></span><span class="base">Tampas de shaft</span></a></li>
+    <li><a href="carenagem-plastica.html"><span class="painel"><img src="assets/img/painel-carenagem.webp" width="515" height="1100" alt="Carenagem plástica branca para lavatório, com rasgo para o esgoto"></span><span class="base">Carenagens plásticas</span></a></li>
   </ul>
 </section>
 
@@ -481,25 +484,11 @@ def build_home():
   </div>
 </section>
 
-{parede_interativa()}
-
-<section class="section on-dark pronto" aria-labelledby="fab-h">
-  <div class="wrap fabrica-grid">
-    <figure><img src="assets/img/cena-1400.webp" srcset="assets/img/cena-700.webp 800w, assets/img/cena-1400.webp 1500w" sizes="(max-width: 900px) 100vw, 50vw" width="1500" height="1398" alt="Kit de chuveiro em PPR e paredes hidráulicas MYB em série, prontos para instalar" loading="lazy" decoding="async"></figure>
-    <div>
-      <h2 id="fab-h">O que sai pronto da fábrica</h2>
-      <p class="lead">Cada tipologia do prédio vira um kit na cota do projeto. No andar, o instalador fixa e liga.</p>
-      <ul class="prontos">{prod_html}</ul>
-      <p><a class="mais" href="kits-hidraulicos.html">Ver todos os kits hidráulicos</a></p>
-    </div>
-  </div>
-</section>
-
 <section class="section bg-aco" aria-labelledby="sw-h">
   <div class="wrap">
     <div class="steel">
       <div>
-        <h2 id="sw-h">Steel Wall troca a alvenaria do shaft por estrutura metálica</h2>
+        <h2 id="sw-h">Steel Wall: o shaft que troca a alvenaria por estrutura metálica</h2>
         <p class="lead">São dois módulos de aço galvanizado. O menor fica no piso, o maior encaixa em cima e vai até o teto. A estrutura sustenta os kits e recebe a placa de drywall direto.</p>
         <p><a class="btn btn-navy" href="steel-wall.html">Conhecer o Steel Wall</a></p>
       </div>
@@ -513,6 +502,19 @@ def build_home():
   </div>
 </section>
 
+<section class="section" aria-labelledby="ac-h">
+  <div class="wrap">
+    <h2 id="ac-h">O acabamento também sai do projeto</h2>
+    <ul class="duo">
+      <li><a href="tampa-de-shaft.html"><span class="painel"><img src="assets/img/painel-tampa.webp" width="893" height="900" alt="Tampa de shaft fechada e tampa ventilada, em PVC branco" loading="lazy" decoding="async"></span><h3>Tampas de shaft</h3><p>Fechadas ou ventiladas, em PVC. Dão acesso ao registro sem quebrar a parede. De 300 × 200 e 500 × 300 mm, ou sob encomenda.</p></a></li>
+      <li><a href="carenagem-plastica.html"><span class="painel"><img src="assets/img/painel-carenagem.webp" width="515" height="1100" alt="Carenagem plástica para lavatório, com rasgo para o esgoto" loading="lazy" decoding="async"></span><h3>Carenagens plásticas</h3><p>Em PVC, para lavatório, lavabo, cozinha e área gourmet. Cobrem registros, água e esgoto, com o rasgo na altura do projeto.</p></a></li>
+    </ul>
+    <p class="small" style="margin:1.5rem 0 0">Imagens ilustrativas em 3D.</p>
+  </div>
+</section>
+
+{parede_interativa()}
+
 <section class="section" aria-labelledby="proc-h">
   <div class="wrap processo">
     <figure class="prancha"><img src="assets/img/prancha-kit.webp" alt="Prancha de aprovação de um kit de chuveiro, com cotas da estrutura e posição do registro" loading="lazy" width="822" height="869"><figcaption>Prancha enviada para aprovação antes da produção.</figcaption></figure>
@@ -524,6 +526,18 @@ def build_home():
         <li><h3>Você aprova a prancha</h3><p>Uma por tipologia. Depois da aprovação, os kits entram em produção e passam por teste de estanqueidade.</p></li>
         <li><h3>A obra recebe identificado</h3><p>Kits separados por pavimento e unidade, junto com o material solto.</p></li>
       </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section on-dark pronto" aria-labelledby="fab-h">
+  <div class="wrap fabrica-grid">
+    <figure><img src="assets/img/cena-1400.webp" srcset="assets/img/cena-700.webp 800w, assets/img/cena-1400.webp 1500w" sizes="(max-width: 900px) 100vw, 50vw" width="1500" height="1398" alt="Kit de chuveiro em PPR e paredes hidráulicas MYB em série, prontos para instalar" loading="lazy" decoding="async"></figure>
+    <div>
+      <h2 id="fab-h">O que sai pronto da fábrica</h2>
+      <p class="lead">Cada tipologia do prédio vira um kit na cota do projeto. No andar, o instalador fixa e liga.</p>
+      <ul class="prontos">{prod_html}</ul>
+      <p><a class="mais" href="kits-hidraulicos.html">Ver todos os kits hidráulicos</a></p>
     </div>
   </div>
 </section>
@@ -879,6 +893,11 @@ def build_steel_wall():
 
 # ================================================================ PRODUTOS
 PROD_GROUPS = [
+    ("Linha principal", "O shaft em estrutura metálica e as peças que fecham e dão acesso às instalações.", [
+        ("steel-wall-estudio", "Steel Wall", "Shaft em dois módulos empilhados, do piso ao teto, que substitui alvenaria e montantes. Pedido de patente no INPI.", "Sob projeto", "steel-wall"),
+        ("tampa-shaft-estudio", "Tampa de shaft", "Fechada ou ventilada, em PVC, para inspeção e manutenção sem quebra.", "TPF001 a TPF003, TPA001 a TPA003", "tampa-de-shaft"),
+        ("carenagem-plastica-estudio", "Carenagem plástica", "Em PVC, com rasgo para o esgoto na altura do projeto. Cobre os pontos de água e esgoto.", "CRP001 a CRP006", "carenagem-plastica"),
+    ]),
     ("Kits hidráulicos", "TH Kits. Montados por tipologia, em PPR ou PERT, testados antes da entrega.", [
         ("kit-chuveiro-estudio", "Kit de chuveiro", "Registro ou misturador montados em quadro metálico. Versões para chuveiro elétrico e com aquecedor, para drywall ou alvenaria.", "PPR (CH001 a CH010), PERT (CH011 a CH020)"),
         ("kits-ppr", "Kit área de serviço", "Pontos de tanque e máquina de lavar na cota do projeto, com as chapas de fixação que a obra precisa.", "Sob projeto, por tipologia"),
@@ -886,13 +905,11 @@ PROD_GROUPS = [
         ("kits-registros", "Travessas", "Travessas de registro geral, vaso, ducha higiênica e lavatório, e travessas sob encomenda.", "TR001 a TR009"),
     ]),
     ("Estruturas metálicas", "TH Steel. Fabricadas na unidade de chapas da MYB em Cajamar.", [
-        ("steel-wall-obra", "Steel Wall", "Shaft em dois módulos empilhados, do piso ao teto, que substitui alvenaria e montantes. Pedido de patente no INPI.", "Sob projeto"),
         ("parede-hidraulica-estudio", "Parede hidráulica", "Estrutura galvanizada do piso ao teto com travessas e chapas identificadas: aquecedor, tanque, esgoto do tanque, medidor de gás.", "Sob projeto"),
         ("chassi-lavatorio-estudio", "Kit chassi para lavatório", "Estrutura galvanizada com registros de água fria e quente, fixada na parede abaixo do lavatório.", "Recebe carenagem metálica ou plástica"),
     ]),
     ("Acabamento", "Peças que cobrem kits e pontos, com acesso para manutenção.", [
         ("carenagem-metalica", "Carenagem metálica para lavatório", "Caixa com furos para esgoto, água fria e água quente, que cobre o kit chassi.", "Linha CRM"),
-        ("carenagem-plastica", "Carenagem plástica para lavatório", "Várias larguras, com rasgo central para o esgoto, ajustável na altura que o projeto pedir.", "Linha CRP"),
         ("carenagem-pia", "Carenagem da pia da cozinha", "Cobre os pontos de esgoto, água fria e água quente da pia.", "Sob tipologia"),
     ]),
 ]
@@ -910,13 +927,87 @@ SYSTEMS = [
 ]
 
 
+def prod_nome(i):
+    return f'<a href="{i[4]}.html">{e(i[1])}</a>' if len(i) > 4 else e(i[1])
+
+
+def build_tampa():
+    hero = page_hero(None, [("index.html", "Início"), ("produtos.html", "Produtos"), (None, "Tampas de shaft")], "Tampa de shaft para manutenção sem quebra",
+        "Tampas de inspeção em PVC branco, fechadas ou ventiladas. O técnico abre, chega ao registro e fecha, sem mexer no revestimento.",
+        foto='<img src="assets/img/painel-tampa.webp" width="893" height="900" alt="Tampa de shaft fechada de 500 por 300 mm e tampa ventilada de 300 por 200 mm" fetchpriority="high"><figcaption>Fechada e ventilada. Ilustração 3D.</figcaption>')
+    body = f'''{hero}
+<section class="section-tight">
+  <div class="wrap content-grid">
+    <article class="prose">
+      <h2>Modelos e medidas</h2>
+      {spec(["Código", "Modelo", "Medida"], [
+        ["TPF001", "Fechada", "300 × 200 mm"], ["TPF002", "Fechada", "500 × 300 mm"], ["TPF003", "Fechada", "Sob encomenda"],
+        ["TPA001", "Ventilada", "300 × 200 mm"], ["TPA002", "Ventilada", "500 × 300 mm"], ["TPA003", "Ventilada", "Sob encomenda"],
+      ])}
+      <figure class="figure-wide"><img src="assets/img/tampa-fechada.webp" width="1320" height="1013" alt="Tampa de inspeção fechada em plástico branco, vista de frente" loading="lazy" decoding="async"><figcaption>Tampa fechada, vista de frente.</figcaption></figure>
+      <h2>Fechada ou ventilada</h2>
+      <p>A fechada serve para acessar registros, conexões e pontos de inspeção. A ventilada tem aberturas para a passagem de ar. Quando o shaft recebe gás, a área de ventilação precisa ser conferida no projeto, conforme a norma e a concessionária.</p>
+      <h2>Tampa em aço, sob medida</h2>
+      <p>Para vãos fora do padrão, a MYB também faz tampas em chapa de aço de 1,0 a 2,0 mm, com pintura eletrostática, na medida do projeto.</p>
+      <h2>Dúvidas frequentes</h2>
+      {faq([
+        ("Qual tamanho escolher?", "Depende do que fica atrás da tampa. Um registro isolado pede uma abertura menor. Um conjunto de registros pede a de 500 × 300 mm ou uma sob encomenda."),
+        ("Tampa de shaft ou Steel Wall?", "A tampa dá acesso a um ponto. No Steel Wall, o módulo sai inteiro e abre o shaft. A mesma obra pode usar os dois."),
+        ("O que preciso enviar para orçar?", "A quantidade de unidades, a medida do vão e se a tampa é fechada ou ventilada. Com o projeto em PDF ou DWG, a engenharia faz o levantamento."),
+      ])}
+    </article>
+    <div>{sticky("Orçar tampas de shaft", "Mande o projeto ou a lista com medidas e quantidades.")}
+      <nav aria-label="Produtos relacionados" style="margin-top:1.5rem"><h3 style="font-size:1rem">Veja também</h3><ul class="toc"><li><a href="steel-wall.html">Steel Wall</a></li><li><a href="carenagem-plastica.html">Carenagens plásticas</a></li><li><a href="guia-shaft-visitavel.html">Shaft visitável</a></li></ul></nav></div>
+  </div>
+</section>'''
+    page("tampa-de-shaft", "Tampa de shaft fechada e ventilada | MYB Hidráulica",
+         "Tampa de shaft em PVC, fechada ou ventilada, de 300 × 200 e 500 × 300 mm ou sob medida. Acesso para manutenção sem quebrar a parede.", body,
+         [servico("Tampas de shaft", "Tampas de inspeção para shaft, fechadas e ventiladas, em medidas padrão e sob encomenda.", "tampa-de-shaft")], foto="tampa-shaft-estudio")
+
+
+def build_carenagem():
+    hero = page_hero(None, [("index.html", "Início"), ("produtos.html", "Produtos"), (None, "Carenagens plásticas")], "Carenagem plástica para lavatório e cozinha",
+        "Peça em PVC branco que cobre os registros e os pontos de água e esgoto embaixo da cuba e entrega o acabamento pronto.",
+        foto='<img src="assets/img/painel-carenagem.webp" width="515" height="1100" alt="Carenagem plástica branca para lavatório, com rasgo para o esgoto" fetchpriority="high"><figcaption>Carenagem para lavatório. Ilustração 3D.</figcaption>')
+    body = f'''{hero}
+<section class="section-tight">
+  <div class="wrap content-grid">
+    <article class="prose">
+      <figure class="figure-wide par" style="margin-top:0">{img("carenagem-lavatorio-1", "Carenagem plástica para lavatório vista de lado", "(max-width: 700px) 50vw, 380px")}{img("carenagem-lavatorio-3", "Carenagem plástica larga, com rasgo para o esgoto e furo lateral", "(max-width: 700px) 50vw, 380px")}<figcaption>Duas larguras. A da direita tem também um furo lateral.</figcaption></figure>
+      <h2>Como ela é</h2>
+      <ul>
+        <li><strong>Rasgo para o esgoto:</strong> na altura que o projeto pedir, com ajuste na instalação.</li>
+        <li><strong>Várias larguras:</strong> conforme a cuba e os pontos que ela precisa cobrir.</li>
+        <li><strong>Por cima do kit chassi:</strong> o <a href="kits-hidraulicos.html#lavatorio">kit chassi</a> leva os registros de água fria e quente, e a carenagem fecha o conjunto.</li>
+      </ul>
+      <h2>Modelos em PVC</h2>
+      {spec(["Código", "Onde vai"], [
+        ["CRP001", "Lavatório"], ["CRP002", "Cozinha"], ["CRP003", "Cozinha com cuba dupla"], ["CRP004", "Lavabo"], ["CRP005", "Área gourmet"], ["CRP006", "Standard"], ["CR008", "Especiais, sob encomenda"],
+      ])}
+      <p>Quem prefere metal encontra os mesmos usos na linha CRM, em chapa galvanizada com pintura.</p>
+      <h2>Dúvidas frequentes</h2>
+      {faq([
+        ("A carenagem é a mesma coisa que tampa de shaft?", "Não. A carenagem cobre os pontos embaixo da cuba. A tampa fecha a abertura de inspeção do shaft."),
+        ("Dá para fazer sob medida?", "Sim. Largura, altura e recortes seguem o projeto."),
+        ("O que preciso enviar para orçar?", "O número de unidades e o detalhe da bancada, com a altura da cuba e a posição da água e do esgoto."),
+      ])}
+    </article>
+    <div>{sticky("Orçar carenagens", "Mande o detalhe da bancada e a quantidade de unidades.")}
+      <nav aria-label="Produtos relacionados" style="margin-top:1.5rem"><h3 style="font-size:1rem">Veja também</h3><ul class="toc"><li><a href="kits-hidraulicos.html#lavatorio">Kit chassi para lavatório</a></li><li><a href="tampa-de-shaft.html">Tampas de shaft</a></li><li><a href="steel-wall.html">Steel Wall</a></li></ul></nav></div>
+  </div>
+</section>'''
+    page("carenagem-plastica", "Carenagem plástica para lavatório | MYB Hidráulica",
+         "Carenagem plástica em PVC para lavatório, lavabo, cozinha e área gourmet. Cobre registros, água e esgoto, em várias larguras ou sob medida.", body,
+         [servico("Carenagens plásticas", "Carenagens em PVC para lavatório, cozinha, lavabo e área gourmet.", "carenagem-plastica")], foto="carenagem-plastica-estudio")
+
+
 def build_produtos():
     hero = page_hero(None, [("index.html", "Início"), (None, "Produtos")], "Produtos",
         "O que a MYB fabrica e o que fornece. Os kits e as estruturas são feitos sob projeto; os sistemas de tubulação são das linhas Tecnofluidos, que a MYB especifica e distribui pela TH Flex.",
         "Não achou o que procura?", f'<p>Muito do que a MYB fabrica é sob encomenda. <a href="contato.html">Envie o projeto</a> e a engenharia propõe a solução.</p>')
     groups = []
     for title, sub, items in PROD_GROUPS:
-        cards = "".join(f'<article class="prod">{img(i[0], i[1], "(max-width: 620px) 100vw, (max-width: 900px) 50vw, 33vw")}<h3>{e(i[1])}</h3><p>{e(i[2])}</p><span class="meta">{e(i[3])}</span></article>' for i in items)
+        cards = "".join(f'<article class="prod">{img(i[0], i[1], "(max-width: 620px) 100vw, (max-width: 900px) 50vw, 33vw")}<h3>{prod_nome(i)}</h3><p>{e(i[2])}</p><span class="meta">{e(i[3])}</span></article>' for i in items)
         groups.append(f'<section class="prod-group"><header><h2>{e(title)}</h2><p>{e(sub)}</p></header><div class="prod-list n{len(items)}">{cards}</div></section>')
     sys_rows = "".join(f"<tr><th scope=\"row\">{e(a)}</th><td>{e(b)}</td></tr>" for a, b in SYSTEMS)
     body = f'''{hero}
@@ -1101,7 +1192,7 @@ f'''<h2>Quem faz o quê</h2>
 "Shaft visitável é o que permite chegar a registros e prumadas sem demolir a parede. O acesso pode ser por tampa de inspeção, painel ou módulo removível, e precisa ser definido no projeto.",
 f'''<h2>Formas de acesso</h2>
 {spec(["Solução", "Acesso", "Quando usar"], [
-    ["Tampa de inspeção", "A um ponto. Fechada ou ventilada, de 300 × 200 ou 500 × 300 mm", "Registro ou conexão que precisa de acesso localizado"],
+    ['<a href="tampa-de-shaft.html">Tampa de inspeção</a>', "A um ponto. Fechada ou ventilada, de 300 × 200 ou 500 × 300 mm", "Registro ou conexão que precisa de acesso localizado"],
     ["Parede hidráulica", "Definido no projeto, conforme as chapas", "Área de serviço com aquecedor, tanque e medidor"],
     ["Steel Wall", "Ao shaft inteiro, retirando o módulo", "Shaft que concentra prumadas e registros"],
 ])}
@@ -1292,7 +1383,7 @@ def build_contato():
 def build_misc():
     with open(os.path.join(ROOT, "assets/img/favicon.svg"), "w") as f:
         f.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#18293b"/><rect x="4" y="9" width="7" height="14" rx="2" fill="#2f6be0"/><rect x="12.5" y="9" width="7" height="14" rx="2" fill="#149ea8"/><rect x="21" y="9" width="7" height="14" rx="2" fill="#5e4fd6"/></svg>')
-    pages = ["", "kits-hidraulicos.html", "parede-hidraulica.html", "steel-wall.html", "produtos.html", "central-tecnica.html", "casos.html", "materiais.html", "sobre.html", "contato.html"] + [s[0] + ".html" for s in SEGMENTS] + [g[0] + ".html" for g in GUIDES]
+    pages = ["", "kits-hidraulicos.html", "parede-hidraulica.html", "steel-wall.html", "tampa-de-shaft.html", "carenagem-plastica.html", "produtos.html", "central-tecnica.html", "casos.html", "materiais.html", "sobre.html", "contato.html"] + [s[0] + ".html" for s in SEGMENTS] + [g[0] + ".html" for g in GUIDES]
     with open(os.path.join(ROOT, "sitemap.xml"), "w") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}/{p}</loc><lastmod>{HOJE}</lastmod></url>" for p in pages) + "</urlset>\n")
     with open(os.path.join(ROOT, "robots.txt"), "w") as f:
@@ -1300,5 +1391,5 @@ def build_misc():
 
 
 if __name__ == "__main__":
-    build_home(); build_kits(); build_parede(); build_segments(); build_steel_wall(); build_produtos(); build_central(); build_casos(); build_materiais(); build_sobre(); build_contato(); build_misc()
+    build_home(); build_kits(); build_parede(); build_segments(); build_steel_wall(); build_tampa(); build_carenagem(); build_produtos(); build_central(); build_casos(); build_materiais(); build_sobre(); build_contato(); build_misc()
     print("ok")
