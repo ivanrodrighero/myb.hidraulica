@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Gera o site estático da MYB Hidráulica (páginas HTML a partir de dados)."""
 import html, json, os, urllib.parse
+from pathlib import Path
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = ROOT
@@ -34,6 +35,12 @@ I = {
     "wa": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.93 9.93 0 1 0 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.07.9.92-2.99-.2-.31a8.24 8.24 0 1 1 6.85 3.73Zm4.52-6.16c-.25-.13-1.47-.72-1.7-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.79.97-.14.16-.29.19-.54.06a6.73 6.73 0 0 1-3.36-2.94c-.25-.44.25-.41.72-1.36.08-.16.04-.3-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.41-.56-.42h-.48a.92.92 0 0 0-.66.31 2.78 2.78 0 0 0-.87 2.07 4.84 4.84 0 0 0 1.01 2.57 11.06 11.06 0 0 0 4.23 3.74c1.58.68 2.2.74 2.99.62.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.29Z"/></svg>',
     "ig": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
 }
+
+def versao(arq):
+    """Muda quando o arquivo muda, para o navegador não usar a cópia antiga."""
+    import hashlib
+    return hashlib.sha256((Path(__file__).parent / "assets" / arq).read_bytes()).hexdigest()[:8]
+
 
 LOGO = (
     '<svg viewBox="0 0 112 34" role="img" aria-label="MYB">'
@@ -188,7 +195,7 @@ def page(slug, title, desc, body, extra=None, foto="kits-ppr-2"):
 <meta name="theme-color" content="#18293b">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/site.css?v={versao("css/site.css")}">
 <script>document.documentElement.classList.add("js")</script>
 {ld}
 </head>
@@ -198,7 +205,7 @@ def page(slug, title, desc, body, extra=None, foto="kits-ppr-2"):
 {body}
 </main>
 {footer(slug != "contato")}
-<script src="assets/js/site.js" defer></script>
+<script src="assets/js/site.js?v={versao("js/site.js")}" defer></script>
 {HOT if slug == "contato" else ""}{FIGURA if slug in ("index", "steel-wall") else ""}
 </body>
 </html>
@@ -267,7 +274,7 @@ def spec(head, rows):
 
 HOT = '<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener(\'DOMContentLoaded\',r)).then(()=>document.querySelectorAll(\'input,textarea,select\').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test([\'\',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,\'\'].join().replace(/[A-Z]+/g,c=>\' \'+c)))was[e.id]=v(e)}));let n=0;for(const x of[\'keydown\',\'pointerdown\'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener(\'input\',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of[\'input\',\'change\'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>'
 
-FIGURA = '<script src="assets/js/hairline-kernel.js" defer></script><script src="assets/js/steel-wall-figura.js" defer></script>'
+FIGURA = f'<script src="assets/js/hairline-kernel.js?v={versao("js/hairline-kernel.js")}" defer></script><script src="assets/js/steel-wall-figura.js?v={versao("js/steel-wall-figura.js")}" defer></script>'
 
 HORARIO = [
     {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "08:00", "closes": "18:00"},
