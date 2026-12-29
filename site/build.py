@@ -42,13 +42,11 @@ def versao(arq):
     return hashlib.sha256((Path(__file__).parent / "assets" / arq).read_bytes()).hexdigest()[:8]
 
 
+# Símbolo: três painéis e três bases, como na etiqueta dos produtos e nos módulos do Steel Wall.
 LOGO = (
-    '<svg viewBox="0 0 112 34" role="img" aria-label="MYB">'
-    '<rect x="0" y="0" width="34" height="34" rx="8" fill="#2f6be0"/>'
-    '<rect x="39" y="0" width="34" height="34" rx="8" fill="#149ea8"/>'
-    '<rect x="78" y="0" width="34" height="34" rx="8" fill="#5e4fd6"/>'
-    '<g fill="#fff" font-family="Montserrat, Arial, sans-serif" font-weight="800" font-size="19" text-anchor="middle">'
-    '<text x="17" y="24">M</text><text x="56" y="24">Y</text><text x="95" y="24">B</text></g></svg>'
+    '<svg viewBox="0 0 98 59" role="img" aria-label="MYB">'
+    '<path fill="currentColor" fill-rule="evenodd" d="M0 0h30v46h-30zM4.97 31.25V14.75H11.11L13.88 22.77Q14.03 23.19 14.23 23.85Q14.43 24.5 14.64 25.18Q14.85 25.86 15 26.4H15.18Q15.3 25.94 15.49 25.3Q15.68 24.66 15.88 23.99Q16.08 23.31 16.26 22.78L19.03 14.75H25.03V31.25H21.06V22.81Q21.06 22.04 21.07 21.2Q21.09 20.37 21.12 19.68Q21.14 18.98 21.15 18.65H20.96Q20.87 19 20.68 19.64Q20.49 20.27 20.29 20.95Q20.09 21.63 19.93 22.12L16.7 31.25H13.1L9.87 22.13Q9.69 21.6 9.49 20.96Q9.3 20.33 9.13 19.71Q8.97 19.08 8.84 18.65H8.65Q8.67 19.13 8.69 19.85Q8.71 20.57 8.73 21.34Q8.74 22.12 8.74 22.81V31.25ZM34 0h30v46h-30zM47.01 31.25V24.62L39.78 14.75H44.48L49.03 21.29H49.2L53.76 14.75H58.22L51.01 24.62V31.25ZM68 0h30v46h-30zM74.81 31.25V14.75H86.11Q87.42 14.75 88.48 15.26Q89.53 15.77 90.14 16.69Q90.75 17.6 90.75 18.82Q90.75 19.83 90.38 20.6Q90.01 21.37 89.39 21.86Q88.76 22.36 87.99 22.61V22.71Q88.9 22.9 89.63 23.42Q90.35 23.94 90.77 24.77Q91.19 25.6 91.19 26.75Q91.19 28.23 90.51 29.23Q89.83 30.23 88.69 30.74Q87.56 31.25 86.15 31.25ZM78.82 28.12H85.15Q86 28.12 86.54 27.65Q87.08 27.18 87.08 26.2Q87.08 25.65 86.85 25.22Q86.63 24.8 86.17 24.56Q85.71 24.33 85.03 24.33H78.82ZM78.82 21.36H84.74Q85.36 21.36 85.78 21.13Q86.21 20.91 86.43 20.5Q86.66 20.1 86.66 19.58Q86.66 18.72 86.15 18.27Q85.65 17.82 84.85 17.82H78.82Z"/>'
+    '<path fill="#ffc20e" d="M0 50h30v9h-30zM34 50h30v9h-30zM68 50h30v9h-30z"/></svg>'
 )
 
 SEGMENTS = [
@@ -84,7 +82,7 @@ def header(active):
     return f'''<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="MYB Hidráulica, página inicial">{LOGO}<span class="brand-text">MYB Hidráulica<small>Soluções para sua obra</small></span></a>
+    <a class="brand" href="index.html" aria-label="MYB Hidráulica, página inicial">{LOGO}<span class="brand-text">Hidráulica<small>Soluções para sua obra</small></span></a>
     <nav class="nav" id="nav" aria-label="Principal">
       <div class="nav-group">
         <button type="button" aria-expanded="false" aria-controls="mega"{seg_active}>Sistemas {I["chev"]}</button>
@@ -118,7 +116,7 @@ def footer(cta=True):
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <a class="brand" href="index.html" aria-label="MYB Hidráulica">{LOGO}<span class="brand-text">MYB Hidráulica<small>Soluções para sua obra</small></span></a>
+        <a class="brand" href="index.html" aria-label="MYB Hidráulica">{LOGO}<span class="brand-text">Hidráulica<small>Soluções para sua obra</small></span></a>
         <p style="margin-top:1rem">Engenharia, consultoria técnica e industrialização de instalações prediais com sistemas de tubulação em termoplásticos de alto desempenho.</p>
         <p><a href="{IG}" target="_blank" rel="noopener">Instagram</a> <a href="{LI}" target="_blank" rel="noopener">LinkedIn</a></p>
       </div>
@@ -192,9 +190,9 @@ def page(slug, title, desc, body, extra=None, foto="kits-ppr-2"):
 <meta property="og:site_name" content="MYB Hidráulica">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#18293b">
+<meta name="theme-color" content="#0b1118">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css?v={versao("css/site.css")}">
 <script>document.documentElement.classList.add("js")</script>
 {ld}
@@ -452,15 +450,15 @@ def build_home():
     ]
     reel_html = "".join(f'<a href="{IG}" target="_blank" rel="noopener"><img src="assets/img/{r}.webp" alt="Reel: {e(t)}" loading="lazy" width="432" height="768"></a>' for r, t in reels)
     prods = [
-        ("kits-hidraulicos.html", "kit-chuveiro-ppr", "Kit de chuveiro", "Registro ou misturador já montado no quadro metálico, em PPR ou PERT."),
-        ("parede-hidraulica.html", "parede-hidraulica-lateral", "Parede hidráulica", "Pontos do aquecedor, do tanque e do esgoto numa estrutura só, do piso ao teto."),
-        ("kits-hidraulicos.html#lavatorio", "chassi-lavatorio", "Kit chassi para lavatório", "Registros de água fria e quente fixados abaixo do lavatório, com carenagem por cima."),
+        ("kits-hidraulicos.html", "kit-chuveiro-estudio", "Kit de chuveiro", "Registro ou misturador já montado no quadro metálico, em PPR ou PERT."),
+        ("parede-hidraulica.html", "parede-hidraulica-estudio", "Parede hidráulica", "Pontos do aquecedor, do tanque e do esgoto numa estrutura só, do piso ao teto."),
+        ("kits-hidraulicos.html#lavatorio", "chassi-lavatorio-estudio", "Kit chassi para lavatório", "Registros de água fria e quente fixados abaixo do lavatório, com carenagem por cima."),
     ]
     prod_html = "".join(f'<li><a href="{h}">{img(i, n, "(max-width: 700px) 34vw, 180px")}<div><h3>{e(n)}</h3><p>{e(t)}</p></div></a></li>' for h, i, n, t in prods)
     body = f'''
 <section class="abre on-dark">
   <div class="abre-texto">
-    <h1>A hidráulica da sua obra chega pronta para instalar</h1>
+    <h1>O futuro da instalação predial sai pronto da fábrica</h1>
     <p class="lead">A MYB lê o projeto da construtora, monta os kits hidráulicos em fábrica e entrega testado, com o restante do material de água, gás e esgoto.</p>
     <p class="abre-chamada">Se você tem 1 ou 1.000 apartamentos, nós temos a solução.</p>
     <div class="hero-actions">
@@ -468,7 +466,11 @@ def build_home():
       <a class="btn btn-line" href="{wa()}" target="_blank" rel="noopener">Falar no WhatsApp</a>
     </div>
   </div>
-  <img class="abre-foto" src="assets/img/capa-1400.webp" srcset="assets/img/capa-700.webp 800w, assets/img/capa-1400.webp 1500w" sizes="(max-width: 900px) 100vw, 54vw" width="1500" height="1398" alt="Kit de chuveiro em PPR e paredes hidráulicas MYB em série, prontos para instalar" fetchpriority="high">
+  <ul class="paineis">
+    <li><a href="kits-hidraulicos.html"><span class="painel"><img src="assets/img/painel-kit.webp" width="504" height="1200" alt="Kit de chuveiro em PPR com misturador, montado no quadro galvanizado" fetchpriority="high"></span><span class="base">Kits hidráulicos</span></a></li>
+    <li><a href="parede-hidraulica.html"><span class="painel"><img src="assets/img/painel-parede.webp" width="405" height="1300" alt="Parede hidráulica com estrutura galvanizada, do piso ao teto" fetchpriority="high"></span><span class="base">Paredes hidráulicas</span></a></li>
+    <li><a href="kits-hidraulicos.html#lavatorio"><span class="painel"><img src="assets/img/painel-chassi.webp" width="588" height="1000" alt="Kit chassi para lavatório com registros de água fria e quente"></span><span class="base">Chassis</span></a></li>
+  </ul>
 </section>
 
 <section class="faixa-clientes" aria-labelledby="cl-h">
@@ -481,9 +483,9 @@ def build_home():
 
 {parede_interativa()}
 
-<section class="section" aria-labelledby="fab-h">
+<section class="section on-dark pronto" aria-labelledby="fab-h">
   <div class="wrap fabrica-grid">
-    <figure>{img("parede-hidraulica", "Parede hidráulica MYB com estrutura galvanizada, tubos vermelhos e azuis e travessas identificadas", "(max-width: 900px) 100vw, 42vw")}<figcaption>Parede hidráulica pronta, com cada travessa identificada.</figcaption></figure>
+    <figure><img src="assets/img/cena-1400.webp" srcset="assets/img/cena-700.webp 800w, assets/img/cena-1400.webp 1500w" sizes="(max-width: 900px) 100vw, 50vw" width="1500" height="1398" alt="Kit de chuveiro em PPR e paredes hidráulicas MYB em série, prontos para instalar" loading="lazy" decoding="async"></figure>
     <div>
       <h2 id="fab-h">O que sai pronto da fábrica</h2>
       <p class="lead">Cada tipologia do prédio vira um kit na cota do projeto. No andar, o instalador fixa e liga.</p>
@@ -709,7 +711,7 @@ SEG_CONTENT = {
     title="Industrialização predial",
     lead="Kits hidráulicos, paredes hidráulicas e estruturas metálicas fabricados em série por tipologia, identificados por pavimento e unidade e testados antes de sair da fábrica.",
     aside=("Na fábrica de Cajamar", "<p>Capacidade de até 20 mil kits por mês, TH Kits (kits), TH Steel (estruturas e chapas), teste de estanqueidade em cada kit</p>"),
-    photo=("parede-hidraulica", "Parede hidráulica MYB: estrutura galvanizada do piso ao teto com tubulações e chapas identificadas", "kit-chuveiro-ppr", "Kit de chuveiro em PPR com misturador, montado no quadro galvanizado"),
+    photo=("parede-hidraulica-estudio", "Parede hidráulica MYB: estrutura galvanizada do piso ao teto com tubulações e chapas identificadas", "kit-chuveiro-estudio", "Kit de chuveiro em PPR com misturador, montado no quadro galvanizado"),
     body=lambda: f'''
 <h2>Por que industrializar</h2>
 <p>Um prédio repete a mesma tipologia dezenas ou centenas de vezes. Montar cada banheiro no canteiro é repetir o mesmo trabalho, com variação de qualidade a cada andar. Na fábrica, a tipologia vira um kit montado sempre na mesma cota.</p>
@@ -878,15 +880,15 @@ def build_steel_wall():
 # ================================================================ PRODUTOS
 PROD_GROUPS = [
     ("Kits hidráulicos", "TH Kits. Montados por tipologia, em PPR ou PERT, testados antes da entrega.", [
-        ("kit-chuveiro-ppr", "Kit de chuveiro", "Registro ou misturador montados em quadro metálico. Versões para chuveiro elétrico e com aquecedor, para drywall ou alvenaria.", "PPR (CH001 a CH010), PERT (CH011 a CH020)"),
+        ("kit-chuveiro-estudio", "Kit de chuveiro", "Registro ou misturador montados em quadro metálico. Versões para chuveiro elétrico e com aquecedor, para drywall ou alvenaria.", "PPR (CH001 a CH010), PERT (CH011 a CH020)"),
         ("kits-ppr", "Kit área de serviço", "Pontos de tanque e máquina de lavar na cota do projeto, com as chapas de fixação que a obra precisa.", "Sob projeto, por tipologia"),
         ("chicote", "Kit chicote", "Sub-ramais flexíveis prontos para banho, cozinha, lavabo, varanda gourmet, filtro e geladeira.", "CHT001 a CHT012"),
         ("kits-registros", "Travessas", "Travessas de registro geral, vaso, ducha higiênica e lavatório, e travessas sob encomenda.", "TR001 a TR009"),
     ]),
     ("Estruturas metálicas", "TH Steel. Fabricadas na unidade de chapas da MYB em Cajamar.", [
         ("steel-wall-obra", "Steel Wall", "Shaft em dois módulos empilhados, do piso ao teto, que substitui alvenaria e montantes. Pedido de patente no INPI.", "Sob projeto"),
-        ("parede-hidraulica", "Parede hidráulica", "Estrutura galvanizada do piso ao teto com travessas e chapas identificadas: aquecedor, tanque, esgoto do tanque, medidor de gás.", "Sob projeto"),
-        ("chassi-lavatorio", "Kit chassi para lavatório", "Estrutura galvanizada com registros de água fria e quente, fixada na parede abaixo do lavatório.", "Recebe carenagem metálica ou plástica"),
+        ("parede-hidraulica-estudio", "Parede hidráulica", "Estrutura galvanizada do piso ao teto com travessas e chapas identificadas: aquecedor, tanque, esgoto do tanque, medidor de gás.", "Sob projeto"),
+        ("chassi-lavatorio-estudio", "Kit chassi para lavatório", "Estrutura galvanizada com registros de água fria e quente, fixada na parede abaixo do lavatório.", "Recebe carenagem metálica ou plástica"),
     ]),
     ("Acabamento", "Peças que cobrem kits e pontos, com acesso para manutenção.", [
         ("carenagem-metalica", "Carenagem metálica para lavatório", "Caixa com furos para esgoto, água fria e água quente, que cobre o kit chassi.", "Linha CRM"),
@@ -953,10 +955,10 @@ def build_kits():
       ])}
       <h2 id="chuveiro">Kit de chuveiro</h2>
       <p>O quadro galvanizado já traz os registros ou o misturador e a subida para o ponto do chuveiro. Há versões para chuveiro elétrico e para aquecedor, em drywall ou alvenaria.</p>
-      <figure class="figure-wide foto-alta">{img("kit-chuveiro-ppr", "Kit de chuveiro em PPR verde com misturador, montado em quadro galvanizado", "(max-width: 700px) 100vw, 420px")}<figcaption>Kit de chuveiro em PPR com misturador.</figcaption></figure>
+      <figure class="figure-wide foto-alta">{img("kit-chuveiro-estudio", "Kit de chuveiro em PPR verde com misturador, montado em quadro galvanizado", "(max-width: 700px) 100vw, 420px")}<figcaption>Kit de chuveiro em PPR com misturador.</figcaption></figure>
       <h2 id="lavatorio">Kit chassi para lavatório</h2>
       <p>Estrutura galvanizada com os registros de água fria e quente, fixada na parede abaixo do lavatório. Uma carenagem metálica ou plástica cobre o conjunto e dá o acabamento.</p>
-      <figure class="figure-wide par">{img("chassi-lavatorio", "Kit chassi para lavatório com registros", "(max-width: 700px) 50vw, 380px")}{img("carenagem-metalica", "Carenagem metálica branca com furos para esgoto e água", "(max-width: 700px) 50vw, 380px")}<figcaption>O kit chassi e a carenagem metálica que vai por cima.</figcaption></figure>
+      <figure class="figure-wide par">{img("chassi-lavatorio-estudio", "Kit chassi para lavatório com registros", "(max-width: 700px) 50vw, 380px")}{img("carenagem-metalica", "Carenagem metálica branca com furos para esgoto e água", "(max-width: 700px) 50vw, 380px")}<figcaption>O kit chassi e a carenagem metálica que vai por cima.</figcaption></figure>
       <h2>PPR ou PERT no kit</h2>
       {spec(["", "PPR", "PERT"], [
         ["Tubo", "Rígido", "Flexível"],
