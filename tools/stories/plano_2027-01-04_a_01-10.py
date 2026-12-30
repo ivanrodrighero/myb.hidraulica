@@ -1,7 +1,7 @@
 # Stories MYB 04/01 a 10/01/2027 (S97–S117). Volta do atendimento; ritmo semanal normal.
 F = "midia/acervo-fabrica/fotos/"
 F9, F10 = F + "2026-12-09/", F + "2026-12-10/"
-WA = "https://wa.me/5511988200543"
+WA = "https://wa.me/5511993777793"
 N = lambda t: dict(sched="notif", text=f"STICKER: {t} — cole na área iluminada antes de publicar")
 
 _raw = [
@@ -27,12 +27,12 @@ _raw = [
  ("2027-01-08", "18:30", dict(kind="cta", label="Bom fim de semana!", title="Segunda tem mais fábrica", link=WA)),
  # 09/01 sáb — kit chuveiro PPR
  ("2027-01-09", "07:30", dict(kind="photo", photo=F9 + "kit-chuveiro/kit_chuveiro_ppr_03_misturador.jpg", label="Produto em foco", title="Kit chuveiro PPR", sub="Pronto pra instalar")),
- ("2027-01-09", "12:15", dict(kind="versus", label="Kit chuveiro", title="PPR ou PEX? A MYB monta nos dois.",
-                              left=["PPR", "Termofusão", "Tubo rígido"], right=["PEX", "Anel deslizante", "Tubo flexível"])),
+ ("2027-01-09", "12:15", dict(kind="versus", label="Kit chuveiro", title="PPR ou PERT? A MYB monta nos dois.",
+                              left=["PPR", "Termofusão", "Tubo rígido"], right=["PERT", "Crimpagem ou anel", "Tubo flexível"])),
  ("2027-01-09", "18:30", dict(kind="big", label="Bom sábado", title="Drywall ou alvenaria: o kit vem pro seu sistema.")),
  # 10/01 dom — Isso ou aquilo
  ("2027-01-10", "07:30", dict(kind="big", label="Domingo interativo", title="Isso ou aquilo?", sub="3 escolhas no feed às 10h", xl=True)),
- ("2027-01-10", "12:15", dict(kind="teaser", label="Hoje no feed", title="PPR ou PEX? Alvenaria ou metálica?", sub="Comenta a sua escolha")),
+ ("2027-01-10", "12:15", dict(kind="teaser", label="Hoje no feed", title="PPR ou PERT? Alvenaria ou metálica?", sub="Comenta a sua escolha")),
  ("2027-01-10", "18:30", dict(kind="cta", label="Semana que vem", title="Mande o projeto e comece a semana na frente", link=WA)),
 ]
 

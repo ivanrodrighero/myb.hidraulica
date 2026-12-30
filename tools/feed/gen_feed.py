@@ -93,7 +93,7 @@ for k, (p, c) in enumerate(q, 1):
 grid = "".join(f'<div><div class="ph" style="background-image:url({img(p)})"></div><p>{k}. {n}</p></div>' for k, ((p, _), n) in enumerate(zip(q, names), 1))
 s.append(page("yellow", "5/5", f'<div class="txt" style="top:150px"><span class="tag">RESPOSTAS</span><h1 style="font-size:64px">Quantas você acertou?</h1>'
               f'<div class="grid">{grid}</div><p class="s" style="font-size:32px">O kit chassi fica abaixo do lavatório; a carenagem cobre e dá o acabamento.</p>'
-              '<div class="wa">WhatsApp (11) 98820-0543</div></div>'))
+              '<div class="wa">WhatsApp (11) 99377-7793</div></div>'))
 PIECES["N2_Adivinha_a_Peca"] = s
 
 # N3 — 30/12 Checklist 2027 (7 slides)
@@ -111,7 +111,7 @@ for k, (n, t, d, p, cr) in enumerate(items, 2):
                   f'<div class="txt" style="top:830px"><span class="tag">DECISÃO {n}</span><h1 style="font-size:62px">{t}</h1><p class="s">{d}</p></div>'))
 c.append(page("yellow", "7/7", '<div class="txt" style="top:300px"><span class="tag">2027 COMEÇA NO PROJETO</span><h1 style="font-size:84px">A MYB ajuda<em>nas 5 decisões.</em></h1>'
               '<p class="s">Mande o projeto: a nossa engenharia faz o levantamento e você recebe a proposta com o kit sob medida.</p>'
-              '<div class="wa">WhatsApp (11) 98820-0543</div></div>'))
+              '<div class="wa">WhatsApp (11) 99377-7793</div></div>'))
 PIECES["N3_Checklist_2027"] = c
 
 # N4 — 31/12 Feliz 2027
@@ -130,7 +130,7 @@ PIECES["N5_Metas_2027"] = [page("yellow", "1/1",
 PIECES["N6_Volta_as_Obras"] = [page("blue", "1/1",
     f'<div class="frame" style="height:620px"><div style="background-image:url({img(F + "carga_caminhao_kits_vermelhos_placa_borrada.jpg")})"></div></div>'
     '<div class="txt" style="top:810px"><span class="tag">AMANHÃ, 04/01</span><h1>A obra volta.<em>A MYB também.</em></h1>'
-    + checks(["Atendimento a partir de segunda, 04/01", "Fábrica pronta para os pedidos de 2027", "Mande o projeto: WhatsApp (11) 98820-0543"]) + '</div>')]
+    + checks(["Atendimento a partir de segunda, 04/01", "Fábrica pronta para os pedidos de 2027", "Mande o projeto: WhatsApp (11) 99377-7793"]) + '</div>')]
 
 
 def render(out):

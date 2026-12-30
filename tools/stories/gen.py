@@ -90,7 +90,7 @@ def layers(s):
                 f'<div class="box" style="margin-top:110px"></div></div>')
     elif k == "cta":
         body = (f'<div class="wrap" style="top:460px">{pill}<h1>{t}</h1>{sub}'
-                f'<div class="wa">(11) 98820-0543</div><div class="hint">toque no link abaixo ↓</div>'
+                f'<div class="wa">(11) 99377-7793</div><div class="hint">toque no link abaixo ↓</div>'
                 f'<div class="box" style="height:150px;margin-top:30px"></div></div>')
     else:
         raise ValueError(k)

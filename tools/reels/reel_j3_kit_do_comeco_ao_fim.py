@@ -13,7 +13,7 @@ SC = [
          html='<div class="bot"><span class="tag">3</span><h1>Pronto<em>e conferido.</em></h1></div>'),
     dict(dur=2.6, photo="midia/acervo-fabrica/fotos/carga_caminhao_kits_azuis_placa_borrada.jpg",
          html='<div class="bot"><span class="tag">4</span><h1>Direto<em>pra obra.</em></h1></div>'),
-    dict(dur=3.2, html='<div class="top c" style="top:640px"><h1>Manda o projeto<em>da sua obra.</em></h1><div class="wa">(11) 98820-0543</div>'
+    dict(dur=3.2, html='<div class="top c" style="top:640px"><h1>Manda o projeto<em>da sua obra.</em></h1><div class="wa">(11) 99377-7793</div>'
                        '<p style="margin-top:40px">@myb.hidraulica</p></div>'),
 ]
 build(SC, sys.argv[1])

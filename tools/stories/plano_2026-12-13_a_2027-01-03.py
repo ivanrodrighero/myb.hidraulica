@@ -2,7 +2,7 @@
 # sched: "auto" (Buffer publica) ou "notif" (lembrete: colar o sticker no app).
 F = "midia/acervo-fabrica/fotos/"
 F9, F10, F11 = F + "2026-12-09/", F + "2026-12-10/", F + "2026-12-11/"
-WA = "https://wa.me/5511988200543"
+WA = "https://wa.me/5511993777793"
 
 _raw = [
  # 13/12 dom — feed: Post Galpão
