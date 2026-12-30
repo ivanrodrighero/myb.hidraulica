@@ -18,7 +18,7 @@ _raw = [
  ("2027-01-06", "12:15", dict(kind="stat", label="O dado real", num="−17%", line="no custo do shaft", sub="estudo comparativo de 450 unidades · varia conforme o projeto")),
  ("2027-01-06", "18:30", dict(kind="cta", label="Calcule a sua obra", title="Manda o projeto que a gente calcula", link=WA)),
  # 07/01 qui — Reel kit do começo ao fim
- ("2027-01-07", "07:30", dict(kind="teaser", label="Reel novo", title="Um kit do começo ao fim em 15 segundos", hint="toque no perfil e assista ↑")),
+ ("2027-01-07", "07:30", dict(kind="teaser", label="Reel novo", title="Da bancada direto pra obra em 30 segundos", hint="toque no perfil e assista ↑")),
  ("2027-01-07", "12:15", dict(kind="photo", photo=F + "kits_registros_estoque_01.jpg", label="Bastidores", title="Cada kit sai conferido.", sub="Montado e testado antes de ir pro caminhão")),
  ("2027-01-07", "18:30", dict(kind="ask", label="Caixa de perguntas", title="O que você quer ver da fábrica por dentro?", **N("Caixa de perguntas 'Mostra aí'"))),
  # 08/01 sex — humor
