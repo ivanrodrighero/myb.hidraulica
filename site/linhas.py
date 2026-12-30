@@ -229,20 +229,4 @@ dict(
     myb="""<p>A fixação entra no quantitativo da MYB, com os pontos fixos e deslizantes marcados no projeto. Quando a rede sobe pelo <a href="steel-wall.html">Steel Wall</a> ou pela <a href="parede-hidraulica.html">parede hidráulica</a>, a estrutura metálica já traz os apoios de fábrica.</p>""",
     faq=[("Por que não serve para gás?", "O próprio manual do Demafix lembra que a norma argentina NAG 200, seguida pelo Sigas, indica só suportes metálicos."), ("Dá para soltar o tubo depois?", "Sim. O autoajustável abre com a mão ou com chave de fenda, e a cremalheira tem trava que se solta.")],
     docs=[("Manual Demafix", "manual-demafix.pdf")], sistemas=[], guia=None),
-
-dict(
-    slug="polytherm", nome="Polytherm", cor="--fria", foto="polytherm-linha",
-    alt="Linha Polytherm: tubos pretos e amarelos de vários diâmetros em pé, rolo amarelo e conexões pretas de polietileno",
-    resumo="Tubos de PEAD para redes externas de água, gás e drenagem.", meta="20 a 710 mm, PE80 e PE100",
-    titulo="Polytherm: PEAD para redes externas e grandes diâmetros",
-    seo=("Polytherm: tubos PEAD de 20 a 710 mm | MYB Hidráulica", "Tubos e conexões Polytherm em PEAD PE80 e PE100, de 20 a 710 mm, por termofusão ou eletrofusão, para redes de água, gás, drenagem e indústria."),
-    lead="Tubos e conexões de polietileno de alta densidade para a parte da obra que fica fora do prédio: adução, distribuição, gás, drenagem e redes industriais.",
-    aside=("Medidas", "<p>De 20 a 710 mm, em PE80 e PE100.</p>"),
-    uso="""<p>O PEAD é usado em rede enterrada porque acompanha a acomodação do solo e forma uma linha contínua, sem anel nem flange nas emendas. Atende loteamentos, condomínios, indústrias e entradas de concessionária.</p>""",
-    tabela=None,
-    ficha=[["Material", "Polietileno de alta densidade, PE80 e PE100"], ["Diâmetros", "20 a 710 mm"], ["União", "Termofusão e eletrofusão"], ["Aplicações", "Redes de água, gás e drenagem, indústria, petróleo e mineração"]],
-    figuras=[], pecas=[], passos=None, video=None, extra=None,
-    myb="""<p>O fornecimento é sob consulta. Envie o traçado da rede com diâmetro, pressão e fluido, e a engenharia da MYB devolve a especificação com tubos, conexões e tipo de união.</p>""",
-    faq=[("PE80 ou PE100?", "Depende da pressão e da espessura de parede do projeto. O PE100 suporta mais pressão com a mesma parede."), ("Atende rede de gás?", "Sim. A especificação segue a norma e a exigência da concessionária local.")],
-    docs=[], sistemas=[], guia=None),
 ]

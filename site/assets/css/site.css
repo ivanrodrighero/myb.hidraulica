@@ -800,7 +800,7 @@ h3, h4, .brand-text { font-stretch: 106%; }
 /* Linhas Tecnofluidos: fotos do fabricante sempre inteiras, sobre branco */
 .produto figure { width: min(540px, 42vw); }
 .page-hero.produto figure img { background: #fff; border: 1px solid var(--line); max-height: 460px; object-fit: contain; }
-.linhas { list-style: none; margin: 0 0 2rem; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.75rem clamp(1rem, 2vw, 2rem); }
+.linhas { list-style: none; margin: 0 0 2rem; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.75rem clamp(1rem, 2vw, 2rem); }
 .linhas a { display: block; color: var(--ink); text-decoration: none; }
 .linhas .foto, .papeis-fotos a { background: #fff; border: 1px solid var(--line); border-radius: 2px; }
 .linhas .foto { display: block; aspect-ratio: 4 / 3; margin-bottom: 1.1rem; padding: 1rem; transition: border-color 0.2s var(--ease); }

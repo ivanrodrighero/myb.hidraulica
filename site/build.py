@@ -565,8 +565,8 @@ def build_home():
       </div>
       <div>
         <h3>O que a MYB representa</h3>
-        <p>Os sistemas de tubulação da Tecnofluidos, com manual, certificação e garantia do fabricante.</p>
-        <ul>{"".join(f'<li><a href="{l["slug"]}.html">{e(l["nome"])}</a></li>' for l in LINHAS)}<li><a href="linhas-tecnofluidos.html">Ver todas as linhas</a></li></ul>
+        <p>Os <a href="linhas-tecnofluidos.html">sistemas de tubulação da Tecnofluidos</a>, com manual, certificação e garantia do fabricante.</p>
+        <ul>{"".join(f'<li><a href="{l["slug"]}.html">{e(l["nome"])}</a></li>' for l in LINHAS)}</ul>
       </div>
     </div>
     <ul class="papeis-fotos">{"".join(f'<li><a href="{l["slug"]}.html">{tf(l["foto"], l["alt"])}<span>{e(l["nome"])}</span></a></li>' for l in LINHAS if l["slug"] in ("acqua-system-ppr", "acqua-system-flex-pert", "sigas-flex", "sigas-air-tec", "duratop"))}</ul>
@@ -1131,12 +1131,11 @@ def build_linhas():
         ["Infraestrutura de ar-condicionado", lk["sigas-air-tec"], "Sem cobre e sem solda"],
         ["Esgoto do prédio", lk["duratop"], "Sem cola, com versão acústica"],
         ["Chuva em grande cobertura", lk["duratop-sifonix"], "Menos ralos e coletor sem inclinação"],
-        ["Fixação de água e esgoto", lk["demafix"], "Ponto fixo e deslizante na mesma peça"],
-        ["Rede externa enterrada", lk["polytherm"], "PEAD até 710 mm"]])}
+        ["Fixação de água e esgoto", lk["demafix"], "Ponto fixo e deslizante na mesma peça"]])}
   </div>
 </section>'''
     page("linhas-tecnofluidos", "Representante Tecnofluidos: todas as linhas | MYB",
-         "A MYB é representante Tecnofluidos: Acqua System PPR e PERT, Sigas para gás e ar-condicionado, Duratop, Sifonix, Demafix e Polytherm.", body,
+         "A MYB é representante Tecnofluidos: Acqua System PPR e PERT, Sigas para gás e ar-condicionado, Duratop, Sifonix e Demafix.", body,
          [servico("Fornecimento das linhas Tecnofluidos", "Sistemas de tubulação para água, gás, ar-condicionado, esgoto e drenagem.", "linhas-tecnofluidos")])
 
 
@@ -1479,7 +1478,7 @@ def build_sobre():
       <h2>Três marcas, uma operação</h2>
       <ul>
         <li><strong>TH Kits:</strong> kits hidráulicos industrializados, sob projeto.</li>
-        <li><strong>TH Flex:</strong> sistemas de tubulação das <a href="linhas-tecnofluidos.html">linhas Tecnofluidos</a>: Acqua System, Sigas, Duratop, Demafix e Polytherm.</li>
+        <li><strong>TH Flex:</strong> sistemas de tubulação das <a href="linhas-tecnofluidos.html">linhas Tecnofluidos</a>: Acqua System, Sigas, Duratop e Demafix.</li>
         <li><strong>TH Steel:</strong> estruturas e chapas metálicas da fábrica própria, incluindo o Steel Wall e as paredes hidráulicas.</li>
       </ul>
       <h2>A fábrica</h2>

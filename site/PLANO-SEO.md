@@ -30,7 +30,6 @@ Feito no roteiro do claude-seo (plano para negócio local) e do ai-search-optimi
 | duratop | Duratop XR, esgoto acústico |
 | duratop-sifonix | drenagem sifônica |
 | demafix | suporte Demafix |
-| polytherm | tubo PEAD 20 a 710 mm |
 | certificacoes-e-normas | certificação Sigas, PPR NBR 15813 |
 | guia-ppr-pex-pert | PPR, PEX ou PERT |
 | guia-termofusao-ppr | termofusão PPR |
