@@ -17,7 +17,7 @@ CTA = ('<div class="top c" style="top:600px"><h1>Manda o projeto<em>da sua obra.
 
 def capa(tag, a, b, foto):
     return dict(dur=0.9, photo=foto, html=BG + f'<div class="bot" style="bottom:300px"><span class="tag" style="font-size:44px">{tag}</span>'
-                f'<h1 style="font-size:118px">{a}<em>{b}</em></h1><p>assista ▶</p></div>')
+                f'<h1 style="font-size:118px">{a}<em>{b}</em></h1><p>assista <svg viewBox="0 0 24 24" style="width:.8em;height:.8em;vertical-align:-0.05em"><path d="M7 4l13 8-13 8z" fill="#ffc20e"/></svg></p></div>')
 
 
 def num(tag, big, line, sub=""):
@@ -42,7 +42,7 @@ REELS = {
     ],
     "MYB_T06_Reel_5_Segundos": [
         dict(dur=2.6, photo=C + "fabrica_kits_ppr_verdes.jpg",
-             html=TG + '<div class="top"><span class="tag">TERMOFUSÃO PPR</span><h1>5 segundos<em>e virou uma peça só.</em></h1><p>Conta comigo ⏱️</p></div>'),
+             html=TG + '<div class="top"><span class="tag">TERMOFUSÃO PPR</span><h1>5 segundos<em>e virou uma peça só.</em></h1><p>Conta comigo.</p></div>'),
         *[dict(dur=1.0, photo=C + "acqua_system_ppr_linha_produtos.jpg",
                html=MG + f'<div class="top c" style="top:640px"><h1 style="font-size:420px;color:#ffc20e">{n}</h1><p>tubo de 20 mm a 260 °C</p></div>') for n in (5, 4, 3, 2, 1)],
         dict(dur=2.8, photo=C + "acqua_system_ppr_fotos_obra.jpg",
