@@ -1,0 +1,362 @@
+[
+ {
+  "arquivo": "airtec-2.webp",
+  "descricao": "Sigas Air Tec: conexão prensada em corte",
+  "w": 1000,
+  "h": 697
+ },
+ {
+  "arquivo": "airtec-3.webp",
+  "descricao": "Sigas Air Tec: tubo com conexão",
+  "w": 1000,
+  "h": 697
+ },
+ {
+  "arquivo": "airtec-TUBO-SIGAS-AIR-TEC.webp",
+  "descricao": "Sigas Air Tec: camadas PE-RT/alumínio/PE-RT",
+  "w": 800,
+  "h": 500
+ },
+ {
+  "arquivo": "airtec-adaptador.webp",
+  "descricao": "Sigas Air Tec: adaptador",
+  "w": 600,
+  "h": 600
+ },
+ {
+  "arquivo": "airtec-aplicSigasAirTec.webp",
+  "descricao": "Sigas Air Tec: aplicação em casa e prédio",
+  "w": 800,
+  "h": 500
+ },
+ {
+  "arquivo": "airtec-luva.webp",
+  "descricao": "Sigas Air Tec: luva",
+  "w": 600,
+  "h": 600
+ },
+ {
+  "arquivo": "airtec-tubos.webp",
+  "descricao": "Sigas Air Tec: rolo e conexões",
+  "w": 600,
+  "h": 600
+ },
+ {
+  "arquivo": "demafix-DEMAFIX-autoajustable.webp",
+  "descricao": "Demafix autoajustável com tubo PPR",
+  "w": 855,
+  "h": 577
+ },
+ {
+  "arquivo": "demafix-DEMAFIX-cremallera.webp",
+  "descricao": "Demafix cremalheira com Duratop",
+  "w": 855,
+  "h": 577
+ },
+ {
+  "arquivo": "duratop-e9c90c645b41e573b6d044789ce9fb9974f2fb00.webp",
+  "descricao": "Duratop X e XR: tubos e conexões",
+  "w": 503,
+  "h": 580
+ },
+ {
+  "arquivo": "flex-1.webp",
+  "descricao": "Acqua System Flex: expansão do tubo (anel deslizante)",
+  "w": 1044,
+  "h": 837
+ },
+ {
+  "arquivo": "flex-2.webp",
+  "descricao": "Acqua System Flex: prensagem do anel",
+  "w": 1044,
+  "h": 837
+ },
+ {
+  "arquivo": "flex-asf4.webp",
+  "descricao": "Acqua System Flex: tubos PERT azul, vermelho e branco com conexões PPR",
+  "w": 1082,
+  "h": 697
+ },
+ {
+  "arquivo": "home-agua-prod7.webp",
+  "descricao": "Linha água: conjunto PPR",
+  "w": 700,
+  "h": 390
+ },
+ {
+  "arquivo": "home-calefaccion-prod3new.webp",
+  "descricao": "Piso aquecido Tubotherm",
+  "w": 700,
+  "h": 390
+ },
+ {
+  "arquivo": "home-demafix-prod3.webp",
+  "descricao": "Demafix com PPR",
+  "w": 700,
+  "h": 390
+ },
+ {
+  "arquivo": "home-desagues-prod4.webp",
+  "descricao": "Duratop: esgoto",
+  "w": 700,
+  "h": 390
+ },
+ {
+  "arquivo": "home-gas-prod7.webp",
+  "descricao": "Linha gás Sigas: conjunto",
+  "w": 700,
+  "h": 390
+ },
+ {
+  "arquivo": "home-grande.webp",
+  "descricao": "Ar-condicionado: evaporadora cassete",
+  "w": 700,
+  "h": 390
+ },
+ {
+  "arquivo": "home-polytherm-prod4.webp",
+  "descricao": "Polytherm PEAD",
+  "w": 700,
+  "h": 390
+ },
+ {
+  "arquivo": "ppr-8030f5b75d0c1be489af9275c4f46a50632837b4.webp",
+  "descricao": "PPR: cortador de tubo",
+  "w": 170,
+  "h": 170
+ },
+ {
+  "arquivo": "ppr-8ed3593b8bf2259ccd27eb9cdac8d2fac07b0bfa.webp",
+  "descricao": "PPR: tê com rosca metálica",
+  "w": 170,
+  "h": 170
+ },
+ {
+  "arquivo": "ppr-9c37effc837d9c4d31077c1aa3c0b195678e860f.webp",
+  "descricao": "PPR: sela de derivação",
+  "w": 170,
+  "h": 170
+ },
+ {
+  "arquivo": "ppr-ac750aa211a873f12d66765b21bd94587ceb3cc2.webp",
+  "descricao": "PPR: cotovelos 90° e 45°",
+  "w": 170,
+  "h": 170
+ },
+ {
+  "arquivo": "ppr-c1f586f134d4260eb2bc462c7bdf8a4bffe7974c.webp",
+  "descricao": "PPR: registro de gaveta",
+  "w": 170,
+  "h": 170
+ },
+ {
+  "arquivo": "ppr-c1fb191a3df50379ad4386776b72cabd9491bbac.webp",
+  "descricao": "PPR: termofusor",
+  "w": 170,
+  "h": 170
+ },
+ {
+  "arquivo": "ppr-c64393713fb2abd2341476f20f102be885682ba5.webp",
+  "descricao": "PPR: curva de transposição",
+  "w": 170,
+  "h": 170
+ },
+ {
+  "arquivo": "ppr-cb640ddd161e6390bd8f9275dbf1124de5626f12.webp",
+  "descricao": "PPR: tubos",
+  "w": 170,
+  "h": 170
+ },
+ {
+  "arquivo": "ppr-d15e4ddadc1088a2d927b577a93d967a46c986af.webp",
+  "descricao": "Acqua System PPR: linha completa",
+  "w": 503,
+  "h": 434
+ },
+ {
+  "arquivo": "ppr-d46ecdede98108c956d0d2c1291157062e45cae9.webp",
+  "descricao": "PPR: canopla e prolongador",
+  "w": 170,
+  "h": 170
+ },
+ {
+  "arquivo": "ppr-fa5eb5efd3283508e22a8fafe8fafb4c2edf9d60.webp",
+  "descricao": "PPR: luva e adaptador com rosca metálica",
+  "w": 170,
+  "h": 170
+ },
+ {
+  "arquivo": "ppr-imagenAcquaLuminumX-treme.webp",
+  "descricao": "Acqua Lúminum X-Treme",
+  "w": 565,
+  "h": 505
+ },
+ {
+  "arquivo": "sifonix-IMA1.webp",
+  "descricao": "Duratop Sifonix: ralo sifônico",
+  "w": 857,
+  "h": 780
+ },
+ {
+  "arquivo": "sifonix-duratop-sifonix-1.webp",
+  "descricao": "Sifonix: fase 1 do escoamento",
+  "w": 800,
+  "h": 800
+ },
+ {
+  "arquivo": "sifonix-duratop-sifonix-2.webp",
+  "descricao": "Sifonix: fase 2",
+  "w": 800,
+  "h": 800
+ },
+ {
+  "arquivo": "sifonix-duratop-sifonix-3.webp",
+  "descricao": "Sifonix: fase 3",
+  "w": 800,
+  "h": 800
+ },
+ {
+  "arquivo": "sifonix-duratop-sifonix-4.webp",
+  "descricao": "Sifonix: fase 4 (tubo cheio)",
+  "w": 800,
+  "h": 800
+ },
+ {
+  "arquivo": "sifonix-header.webp",
+  "descricao": "Sifonix: ralo explodido",
+  "w": 503,
+  "h": 366
+ },
+ {
+  "arquivo": "sifonix-ralosCateg.webp",
+  "descricao": "Sifonix: ralo",
+  "w": 190,
+  "h": 170
+ },
+ {
+  "arquivo": "sigasf-conexoes-transi.webp",
+  "descricao": "Sigas Flex: conexões de transição",
+  "w": 1200,
+  "h": 1200
+ },
+ {
+  "arquivo": "sigasf-cotovelos.webp",
+  "descricao": "Sigas Flex: cotovelos",
+  "w": 1200,
+  "h": 1200
+ },
+ {
+  "arquivo": "sigasf-ferramentas.webp",
+  "descricao": "Sigas Flex: maleta de ferramentas",
+  "w": 1200,
+  "h": 1200
+ },
+ {
+  "arquivo": "sigasf-registros.webp",
+  "descricao": "Sigas Flex: registros de gás",
+  "w": 1200,
+  "h": 1200
+ },
+ {
+  "arquivo": "sigasf-sf1.webp",
+  "descricao": "Sigas Flex: camadas PE-X/alumínio/PE-X",
+  "w": 1082,
+  "h": 697
+ },
+ {
+  "arquivo": "sigasf-sf2.webp",
+  "descricao": "Sigas Flex: conexão prensada em corte",
+  "w": 1082,
+  "h": 697
+ },
+ {
+  "arquivo": "sigasf-sf3NEW.webp",
+  "descricao": "Sigas Flex: transição para Sigas Termofusão",
+  "w": 821,
+  "h": 697
+ },
+ {
+  "arquivo": "sigasf-sf4NEW.webp",
+  "descricao": "Sigas Flex: instalador prensando",
+  "w": 838,
+  "h": 697
+ },
+ {
+  "arquivo": "sigasf-tes.webp",
+  "descricao": "Sigas Flex: tês",
+  "w": 1200,
+  "h": 1200
+ },
+ {
+  "arquivo": "sigasf-tubos.webp",
+  "descricao": "Sigas Flex: rolos amarelo e branco",
+  "w": 1200,
+  "h": 1200
+ },
+ {
+  "arquivo": "sigast-089fc95a8eadda17bdb51866edb10c0ace0004a0.webp",
+  "descricao": "Sigas Termofusão: luva",
+  "w": 190,
+  "h": 170
+ },
+ {
+  "arquivo": "sigast-0e0f6dc3f5d362905afdf41b4a24b4cead35f6b0.webp",
+  "descricao": "Sigas Termofusão: registro",
+  "w": 190,
+  "h": 170
+ },
+ {
+  "arquivo": "sigast-164c9ecd0748368d5723f57a005d4d914863fb27.webp",
+  "descricao": "Sigas Termofusão: tubos",
+  "w": 190,
+  "h": 170
+ },
+ {
+  "arquivo": "sigast-24403995add79fde9263d818242d9d833b2c57b8.webp",
+  "descricao": "Sigas Termofusão: tê",
+  "w": 190,
+  "h": 170
+ },
+ {
+  "arquivo": "sigast-492339f95f90cb162773885afc17d773d7f3f8b6.webp",
+  "descricao": "Sigas Termofusão: adaptador com rosca metálica",
+  "w": 190,
+  "h": 170
+ },
+ {
+  "arquivo": "sigast-67c61d0f27be05ad829e29523509dadb761b1b92.webp",
+  "descricao": "Sigas Termofusão: curva de transposição",
+  "w": 190,
+  "h": 170
+ },
+ {
+  "arquivo": "sigast-6f69089b4a953ec00e686c69fc9d00d7717ad292.webp",
+  "descricao": "Sigas Termofusão: cotovelo",
+  "w": 190,
+  "h": 170
+ },
+ {
+  "arquivo": "sigast-grupo-sigas-con-vainas4.webp",
+  "descricao": "Sigas: linha completa com Vaina UV",
+  "w": 503,
+  "h": 503
+ },
+ {
+  "arquivo": "sigast-ventajas-SIGAS-T.webp",
+  "descricao": "Sigas Termofusão: linha completa",
+  "w": 857,
+  "h": 932
+ },
+ {
+  "arquivo": "tubotherm-Instalacion1.webp",
+  "descricao": "Tubotherm: coletor e circuitos de piso aquecido",
+  "w": 857,
+  "h": 542
+ },
+ {
+  "arquivo": "tubotherm-tubo.webp",
+  "descricao": "Tubotherm: rolo de tubo PERT sobre placa",
+  "w": 495,
+  "h": 419
+ }
+]
