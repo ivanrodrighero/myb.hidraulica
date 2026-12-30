@@ -72,7 +72,7 @@ _raw = [
  ("2027-01-24", "18:30", dict(kind="cta", label="Começa a semana na frente", title="Manda o projeto de gás pra gente levantar", link=WA)),
  # ── Semana C: Gás ──────────────────────────────────────────────
  # 25/01 seg — Sigas × cobre (aniversário de SP)
- ("2027-01-25", "07:30", dict(kind="big", label="Parabéns, São Paulo! 🏙️", title="472 anos de cidade. Muitos prédios com a nossa hidráulica.")),
+ ("2027-01-25", "07:30", dict(kind="big", label="Parabéns, São Paulo! 🏙️", title="473 anos de cidade. Muitos prédios com a nossa hidráulica.")),
  ("2027-01-25", "12:15", dict(kind="stat", label="Sigas × cobre", num="3×", line="mais rápido", sub="tê de 2\" num prédio de 20 andares")),
  ("2027-01-25", "18:30", dict(kind="poll", label="Enquete", title="Sua obra ainda faz gás em cobre?", **N("Enquete 'Ainda cobre' / 'Já mudamos'"))),
  # 26/01 ter — Tripla segurança
