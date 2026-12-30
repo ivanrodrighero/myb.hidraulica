@@ -21,6 +21,17 @@ Feito no roteiro do claude-seo (plano para negócio local) e do ai-search-optimi
 | gas | tubulação de gás Sigas para prédios |
 | agua-quente / agua-fria | tubulação PPR e PERT predial |
 | ar-condicionado | tubulação de ar-condicionado sem cobre |
+| linhas-tecnofluidos | representante Tecnofluidos |
+| acqua-system-ppr | tubo PPR PN12 PN20 PN25 |
+| acqua-system-flex-pert | tubo PERT |
+| sigas-termofusao | Sigas Termofusão |
+| sigas-flex | Sigas Flex, tubo multicamada para gás |
+| sigas-air-tec | Sigas Air Tec, tubo de ar-condicionado sem cobre |
+| duratop | Duratop XR, esgoto acústico |
+| duratop-sifonix | drenagem sifônica |
+| demafix | suporte Demafix |
+| polytherm | tubo PEAD 20 a 710 mm |
+| certificacoes-e-normas | certificação Sigas, PPR NBR 15813 |
 | guia-ppr-pex-pert | PPR, PEX ou PERT |
 | guia-termofusao-ppr | termofusão PPR |
 | guia-gas-sem-cobre | tubulação de gás sem cobre |

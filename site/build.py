@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Gera o site estático da MYB Hidráulica (páginas HTML a partir de dados)."""
 import html, json, os, urllib.parse
+from linhas import LINHAS, PDF, YT
 from pathlib import Path
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -57,6 +58,7 @@ SEGMENTS = [
     ("engenharia", "Engenharia e soluções construtivas", "--eng", "Levantamento, compatibilização e desenvolvimento de soluções para cada projeto.", "Levantamento de quantitativos, pranchas e comparativos"),
 ]
 SEGMAP = {s[0]: s for s in SEGMENTS}
+LINHAS_SLUGS = [l["slug"] for l in LINHAS] + ["linhas-tecnofluidos", "certificacoes-e-normas"]
 
 NAV = [
     ("steel-wall.html", "Steel Wall"),
@@ -73,8 +75,8 @@ def header(active):
     mega = "".join(
         f'<a href="{s[0]}.html"><i style="background:var({s[2]})"></i><div><strong>{e(s[1])}</strong><span>{e(s[4])}</span></div></a>'
         for s in SEGMENTS
-    )
-    seg_active = ' aria-current="page"' if active in SEGMAP else ""
+    ) + '<a href="linhas-tecnofluidos.html"><i></i><div><strong>Linhas Tecnofluidos</strong><span>Ficha de cada produto: PPR, PERT, Sigas, Duratop e Demafix</span></div></a><a href="certificacoes-e-normas.html"><i></i><div><strong>Certificações e normas</strong><span>ABNT, Bureau Veritas, DVGW e aprovações</span></div></a>'
+    seg_active = ' aria-current="page"' if active in SEGMAP or active in LINHAS_SLUGS else ""
     cur = ' aria-current="page"'
     links = "".join(
         f'<a href="{h}"{cur if active == h[:-5] else ""}>{t}</a>' for h, t in NAV
@@ -128,6 +130,8 @@ def footer(cta=True):
         <li><a href="kits-hidraulicos.html">Kits hidráulicos</a></li>
         <li><a href="parede-hidraulica.html">Parede hidráulica</a></li>
         <li><a href="produtos.html">Produtos</a></li>
+        <li><a href="linhas-tecnofluidos.html">Linhas Tecnofluidos</a></li>
+        <li><a href="certificacoes-e-normas.html">Certificações e normas</a></li>
         <li><a href="central-tecnica.html">Central técnica</a></li>
         <li><a href="casos.html">Casos</a></li>
         <li><a href="materiais.html">Catálogos e materiais</a></li>
@@ -151,6 +155,9 @@ TRILHA = {
     "tampa-de-shaft": [("Produtos", "produtos.html")], "carenagem-plastica": [("Produtos", "produtos.html")],
     "steel-wall": [("Produtos", "produtos.html")], "kits-hidraulicos": [("Produtos", "produtos.html")], "parede-hidraulica": [("Produtos", "produtos.html")],
 }
+TRILHA.update({l["slug"]: [("Linhas Tecnofluidos", "linhas-tecnofluidos.html")] for l in LINHAS})
+TRILHA["linhas-tecnofluidos"] = [("Produtos", "produtos.html")]
+TRILHA["certificacoes-e-normas"] = [("Linhas Tecnofluidos", "linhas-tecnofluidos.html")]
 
 
 def breadcrumb(slug, nome):
@@ -226,7 +233,7 @@ def page_hero(seg_c, crumbs, h1, lead, aside_title=None, aside_body=None, foto=N
     cr = " / ".join(f'<a href="{h}">{e(t)}</a>' if h else e(t) for h, t in crumbs)
     aside = f'<aside><strong>{e(aside_title)}</strong>{aside_body}</aside>' if aside_title else "<div></div>"
     if foto:
-        return f'''<section class="page-hero com-foto{" recorte" if "painel-" in foto else ""}">
+        return f'''<section class="page-hero com-foto{" recorte" if "painel-" in foto else " produto" if "/tf/" in foto else ""}">
   <div class="wrap">
     <div>
       <nav class="crumbs" aria-label="Você está em">{cr}</nav>
@@ -547,7 +554,26 @@ def build_home():
   <div class="wrap"><div class="galpao-nota"><h2 id="gal-h">Até 20 mil kits por mês</h2><p>É a capacidade de produção da MYB. A fábrica fica em Cajamar (SP) e também produz as estruturas metálicas. <small>Imagem ilustrativa.</small></p><a href="sobre.html">Conhecer a MYB</a></div></div>
 </section>
 
-<section class="section" aria-labelledby="seg-h">
+<section class="section" aria-labelledby="rep-h">
+  <div class="wrap">
+    <h2 id="rep-h">Fabricante de chapas metálicas e representante Tecnofluidos</h2>
+    <div class="papeis">
+      <div>
+        <h3>O que a MYB fabrica</h3>
+        <p>Estruturas e peças feitas a partir do projeto da obra.</p>
+        <ul><li><a href="steel-wall.html">Steel Wall</a></li><li><a href="tampa-de-shaft.html">Tampas de shaft</a></li><li><a href="carenagem-plastica.html">Carenagens</a></li><li><a href="kits-hidraulicos.html">Kits hidráulicos</a></li><li><a href="parede-hidraulica.html">Parede hidráulica</a></li></ul>
+      </div>
+      <div>
+        <h3>O que a MYB representa</h3>
+        <p>Os sistemas de tubulação da Tecnofluidos, com manual, certificação e garantia do fabricante.</p>
+        <ul>{"".join(f'<li><a href="{l["slug"]}.html">{e(l["nome"])}</a></li>' for l in LINHAS)}<li><a href="linhas-tecnofluidos.html">Ver todas as linhas</a></li></ul>
+      </div>
+    </div>
+    <ul class="papeis-fotos">{"".join(f'<li><a href="{l["slug"]}.html">{tf(l["foto"], l["alt"])}<span>{e(l["nome"])}</span></a></li>' for l in LINHAS if l["slug"] in ("acqua-system-ppr", "acqua-system-flex-pert", "sigas-flex", "sigas-air-tec", "duratop"))}</ul>
+  </div>
+</section>
+
+<section class="section bg-aco" aria-labelledby="seg-h">
   <div class="wrap">
     <h2 id="seg-h">Sistemas que a MYB especifica e fornece</h2>
     <ul class="sistemas" id="sistemas">{seg_rows}</ul>
@@ -605,9 +631,9 @@ SEG_CONTENT = {
 <h2>Qual sistema em cada trecho</h2>
 <p>Na água quente, o que decide o sistema é a combinação de temperatura, pressão, traçado e forma de instalação. Em prédios, o mais comum é PPR nas prumadas e nos kits rígidos, e PERT nos ramais que correm por dentro do drywall.</p>
 {spec(["Sistema", "União", "Diâmetros", "Onde rende mais"], [
-    ["PPR PN20 / PN25", "Termofusão a 260 °C, sem rosca, solda ou cola", "20 a 160 mm", "Prumadas, barriletes, kits rígidos de chuveiro e aquecedor"],
-    ["PERT tipo II", "Mecânica: anel deslizante ou crimpagem", "16 a 32 mm", "Ramais ponto a ponto em drywall, ligação ao misturador"],
-    ["PPR com alma de alumínio", "Termofusão, após raspar a camada externa", "Linha Acqua Lúminum", "Trechos aparentes e calefação, onde a dilatação precisa ser menor"],
+    ["<a href=\"acqua-system-ppr.html\">PPR PN20 e PN25</a>", "Termofusão a 260 °C, sem rosca, solda ou cola", "PN20 até 125 mm, PN25 até 110 mm", "Prumadas, barriletes, kits rígidos de chuveiro e aquecedor"],
+    ["<a href=\"acqua-system-flex-pert.html\">PERT tipo II</a>", "Mecânica: anel deslizante ou crimpagem", "16 a 32 mm", "Ramais ponto a ponto em drywall, ligação ao misturador"],
+    ["PPR com alma de alumínio", "Termofusão, após raspar a camada externa", "Linha Acqua Lúminum", "Trechos aparentes, onde a dilatação precisa ser menor"],
 ])}
 <h2>O que resolver no projeto</h2>
 <ul>
@@ -636,17 +662,17 @@ SEG_CONTENT = {
 <h2>Qual sistema em cada trecho</h2>
 <p>A água fria concentra muito material na obra. O sistema certo em cada trecho reduz conexões e tempo de instalação.</p>
 {spec(["Sistema", "Pressão / classe", "Diâmetros", "Onde rende mais"], [
-    ["PPR PN12", "Somente água fria (linhas azuis no tubo)", "20 a 160 mm", "Prumadas e barriletes de água fria"],
-    ["PPR PN20", "Água fria e quente", "20 a 160 mm", "Kits, cavaletes e trechos que dividem o shaft com a água quente"],
+    ["<a href=\"acqua-system-ppr.html\">PPR PN12</a>", "Somente água fria (linhas azuis no tubo)", "20 a 160 mm", "Prumadas e barriletes de água fria"],
+    ["PPR PN20", "Água fria e quente", "20 a 125 mm", "Kits, cavaletes e trechos que dividem o shaft com a água quente"],
     ["PE-Xa", "ABNT NBR 15939", "16 a 32 mm", "Ramais flexíveis, distribuição por manifold"],
-    ["PERT (PE-RT tipo II)", "10 bar na água fria, ISO 22391", "16 a 32 mm", "Ramais ponto a ponto, área de serviço, cozinha"],
+    ["<a href=\"acqua-system-flex-pert.html\">PERT (PE-RT tipo II)</a>", "10 bar na água fria, ISO 22391", "16 a 32 mm", "Ramais ponto a ponto, área de serviço, cozinha"],
 ])}
 <div class="note"><strong>Ligação entre sistemas.</strong> PERT e PE-Xa se ligam ao PPR por adaptador de transição, não por termofusão direta.</div>
 <h2>O que resolver no projeto</h2>
 <ul>
   <li><strong>Pontos por tipologia.</strong> Lavatório, vaso, ducha higiênica, pia, máquina de lavar e tanque: cada ponto com altura e afastamento definidos vira cota de fábrica.</li>
   <li><strong>Registros e medição.</strong> Registro geral, de gaveta e de pressão, e cavaletes de medição individualizada no shaft.</li>
-  <li><strong>Fixação.</strong> Prumadas fixadas com suportes de engenharia (Demafix), com pontos fixos e deslizantes.</li>
+  <li><strong>Fixação.</strong> Prumadas fixadas com suportes de engenharia (<a href="demafix.html">Demafix</a>), com pontos fixos e deslizantes.</li>
   <li><strong>Raio de curvatura.</strong> Nos tubos flexíveis, respeitar o raio mínimo: 5 vezes o diâmetro no PERT e 6 vezes no PE-Xa.</li>
 </ul>
 <h2>Como a MYB entra</h2>
@@ -666,8 +692,8 @@ SEG_CONTENT = {
     body=lambda: f'''
 <h2>Os dois sistemas e onde cada um entra</h2>
 {spec(["Sistema", "Construção", "Diâmetros e pressão", "Onde rende mais"], [
-    ["Sigas Termofusão", "Tubo com alma de aço e capa de polietileno, unido por termofusão", "20 a 110 mm", "Prumadas, ramais principais e redes de distribuição de GN e GLP"],
-    ["Sigas Flex", "Multicamada PE-X / alumínio / PE-X, conexão de latão prensada (perfil B)", "16 a 32 mm, 5 bar, −20 a 60 °C", "Ramal até o ponto de consumo; liga direto ao Sigas Termofusão, sem rosca"],
+    ["<a href=\"sigas-termofusao.html\">Sigas Termofusão</a>", "Tubo com alma de aço e capa de polietileno, unido por termofusão", "20 a 110 mm", "Prumadas, ramais principais e redes de distribuição de GN e GLP"],
+    ["<a href=\"sigas-flex.html\">Sigas Flex</a>", "Multicamada PE-X / alumínio / PE-X, conexão de latão prensada (perfil B)", "16 a 32 mm, 5 bar, −20 a 60 °C", "Ramal até o ponto de consumo; liga direto ao Sigas Termofusão, sem rosca"],
 ])}
 <h2>Da prumada ao ponto de gás</h2>
 <ol class="passos quatro">
@@ -702,13 +728,13 @@ SEG_CONTENT = {
     ["Construção", "Multicamada PE-RT / alumínio / PE-RT, cor preta"],
     ["Fluidos refrigerantes", "R410A, R32, R22, R134A e R407A"],
     ["Diâmetros", "14 a 20 mm"],
-    ["Pressão de trabalho", "45 bar"],
+    ["Pressão", "40 bar de trabalho, 45 bar no máximo"],
     ["Temperatura", "−40 a 95 °C"],
     ["Norma", "ASTM F3346-19"],
     ["Aplicações", "Split, multi split e VRF"],
 ])}
 <h2>Por que levar o ar-condicionado para o projeto hidráulico</h2>
-<p>Em empreendimentos residenciais, a infraestrutura de ar-condicionado costuma ficar para o fim, executada em cobre e com pouca padronização. Tratada como sistema de tubulação desde o projeto, ela pode ser levantada, especificada e fornecida junto com a água e o gás.</p>
+<p>Em empreendimentos residenciais, a infraestrutura de ar-condicionado costuma ficar para o fim, executada em cobre e com pouca padronização. Tratada como sistema de tubulação desde o projeto, ela pode ser levantada, especificada e fornecida junto com a água e o gás. Camadas, medidas e montagem estão na página do <a href="sigas-air-tec.html">Sigas Air Tec</a>.</p>
 <ul>
   <li><strong>Sem cobre:</strong> mesma lógica do gás, com menos risco de furto no canteiro.</li>
   <li><strong>Especificação única:</strong> o levantamento da infraestrutura entra no mesmo pacote de engenharia.</li>
@@ -914,17 +940,6 @@ PROD_GROUPS = [
     ]),
 ]
 
-SYSTEMS = [
-    ("Acqua System (PPR)", "Água fria e quente por termofusão, 20 a 160 mm, PN12 a PN25."),
-    ("Acqua System Flex (PERT tipo II e PE-Xa)", "Tubo flexível 16 a 32 mm, união por anel deslizante ou crimpagem."),
-    ("Sigas Termofusão e Sigas Flex", "Gás natural e GLP em termoplástico com alma de aço e multicamada."),
-    ("Sigas Air Tec", "Multicamada para linha frigorígena de ar-condicionado."),
-    ("Duratop X e XR", "Esgoto de alta temperatura com junta deslizante; XR com desempenho acústico."),
-    ("Duratop Sifonix", "Drenagem sifônica de águas pluviais para coberturas e galpões."),
-    ("Tubotherm (PEX)", "Sistema flexível em PEX para água quente e fria, conforme a ABNT NBR 15939, com união por anel deslizante ou crimpagem."),
-    ("Demafix", "Suportes de engenharia para fixação de prumadas e ramais, de 16 a 160 mm."),
-    ("Tampas de inspeção", "Fechadas (TPF) e ventiladas (TPA), 300 × 200 e 500 × 300 mm, para shaft visitável."),
-]
 
 
 def prod_nome(i):
@@ -1003,26 +1018,175 @@ def build_carenagem():
 
 def build_produtos():
     hero = page_hero(None, [("index.html", "Início"), (None, "Produtos")], "Produtos",
-        "O que a MYB fabrica e o que fornece. Os kits e as estruturas são feitos sob projeto; os sistemas de tubulação são das linhas Tecnofluidos, que a MYB especifica e distribui pela TH Flex.",
+        "O que a MYB fabrica e o que fornece. Os kits e as estruturas são feitos sob projeto; os sistemas de tubulação são da Tecnofluidos, que a MYB representa.",
         "Não achou o que procura?", f'<p>Muito do que a MYB fabrica é sob encomenda. <a href="contato.html">Envie o projeto</a> e a engenharia propõe a solução.</p>')
     groups = []
     for title, sub, items in PROD_GROUPS:
         cards = "".join(f'<article class="prod">{img(i[0], i[1], "(max-width: 620px) 100vw, (max-width: 900px) 50vw, 33vw")}<h3>{prod_nome(i)}</h3><p>{e(i[2])}</p><span class="meta">{e(i[3])}</span></article>' for i in items)
         groups.append(f'<section class="prod-group"><header><h2>{e(title)}</h2><p>{e(sub)}</p></header><div class="prod-list n{len(items)}">{cards}</div></section>')
-    sys_rows = "".join(f"<tr><th scope=\"row\">{e(a)}</th><td>{e(b)}</td></tr>" for a, b in SYSTEMS)
     body = f'''{hero}
 <section class="section">
   <div class="wrap">
     {"".join(groups)}
     <section class="prod-group">
-      <header><h2>Sistemas de tubulação</h2><p>TH Flex. Linhas Tecnofluidos, especificadas e fornecidas pela MYB com o restante do material da obra.</p></header>
-      <div class="table-scroll"><table class="spec"><thead><tr><th scope="col">Linha</th><th scope="col">Aplicação</th></tr></thead><tbody>{sys_rows}</tbody></table></div>
-      <p><a class="btn btn-line" href="materiais.html">{I["download"]} Baixar catálogos</a></p>
+      <header><h2>Sistemas de tubulação</h2><p>A MYB é representante Tecnofluidos. Estas são as linhas que especificamos e fornecemos com o restante do material da obra.</p></header>
+      {grade_linhas()}
+      <p><a class="btn btn-line" href="materiais.html">{I["download"]} Baixar catálogos</a> <a class="btn btn-line" href="certificacoes-e-normas.html">Ver certificações</a></p>
     </section>
   </div>
 </section>'''
     page("produtos", "Produtos: kits, estruturas e sistemas | MYB Hidráulica",
          "Kits hidráulicos, Steel Wall, parede hidráulica, chassi, carenagens e sistemas de tubulação em PPR, PERT, Sigas e Duratop.", body)
+
+
+# ================================================================ LINHAS TECNOFLUIDOS
+def tf(nome, alt, eager=False):
+    """Foto do fabricante, sempre inteira, com a medida real do arquivo."""
+    from PIL import Image
+    w, h = Image.open(os.path.join(ROOT, "assets/img/tf", nome + ".webp")).size
+    carga = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
+    return f'<img src="assets/img/tf/{nome}.webp" width="{w}" height="{h}" alt="{e(alt)}" {carga}>'
+
+
+def grade_linhas():
+    return '<ul class="linhas">' + "".join(f'<li><a href="{l["slug"]}.html"><span class="foto">{tf(l["foto"], l["alt"])}</span><h3>{e(l["nome"])}</h3><p>{e(l["resumo"])}</p><span class="meta">{e(l["meta"])}</span></a></li>' for l in LINHAS) + "</ul>"
+
+
+def lista_manuais():
+    """[(nome, url, linha)], sem repetir o mesmo PDF."""
+    vistos = {}
+    for l in LINHAS:
+        for nome, arq in l["docs"]:
+            vistos.setdefault(arq, (nome, PDF + arq, l["nome"]))
+    return list(vistos.values())
+
+
+def manuais():
+    return "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{e(n)}</a><span>{e(l)}</span></li>' for n, u, l in lista_manuais())
+
+
+def build_linhas():
+    for l in LINHAS:
+        hero = page_hero(l["cor"], [("index.html", "Início"), ("linhas-tecnofluidos.html", "Linhas Tecnofluidos"), (None, l["nome"])], e(l["titulo"]), e(l["lead"]), l["aside"][0], l["aside"][1], foto=tf(l["foto"], l["alt"], True))
+        b = ["<h2>Para que serve</h2>", l["uso"]]
+        if l.get("fases"):
+            b.append('<h2>O que acontece dentro do tubo</h2><ol class="passos quatro fases">' + "".join(f"<li>{tf(f, 'Corte do ralo e do tubo. ' + x)}<strong>{t}</strong> {x}</li>" for f, t, x in l["fases"]) + "</ol>")
+        if l["tabela"]:
+            b.append(spec(*l["tabela"]))
+        b.append("<h2>Ficha técnica</h2>" + spec(["Item", l["nome"]], l["ficha"]))
+        if l["figuras"]:
+            b.append(f'<div class="figuras n{len(l["figuras"])}">' + "".join(f"<figure>{tf(f, a)}<figcaption>{e(c)}</figcaption></figure>" for f, a, c in l["figuras"]) + "</div>")
+        if l["pecas"]:
+            b.append('<h2>Peças da linha</h2><ul class="pecas">' + "".join(f"<li>{tf(f, l['nome'] + ': ' + n.lower())}<span>{e(n)}</span></li>" for f, n in l["pecas"]) + "</ul>")
+        if l["passos"]:
+            b.append("<h2>Como se instala</h2><ol>" + "".join(f"<li>{e(x)}</li>" for x in l["passos"]) + "</ol>")
+            if l.get("passos_nota"):
+                b.append(f'<div class="note">{e(l["passos_nota"])}</div>')
+        if l["video"]:
+            b.append(f'<p><a class="btn btn-line" href="{YT}{l["video"][0]}" target="_blank" rel="noopener">Ver o vídeo: {e(l["video"][1])}</a></p>')
+        if l["extra"]:
+            t, txt, head, rows = l["extra"]
+            b.append(f"<h2>{e(t)}</h2>{txt}" + (spec(head, rows) if rows else ""))
+        b.append(f"<h2>Onde a MYB entra</h2>{l['myb']}<h2>Dúvidas frequentes</h2>{faq(l['faq'])}")
+        refs = [f'<li><a href="{PDF}{a}" target="_blank" rel="noopener">{e(n)} (PDF)</a></li>' for n, a in l["docs"]]
+        if l["guia"]:
+            refs.append(f'<li><a href="{l["guia"][0]}.html">{e(l["guia"][1])}</a></li>')
+        refs += [f'<li><a href="{x}.html">Sistema de {SEGMAP[x][1].lower()}</a></li>' for x in l["sistemas"]]
+        refs.append('<li><a href="certificacoes-e-normas.html">Certificações e normas</a></li>')
+        outras = "".join(f'<li><a href="{o["slug"]}.html">{e(o["nome"])}</a></li>' for o in LINHAS if o is not l)
+        body = f'''{hero}
+<section class="section-tight">
+  <div class="wrap content-grid">
+    <article class="prose" style="--c:var({l["cor"]})">
+      {"".join(b)}
+      <p class="small">Fotos, dados técnicos e garantias: Tecnofluidos. Vale sempre a versão do manual em vigor.</p>
+    </article>
+    <div>
+      {sticky("Precisa de " + l["nome"] + "?", "Envie o projeto em PDF ou DWG. A engenharia faz o quantitativo e devolve a proposta com o material da obra.")}
+      <nav aria-label="Manuais e páginas relacionadas" class="lateral"><h2>Manuais e referências</h2><ul class="toc">{"".join(refs)}</ul></nav>
+      <nav aria-label="Outras linhas" class="lateral"><h2>Outras linhas</h2><ul class="toc">{outras}</ul></nav>
+    </div>
+  </div>
+</section>'''
+        page(l["slug"], l["seo"][0], l["seo"][1], body, [servico("Fornecimento de " + l["nome"], l["lead"], l["slug"])])
+    hero = page_hero(None, [("index.html", "Início"), ("produtos.html", "Produtos"), (None, "Linhas Tecnofluidos")], "Linhas Tecnofluidos para a obra inteira",
+        "A MYB é fabricante de chapas metálicas e representante Tecnofluidos. Além de tampas, shafts e kits, fornecemos os sistemas de água, gás, ar-condicionado, esgoto e drenagem.",
+        "Certificados do fabricante", '<p>ABNT, Bureau Veritas, DVGW e aprovações de Corpo de Bombeiros e concessionárias. <a href="certificacoes-e-normas.html">Ver a lista</a>.</p>')
+    lk = {l["slug"]: f'<a href="{l["slug"]}.html">{l["nome"]}</a>' for l in LINHAS}
+    body = f'''{hero}
+<section class="section">
+  <div class="wrap">
+    <h2 class="visually-hidden">Todas as linhas</h2>
+    {grade_linhas()}
+  </div>
+</section>
+<section class="section bg-aco">
+  <div class="wrap">
+    <div class="section-head"><h2>Qual linha entra em cada parte do prédio</h2><p>Um resumo para começar a especificação. O projeto confirma diâmetros e classes.</p></div>
+    {spec(["Trecho", "Linha", "Por quê"], [
+        ["Prumada e barrilete de água", lk["acqua-system-ppr"], "Rígido, com a junta fundida"],
+        ["Ramal de água no drywall", lk["acqua-system-flex-pert"], "Curva a frio e usa menos conexões"],
+        ["Prumada de gás e centro de medição", lk["sigas-termofusao"], "Aço com polietileno, até 110 mm"],
+        ["Ramal de gás na unidade", lk["sigas-flex"], "Monta tudo e prensa no final"],
+        ["Infraestrutura de ar-condicionado", lk["sigas-air-tec"], "Sem cobre e sem solda"],
+        ["Esgoto do prédio", lk["duratop"], "Sem cola, com versão acústica"],
+        ["Chuva em grande cobertura", lk["duratop-sifonix"], "Menos ralos e coletor sem inclinação"],
+        ["Fixação de água e esgoto", lk["demafix"], "Ponto fixo e deslizante na mesma peça"],
+        ["Rede externa enterrada", lk["polytherm"], "PEAD até 710 mm"]])}
+  </div>
+</section>'''
+    page("linhas-tecnofluidos", "Representante Tecnofluidos: todas as linhas | MYB",
+         "A MYB é representante Tecnofluidos: Acqua System PPR e PERT, Sigas para gás e ar-condicionado, Duratop, Sifonix, Demafix e Polytherm.", body,
+         [servico("Fornecimento das linhas Tecnofluidos", "Sistemas de tubulação para água, gás, ar-condicionado, esgoto e drenagem.", "linhas-tecnofluidos")])
+
+
+def build_certificacoes():
+    hero = page_hero(None, [("index.html", "Início"), ("linhas-tecnofluidos.html", "Linhas Tecnofluidos"), (None, "Certificações e normas")], "Certificações e normas dos sistemas",
+        "Os documentos que a construtora pede para aprovar o material: certificados, normas de cada linha e aprovações dos órgãos.",
+        "Precisa das cópias?", f'<p>Peça pelo <a href="{wa("Olá! Preciso dos certificados da linha:")}" target="_blank" rel="noopener">WhatsApp</a> dizendo a linha e a obra.</p>')
+    ufs = ["São Paulo", "Paraná", "Mato Grosso do Sul", "Alagoas", "Rio Grande do Sul", "Sergipe", "Piauí", "Rio Grande do Norte", "Espírito Santo"]
+    conc = ["Comgás", "CEG", "CEGÁS", "Bahiagás", "Sulgás", "Compagás", "Copergás", "Algás", "Ultragaz"]
+    ppr, pert, sigast, sigasf, air, dura = [f'<a href="{l["slug"]}.html">{l["nome"]}</a>' for l in LINHAS[:6]]
+    refs = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{e(n)} (PDF)</a></li>' for n, u, _ in lista_manuais())
+    body = f'''{hero}
+<section class="section-tight">
+  <div class="wrap content-grid">
+    <article class="prose">
+      <h2>Certificados</h2>
+      <p>Os certificados abaixo pertencem ao fabricante e à Tecnofluidos. Os da ABNT valem até 5 de dezembro de 2027.</p>
+      {spec(["Linha", "Certificado", "O que cobre"], [
+        [ppr, "ABNT 292.001/24 e 292.002/24", "Tubos e conexões de PPR, conforme a ABNT NBR 15813-1"],
+        [sigast, "ABNT 168.006/24", "Marca de segurança do sistema aço e polietileno para gás natural e GLP"],
+        [sigast, "Bureau Veritas BVA/GN/0010-19", "Sistema de tubulação para gás"],
+        [sigasf, "DVGW VP 632-B1 e VP 625-B1", "Tubo multicamada e conexões para gás"],
+        [dura, "Ensaio Fraunhofer IBP", "Ruído do Duratop XR: 7 dB a 1 L/s"]])}
+      <h2>Normas por linha</h2>
+      {spec(["Linha", "Norma do produto", "Garantia do fabricante"], [
+        [ppr, "ABNT NBR 15813, partes 1 e 2", "Conforme o certificado"], [pert, "ISO 22391", "50 anos, com apólice de seguro"], [sigast, "ABNT NBR 17247-1 e 2", "50 anos, com seguro de US$ 500 mil"],
+        [sigasf, "ABNT NBR 16821 e ISO 17484", "30 anos"], [air, "ASTM F3346-19", "20 anos"], [dura, "IRAM 13476, partes 1 e 2, com anel EN 681-1", "Conforme o certificado"]])}
+      <p>Na instalação, valem a ABNT NBR 5626 para água fria e quente e a ABNT NBR 15526 para gás.</p>
+      <h2>Aprovações para gás</h2>
+      <p>O fabricante informa aprovações do Sigas nestes órgãos. Cada estado e cada concessionária atualiza as próprias regras, então confirme a exigência do seu projeto antes de comprar.</p>
+      <div class="aprova">
+        <div><h3>Corpo de Bombeiros</h3><ul>{"".join(f"<li>{x}</li>" for x in ufs)}</ul></div>
+        <div><h3>Concessionárias e distribuidoras</h3><ul>{"".join(f"<li>{x}</li>" for x in conc)}</ul></div>
+      </div>
+      <h2>O que mantém a garantia</h2>
+      <ul>
+        <li>Usar tubo, conexão e válvula da mesma linha.</li>
+        <li>Seguir o manual, com instalador treinado no sistema.</li>
+        <li>Fazer o ensaio de pressão ou estanqueidade antes de fechar a parede.</li>
+        <li>Avisar o defeito em até 30 dias, prazo que consta nos manuais do Flex e do Air Tec.</li>
+      </ul>
+    </article>
+    <div>
+      {sticky("Vai homologar o material?", "Envie o projeto e a lista de documentos que a construtora exige. A engenharia responde linha por linha.")}
+      <nav aria-label="Manuais do fabricante" class="lateral"><h2>Manuais do fabricante</h2><ul class="toc">{refs}</ul></nav>
+    </div>
+  </div>
+</section>'''
+    page("certificacoes-e-normas", "Certificações e normas: PPR, Sigas e Duratop | MYB",
+         "Certificados ABNT, Bureau Veritas e DVGW, normas de cada linha, garantias do fabricante e aprovações de Bombeiros e concessionárias de gás.", body)
 
 
 # ================================================================ KITS HIDRÁULICOS
@@ -1165,10 +1329,10 @@ f'''<h2>Os dois sistemas</h2>
 <ul><li>A linha amarela exposta ao sol precisa de fita aluminizada. A linha negra já tem proteção UV.</li><li>O instalador precisa de treinamento e das ferramentas do sistema.</li><li>Confirme as exigências da concessionária e do Corpo de Bombeiros do local da obra.</li></ul>''', ["gas", "guia-ar-condicionado-multicamada", "engenharia"]),
 
 "guia-ar-condicionado-multicamada": ("Ar-condicionado em multicamada, sem cobre | MYB Hidráulica", "Tubo multicamada para linha frigorígena de split, multi split e VRF: fluidos, pressão, temperatura e o que confirmar com o fabricante.",
-"O Sigas Air Tec é um tubo multicamada para linha frigorígena de split, multi split e VRF. Atende R410A, R32, R22, R134A e R407A, a 45 bar e de −40 a 95 °C. A compatibilidade final deve ser confirmada com o fabricante do equipamento.",
+"O Sigas Air Tec é um tubo multicamada para linha frigorígena de split, multi split e VRF. Atende R410A, R32, R22, R134A e R407A, com até 45 bar e de −40 a 95 °C. A compatibilidade final deve ser confirmada com o fabricante do equipamento.",
 f'''<h2>Dados do tubo</h2>
 {spec(["Característica", "Sigas Air Tec"], [
-    ["Composição", "PE-RT / alumínio / PE-RT, preto"], ["Diâmetros", "14 a 20 mm"], ["Pressão de trabalho", "45 bar"], ["Temperatura", "−40 a 95 °C"], ["Norma", "ASTM F3346-19"],
+    ["Composição", "PE-RT / alumínio / PE-RT, preto"], ["Diâmetros", "14 a 20 mm"], ["Pressão", "40 bar de trabalho, 45 bar no máximo"], ["Temperatura", "−40 a 95 °C"], ["Norma", "ASTM F3346-19"],
 ])}
 <h2>Por que decidir no projeto</h2>
 <p>A infraestrutura de ar-condicionado costuma ser definida no fim da obra. Quando entra no projeto junto com água e gás, o trajeto, o shaft e os pontos de espera são compatibilizados, e o material sai no mesmo levantamento.</p>
@@ -1290,10 +1454,13 @@ def build_materiais():
       <li><span class="ico">BIM</span><div><h2>Bibliotecas BIM dos sistemas</h2><p>As bibliotecas BIM das linhas Acqua System, Sigas e Duratop são disponibilizadas pelo fabricante. A engenharia indica a versão certa para o seu projeto.</p></div><a class="btn btn-line" href="{wa("Olá! Preciso das bibliotecas BIM para o meu projeto.")}" target="_blank" rel="noopener">Solicitar</a></li>
       <li><span class="ico">DWG</span><div><h2>Pranchas de kits por tipologia</h2><p>Feitas para cada obra a partir do projeto do cliente. Envie o projeto para receber as pranchas de aprovação.</p></div><a class="btn btn-line" href="contato.html">Enviar projeto</a></li>
     </ul>
+    <h2 class="manuais-titulo">Manuais do fabricante</h2>
+    <p>PDFs no site da Tecnofluidos, que mantém a versão mais recente.</p>
+    <ul class="manuais">{manuais()}</ul>
   </div>
 </section>'''
     page("materiais", "Catálogos e materiais técnicos | MYB Hidráulica",
-         "Baixe o catálogo técnico do Steel Wall e o catálogo geral MYB. Solicite bibliotecas BIM e pranchas de kits.", body)
+         "Baixe os catálogos MYB e Steel Wall e abra os manuais de PPR, PERT, Sigas, Duratop e Demafix. Solicite BIM e pranchas de kits.", body)
 
 
 # ================================================================ SOBRE
@@ -1307,11 +1474,12 @@ def build_sobre():
     <div class="prose">
       <h2>O que a MYB faz</h2>
       <p>Recebemos o projeto hidráulico e de gás, fazemos o levantamento, propomos o que vale industrializar e fornecemos o resto do material. Kits e material solto saem no mesmo pedido.</p>
+      <p>Somos <strong>fabricante de chapas metálicas</strong> (tampas, shafts e kits) <strong>e representante Tecnofluidos</strong>. O material de água, gás, esgoto e ar-condicionado vem de um só fornecedor.</p>
       <p>Nosso foco são sistemas de tubulação em termoplásticos de alto desempenho para água quente, água fria, gás e ar-condicionado, e a industrialização das instalações prediais.</p>
       <h2>Três marcas, uma operação</h2>
       <ul>
         <li><strong>TH Kits:</strong> kits hidráulicos industrializados, sob projeto.</li>
-        <li><strong>TH Flex:</strong> sistemas de tubulação das linhas Tecnofluidos: Acqua System, Sigas, Duratop, Tubotherm e Demafix.</li>
+        <li><strong>TH Flex:</strong> sistemas de tubulação das <a href="linhas-tecnofluidos.html">linhas Tecnofluidos</a>: Acqua System, Sigas, Duratop, Demafix e Polytherm.</li>
         <li><strong>TH Steel:</strong> estruturas e chapas metálicas da fábrica própria, incluindo o Steel Wall e as paredes hidráulicas.</li>
       </ul>
       <h2>A fábrica</h2>
@@ -1383,7 +1551,7 @@ def build_contato():
 def build_misc():
     with open(os.path.join(ROOT, "assets/img/favicon.svg"), "w") as f:
         f.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#18293b"/><rect x="4" y="9" width="7" height="14" rx="2" fill="#2f6be0"/><rect x="12.5" y="9" width="7" height="14" rx="2" fill="#149ea8"/><rect x="21" y="9" width="7" height="14" rx="2" fill="#5e4fd6"/></svg>')
-    pages = ["", "kits-hidraulicos.html", "parede-hidraulica.html", "steel-wall.html", "tampa-de-shaft.html", "carenagem-plastica.html", "produtos.html", "central-tecnica.html", "casos.html", "materiais.html", "sobre.html", "contato.html"] + [s[0] + ".html" for s in SEGMENTS] + [g[0] + ".html" for g in GUIDES]
+    pages = ["", "kits-hidraulicos.html", "parede-hidraulica.html", "steel-wall.html", "tampa-de-shaft.html", "carenagem-plastica.html", "produtos.html", "central-tecnica.html", "casos.html", "materiais.html", "sobre.html", "contato.html"] + [s[0] + ".html" for s in SEGMENTS] + [s + ".html" for s in LINHAS_SLUGS] + [g[0] + ".html" for g in GUIDES]
     with open(os.path.join(ROOT, "sitemap.xml"), "w") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}/{p}</loc><lastmod>{HOJE}</lastmod></url>" for p in pages) + "</urlset>\n")
     with open(os.path.join(ROOT, "robots.txt"), "w") as f:
@@ -1391,5 +1559,5 @@ def build_misc():
 
 
 if __name__ == "__main__":
-    build_home(); build_kits(); build_parede(); build_segments(); build_steel_wall(); build_tampa(); build_carenagem(); build_produtos(); build_central(); build_casos(); build_materiais(); build_sobre(); build_contato(); build_misc()
+    build_home(); build_kits(); build_parede(); build_segments(); build_steel_wall(); build_tampa(); build_carenagem(); build_produtos(); build_linhas(); build_certificacoes(); build_central(); build_casos(); build_materiais(); build_sobre(); build_contato(); build_misc()
     print("ok")
